@@ -64,7 +64,7 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 8
 @media(max-width:1500px){.lang{display:none}.logo{font-size:19px}.navlinks{gap:9px;font-size:12.5px}.navright .btn{padding:10px 14px!important;white-space:nowrap}}
 @media(max-width:1180px){.navlinks{display:none}.navlinks.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:16px 24px;border-bottom:1px solid var(--line);gap:4px}.menuBtn{display:block}.lang{display:none}
 .nav{gap:10px}.navright{gap:4px;min-width:0}.navright .btn{padding:10px 12px!important;font-size:0;white-space:nowrap;border-radius:12px}
-.navright .btn::after{content:"Request ↗";font-size:13px}
+.navright .btn::after{content:var(--request-label,"Request ↗");font-size:13px}
 .logo{font-size:19px;flex-shrink:0}.logo small{font-size:8.5px}
 .menuBtn{flex:0 0 40px;width:40px;padding:0}
 header .wrap{padding:0 16px}}
@@ -757,6 +757,12 @@ img{height:auto}
 .checkStrip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
 @media(max-width:900px){.checkStrip{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.checkStrip{grid-template-columns:1fr}}
 .checkStrip div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;line-height:1.5}
+
+/* Language selector (2026-12-16): always visible, incl. mobile */
+.langSelect{flex:0 0 auto;min-height:44px;max-width:118px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:800;font-size:13.5px;padding:0 8px;cursor:pointer}
+@media(max-width:1180px){.langSelect{max-width:104px}}
+@media(max-width:480px){.langSelect{max-width:88px;font-size:12.5px;padding:0 4px}.nav{gap:7px}.logo{font-size:16px}.navright{gap:6px}}
+@media(max-width:380px){.langSelect{max-width:76px}.logo{font-size:14px}.navright .btn{padding:9px 8px!important}}
 </style>
 </head>
 <body>
@@ -768,9 +774,9 @@ img{height:auto}
       <a href="#culture">Culture</a><a href="#daily" title="Daily Updates" style="color:var(--gold-d);font-weight:800">🗓 Daily</a><a href="#regions" title="Explore Korea">Explore</a><a href="#planner" title="Itinerary planner — 일정 추천" style="color:var(--gold-d);font-weight:800">🧳 Planner</a><a href="#living" title="Living in Korea">Living</a><a href="#infodesk" title="Life Info Desk">Info Desk</a><a href="#trending">Trending</a><a href="#shop">K-Shop</a><a href="#services">Services</a><a href="#campus" title="University culture programs & Jeonnam experiences" style="color:var(--gold-d);font-weight:800">🎓 Campus·전남</a><a href="#experiences" title="Experience tours — day, 1-night & 2-night courses" style="color:var(--gold-d);font-weight:800">🧭 Experiences</a><a href="#request" title="Request Desk" style="color:var(--gold-d);font-weight:800">✉ Request</a><a href="#business" title="For Business">Business</a>
     </nav>
     <div class="navright">
-      <div class="lang" role="group" aria-label="Language">
-        <button class="on" data-lang="en">EN</button><button data-lang="ko">KR</button><button data-lang="ja">JP</button><button data-lang="zh">ZH</button>
-      </div>
+      <select class="langSelect" id="langSelect" aria-label="Language / 언어 / 言語 / 语言">
+        <option value="en">EN</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh">中文</option>
+      </select>
       <a class="btn btn-pink" href="#request" style="padding:11px 18px">Request ↗</a>
       <button class="menuBtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
     </div>
@@ -1606,13 +1612,14 @@ img{height:auto}
       </div>
       <div class="reqCard">
         <h3>Languages — our plan <span class="kr" style="color:var(--gold-d);font-size:16px">언어 계획</span></h3>
-        <p class="rsub">You asked, so here is the honest rollout. The headline and this desk already switch between four languages at the top of the page; full-page translation follows this order, based on who visits Korea most:</p>
+        <p class="rsub">Menu, section titles, buttons and core guidance now switch between four languages at the top of the page. Detailed guides stay in English with Korean phrases and official-source links, so visa and housing details are never distorted by translation. Replies are available in all four languages:</p>
         <div class="langPlan">
-          <div class="lp"><span class="live">LIVE NOW</span><b>English + 한국어</b><span>Full site in English; Korean throughout — guides, Daily Updates and 1:1 replies in both.</span></div>
-          <div class="lp"><span class="next">NEXT</span><b>日本語 Japanese</b><span>Japan is Korea's #1 visitor source. Key pages first, and request-desk replies in Japanese are already accepted above.</span></div>
-          <div class="lp"><span class="next">THEN</span><b>中文 Chinese (Simplified)</b><span>Travel &amp; shopping pages next, then living guides. Requests in Chinese are accepted now — replies may take one extra day.</span></div>
+          <div class="lp"><span class="live">LIVE</span><b>English</b><span>Menu, titles, buttons, core guidance and detailed guides.</span></div>
+          <div class="lp"><span class="live">LIVE</span><b>한국어 Korean</b><span>메뉴·제목·버튼·핵심 안내와 한국어 문의 답변.</span></div>
+          <div class="lp"><span class="live">LIVE</span><b>日本語 Japanese</b><span>メニュー・見出し・ボタン・主要案内と日本語での返信。</span></div>
+          <div class="lp"><span class="live">LIVE</span><b>中文 Chinese</b><span>菜单·标题·按钮·核心指南与中文回复。</span></div>
         </div>
-        <p style="font-size:13.5px;color:var(--muted);margin:14px 0 0">Why not everything at once? A wrong visa or housing translation costs a reader real money — so each language is human-checked before it goes live, starting with the pages people act on.</p>
+        <p class="langNote" style="font-size:13.5px;color:var(--muted);margin:14px 0 0">Why not every guide at once? A wrong visa or housing translation can cost a reader real money — so detailed guides keep the checked English text, Korean phrases and official sources until each translation is human-checked.</p>
       </div>
     </div>
   </div>
@@ -4090,5 +4097,233 @@ document.getElementById("consultForm").addEventListener("submit",function(e){
   load("vcTotal",BASE);
 })();
 </script>
+<script>
+/* ============================================================
+   Language selector expansion (2026-12-16)
+   EN / 한국어 / 日本語 / 中文 — menu, section titles, CTA buttons,
+   request-form labels and core guidance. Detailed guide bodies stay
+   in English with Korean phrases + official sources (stated on page).
+   ============================================================ */
+(function(){
+"use strict";
+var TITLES={
+en:"Annyeong Korea — Live, Taste & Grow in Korea | K-Culture, Living Guide & Consulting for Global Fans",
+ko:"안녕 코리아 — 한국 생활·문화·여행 가이드와 1:1 컨설팅",
+ja:"アンニョン・コリア — 韓国生活・文化・旅行ガイドと1:1コンサルティング",
+zh:"Annyeong Korea 安宁韩国 — 韩国生活·文化·旅行指南与一对一咨询"};
+var DESCS={
+en:"Your all-in-one platform for Korean culture, living in Korea, K-beauty & trending products, and business consulting for global audiences.",
+ko:"한국 문화, 한국 생활 정보, 인기 상품, 여행·가이드·구매대행과 1:1 컨설팅을 한곳에서 안내합니다.",
+ja:"韓国文化、韓国での暮らし、人気商品、旅行・ガイド・購入代行、1:1コンサルティングをひとつの場所でご案内します。",
+zh:"韩国文化、在韩生活信息、热门商品、旅行·导游·代购与一对一咨询，一站式为您服务。"};
+var CITIES={
+Seoul:["서울","ソウル","首尔"],Busan:["부산","釜山","釜山"],Incheon:["인천","仁川","仁川"],Daegu:["대구","大邱","大邱"],Daejeon:["대전","大田","大田"],Gwangju:["광주","光州","光州"],Ulsan:["울산","蔚山","蔚山"],Sejong:["세종","世宗","世宗"],Jeju:["제주","済州","济州"],Gyeongju:["경주","慶州","庆州"],Jeonju:["전주","全州","全州"],Gangneung:["강릉","江陵","江陵"],Sokcho:["속초","束草","束草"],Yeosu:["여수","麗水","丽水"],Suncheon:["순천","順天","顺天"],Suwon:["수원","水原","水原"],Chuncheon:["춘천","春川","春川"],Pohang:["포항","浦項","浦项"],Tongyeong:["통영","統営","统营"],Andong:["안동","安東","安东"],Danyang:["단양","丹陽","丹阳"]};
+var T={ko:{
+"Culture":"문화","🗓 Daily":"🗓 데일리","Explore":"전국 여행","🧳 Planner":"🧳 일정 플래너","Living":"한국 생활","Info Desk":"생활 정보 데스크","Trending":"트렌딩","K-Shop":"K-숍","Services":"서비스","🎓 Campus·전남":"🎓 캠퍼스·전남","🧭 Experiences":"🧭 체험 투어","✉ Request":"✉ 문의","Business":"비즈니스","Request ↗":"문의하기 ↗",
+"✦ Korea, explained by people who live it — 외국인을 위한 한국 생활·문화 플랫폼":"✦ 한국에 사는 사람들이 직접 설명하는 한국 — 외국인을 위한 한국 생활·문화 플랫폼",
+"Start your Korea life ↗":"한국 생활 시작하기 ↗","🗺 Explore all of Korea":"🗺 한국 전국 둘러보기","▶ Watch what's trending":"▶ 트렌딩 영상 보기",
+"✦ New — get a day-by-day Korea itinerary in 30 seconds 일정 추천받기 →":"✦ 신규 — 30초 만에 날짜별 한국 여행 일정 받기 →",
+"Living guides with official sources":"공식 출처가 있는 생활 가이드","Countries in community":"커뮤니티 참여 국가","Revenue-ready services":"바로 신청 가능한 서비스","Provinces & metro cities covered":"다루는 광역시·도","4-language request replies":"4개 언어로 문의 답변",
+"Gyeongbokgung · Seoul":"경복궁 · 서울","💜 K-pop light-stick ocean Shorts & Reels every week":"💜 K팝 응원봉 바다 · 매주 쇼츠와 릴스",
+"BUILT FOR COLLABORATION WITH BRANDS, INSTITUTIONS & CREATORS":"브랜드·기관·크리에이터와의 협업을 위해 만들었습니다",
+"Track 1 · Daily Updates · 매일 업데이트":"트랙 1 · 데일리 업데이트 · 매일 업데이트","Who it's for":"누구를 위한 곳인가요","Discover K-Culture":"K-컬처 알아보기","Festivals & Places · 축제·방문지":"축제와 방문지","Explore Korea · 전국 여행":"전국 여행","Itinerary Planner · 일정 추천":"일정 플래너 · 일정 추천","Living in Korea · 한국 생활 가이드":"한국 생활 가이드","Track 2 · Evergreen Library — Fixed Guides · 고정 생활 가이드":"트랙 2 · 고정 생활 가이드 라이브러리","Health & Money in Korea · 건강보험 · 저축성 보험 이해하기":"한국의 건강과 돈 · 건강보험 · 저축성 보험 이해하기","Trending Now · Instagram · Reels · Shorts":"지금 트렌딩 · 인스타그램 · 릴스 · 쇼츠","K-Pop · Concerts · K-Culture · K-Food":"K팝 · 콘서트 · K-컬처 · K-푸드","K-Shop · 인기 상품":"K-숍 · 인기 상품","Consulting & Services · 1:1 Consulting $10–$40":"컨설팅과 서비스 · 1:1 컨설팅 $10–$40","On-the-ground services · 현장 서비스":"현장 서비스","Request Desk · 리퀘스트 데스크":"문의 데스크","Q&A Board · 질문과 답변":"Q&A 게시판 · 질문과 답변","Korean Culture Experiences · 한국문화 체험 — B2B 협업 & B2C 투어":"한국문화 체험 — B2B 협업 & B2C 투어","Gwangju–Jeonnam Local Experiences · 광주·전남 지자체 연계 체험":"광주·전남 지자체 연계 체험","Experience Tours · 독특한 한국 체험 투어 — 당일 · 1박2일 · 2박3일":"체험 투어 — 당일 · 1박2일 · 2박3일","For Business · B2B":"비즈니스 · B2B","How this site makes money":"이 사이트의 수익 구조","Community voices":"커뮤니티 이야기","FAQ":"자주 묻는 질문","For the Daon team · 다온 본부장님 전달용":"다온 팀 전달용",
+"Today in Korea — new policies & useful news":"오늘의 한국 —<br/>새 정책과 유용한 소식",
+"You want Korea — so why does it still feel so far away?":"한국을 원하는데 —<br/>왜 아직 멀게 느껴질까요?",
+"Not just K-pop. The whole culture, one story at a time.":"K팝만이 아닙니다. 문화 전체를,<br/>한 이야기씩 전해드립니다.",
+"Korea's festival year, season by season.":"계절마다 이어지는<br/>한국의 축제 한 해.",
+"Korea is bigger than Seoul. Every region has a story.":"한국은 서울보다 큽니다.<br/>모든 지역에 이야기가 있습니다.",
+"Tell us your trip. We'll draft the days.":"여행을 알려주세요.<br/>날짜별 일정을 짜드립니다.",
+"Living here is the easy part — once someone shows you how.":"여기서 사는 건 어렵지 않습니다 —<br/>누군가 방법을 알려주면요.",
+"Health insurance in Korea — and the savings-type kind, explained in plain English.":"한국의 건강보험 —<br/>그리고 저축성 보험까지,<br/>쉽게 설명해드립니다.",
+"What Korea is watching, buying & eating this week":"이번 주 한국이 보고, 사고,<br/>먹는 것들",
+"The fan's Korea, without the rumours.":"소문 없이 전하는<br/>팬을 위한 한국.",
+"The products all over your feed — explained, priced, shippable.":"피드에서 보던 바로 그 상품 —<br/>설명, 가격, 배송까지.",
+"Free to explore. Expert when it matters — for $10–$40.":"탐색은 무료로. 중요할 땐 전문가와 —<br/>$10–$40.",
+"When a guide isn't enough, we arrange the real thing.":"가이드만으로 부족할 때,<br/>실제로 준비해드립니다.",
+"One door for everything: consulting, cars, guides, buying & questions":"모든 문의는 한곳에서:<br/>컨설팅, 차량, 가이드, 구매대행, 질문",
+"Ask in public — everyone learns from the answer":"공개로 질문하세요 —<br/>답변은 모두에게 도움이 됩니다",
+"Korea's south, the way locals actually experience it":"현지인이 실제로 즐기는<br/>한국의 남쪽",
+"The Korea most visitors never get to see":"대부분의 방문객이 보지 못하는 한국",
+"Opportunities with global residents. Growth for your company.":"글로벌 거주자와의 기회.<br/>귀사의 성장으로 이어집니다.",
+"One audience, six revenue streams":"하나의 독자층, 여섯 가지 수익원",
+"Loved by people who now call Korea home":"이제 한국을 집이라 부르는 사람들의 이야기",
+"Before you ask…":"문의하시기 전에…",
+"Your Korea chapter starts with one conversation.":"당신의 한국 이야기는<br/>한 번의 대화에서<br/>시작됩니다.",
+"Launch handoff — domain & hosting":"런칭 인수인계 — 도메인과 호스팅",
+"Everyday Korea, answered the way a foreigner support center would.":"외국인 지원센터처럼 답하는 일상 한국 생활 안내.",
+"Fresh every morning: policy changes that affect foreign residents, deadlines you shouldn't miss, money-saving tips and free programs — each card stamped with its date and its official source. Newest on top. When a daily item settles into a permanent rule, it graduates into the Evergreen Library below.":"매일 아침 새로 전합니다: 외국인 거주자에게 영향을 주는 정책 변화, 놓치면 안 되는 마감일, 돈을 아끼는 팁과 무료 프로그램 — 각 카드에는 날짜와 공식 출처가 표시됩니다. 최신 소식이 위에 옵니다. 일상 소식이 고정된 규칙이 되면 아래 고정 생활 가이드로 옮겨갑니다.",
+"Language barriers, scattered information, products you can't buy from home, and rules nobody explains in English. We turn all of that into one clear, friendly system.":"언어 장벽, 흩어진 정보, 집에서 살 수 없는 상품, 아무도 영어로 설명해주지 않는 규칙들. 그 모든 것을 하나의 명확하고 친근한 시스템으로 바꿔드립니다.",
+"Five hundred years of tradition and the world's fastest-moving pop culture — living side by side in one city.":"500년의 전통과 세계에서 가장 빠르게 움직이는 대중문화가 한 도시에서 나란히 살아갑니다.",
+"Pick a topic. Every guide ends with the exact documents, apps and Korean phrases you need.":"주제를 고르세요. 모든 가이드 끝에는 필요한 서류, 앱, 한국어 표현이 정확히 정리되어 있습니다.",
+"Free guides answer most things. When you need a person, a car, a guide, or someone to buy and ship something for you — send one request here. We reply within 2 business days with next steps or a written quote. Asking costs nothing; you pay only after you approve a quote.":"무료 가이드로 대부분 해결됩니다. 사람, 차량, 가이드, 또는 구매·배송해줄 누군가가 필요할 때는 여기서 한 번에 문의하세요. 영업일 기준 2일 이내에 다음 단계나 서면 견적을 보내드립니다. 문의는 무료이며, 견적을 승인한 뒤에만 결제합니다.",
+"Guides are free forever. When you need a human — a visa question, a relocation, a trip plan — every 1:1 consulting quote falls between $10 and $40. Tell us the question and we confirm the format that fits your question; no hidden upsells.":"가이드는 계속 무료입니다. 비자 질문, 이주, 여행 계획처럼 사람이 필요할 때 1:1 컨설팅 견적은 모두 $10–$40 사이입니다. 질문을 알려주시면 맞는 형식을 확인해드리며, 숨은 추가 판매는 없습니다.",
+"This is where free information turns into a working trip. Every service below starts at the Request Desk: tell us the region, date and group size — you get a written quote first, and you only pay after you approve it. No quote, no charge.":"무료 정보가 실제 여행으로 바뀌는 곳입니다. 아래 모든 서비스는 문의 데스크에서 시작합니다: 지역, 날짜, 인원을 알려주시면 서면 견적을 먼저 받고, 승인한 뒤에만 결제합니다. 견적이 없으면 비용도 없습니다.",
+"See the K-pop guide →":"K팝 가이드 보기 →","Explore K-Culture →":"K-컬처 둘러보기 →","Food & living guides →":"음식·생활 가이드 →","Festival season map →":"축제 시즌 지도 →","Explore food guides →":"음식 가이드 보기 →","Plan a culture day →":"문화 체험 하루 짜기 →","See trending products →":"인기 상품 보기 →","K-pop & concert guide →":"K팝·콘서트 가이드 →","Culture & etiquette guides →":"문화·예절 가이드 →","Festival season map ↓":"축제 시즌 지도 ↓","Plan a winter festival trip →":"겨울 축제 여행 짜기 →","Add it to my itinerary →":"내 일정에 추가하기 →","Blossom trip with car & guide →":"차량·가이드와 벚꽃 여행 →","See experience tours →":"체험 투어 보기 →","Jeonju trip quote →":"전주 여행 견적 →","Group trip & transfer →":"단체 여행·이동 견적 →","Draft my autumn days →":"가을 일정 짜기 →","Heritage tour quote →":"문화유산 투어 견적 →","✉ Request a festival trip":"✉ 축제 여행 문의하기","Ask the Request Desk →":"문의 데스크에 묻기 →","Send this itinerary for a quote →":"이 일정으로 견적 요청하기 →","Copy itinerary":"일정 복사하기","⬇ Download (.txt)":"⬇ 다운로드 (.txt)","✉ Get a quote for this plan":"✉ 이 일정 견적 받기","Experience tours":"체험 투어","✉ Ask about consulting":"✉ 컨설팅 문의하기","See consulting guide prices":"컨설팅 안내 가격 보기","Reset":"초기화","Show more guides ↓":"가이드 더 보기 ↓","Ask the Info Desk 1:1 ↗":"정보 데스크에 1:1로 묻기 ↗","Ask us a question by email →":"이메일로 질문하기 →","Concert-day car & guide →":"공연일 차량·가이드 →","Ask in Q&A →":"Q&A에 질문하기 →","Plan a fan day →":"팬 하루 일정 짜기 →","K-Food stories →":"K-푸드 이야기 →","Explore regions →":"지역 둘러보기 →","Buying proxy request →":"구매대행 문의하기 →","First-week guides →":"첫 주 가이드 →","Group quote →":"단체 견적 →","✉ Plan my K-pop trip":"✉ K팝 여행 짜기","1:1 consulting $10–$40":"1:1 컨설팅 $10–$40","Visit BOJAGI ↗":"BOJAGI 방문하기 ↗","Ask about corporate gifting":"기업 선물 문의하기","✉ Buying proxy request":"✉ 구매대행 문의하기","Request a quote →":"견적 요청하기 →","Send via my email app ↗":"내 메일 앱으로 보내기 ↗","Post question & notify the team ↗":"질문 올리고 팀에 알리기 ↗","Request this tour →":"이 투어 신청하기 →","✉ Tour quote request":"✉ 투어 견적 요청","✉ Business inquiry":"✉ 비즈니스 문의","See it in the K-Shop →":"K-숍에서 보기 →","Still stuck? Ask 1:1 →":"아직 막히셨나요? 1:1로 묻기 →","Install":"설치","Install now":"지금 설치",
+"✉ Send a request 요청 보내기":"✉ 요청 보내기","How a request becomes a booking":"문의가 예약이 되는 과정","Languages — our plan 언어 계획":"언어 — 우리의 계획","❓ Ask a question 질문 남기기":"❓ 질문 남기기",
+"Your name":"이름","Email — where our reply goes":"이메일 — 답변이 갈 주소","What do you need?":"무엇이 필요하신가요?","Region":"지역","Date or period (if any)":"날짜 또는 기간 (있는 경우)","Reply language":"답변 언어","Details — route, group size, items to buy, your question":"상세 내용 — 경로, 인원, 구매할 물건, 질문","Nickname":"닉네임","Email (not shown on the board)":"이메일 (게시판에 공개되지 않음)","Category":"분류","Your question":"질문","Details (optional)":"상세 내용 (선택)","Email":"이메일","I am a…":"저는…","What are you planning?":"무엇을 계획하고 계신가요?",
+"Send the request":"요청 보내기","One form, one inbox — consulting, cars, guides, buying proxy, anything.":"양식 하나, 메일함 하나 — 컨설팅, 차량, 가이드, 구매대행, 무엇이든요.","Get a reply in your language":"원하시는 언어로 답변 받기","Within 2 business days: an answer, a booking link for consulting, or a written quote for a service.":"영업일 기준 2일 이내: 답변, 컨설팅 예약 링크, 또는 서비스 서면 견적을 보내드립니다.","Approve before you pay":"결제 전에 승인하기","Quotes state the full price — car, guide, fees, shipping — before any payment. No approval, no charge.":"견적에는 차량, 가이드, 수수료, 배송비를 포함한 전체 가격이 결제 전에 표시됩니다. 승인하지 않으면 청구되지 않습니다.","We stay reachable on the day":"당일에도 연락 가능하게","Driver and guide details, pickup points and a contact channel in your language on service day.":"서비스 당일 기사·가이드 정보, 픽업 장소, 원하시는 언어로 연락할 수 있는 채널을 알려드립니다.",
+"Shops & Services":"숍과 서비스","Follow the trends":"트렌드 팔로우"
+},
+ja:{
+"Culture":"文化","🗓 Daily":"🗓 デイリー","Explore":"全国旅行","🧳 Planner":"🧳 旅程プランナー","Living":"韓国生活","Info Desk":"生活情報デスク","Trending":"トレンド","K-Shop":"Kショップ","Services":"サービス","🎓 Campus·전남":"🎓 キャンパス・全南","🧭 Experiences":"🧭 体験ツアー","✉ Request":"✉ お問い合わせ","Business":"ビジネス","Request ↗":"お問い合わせ ↗",
+"✦ Korea, explained by people who live it — 외국인을 위한 한국 생활·문화 플랫폼":"✦ 韓国に暮らす人が説明する韓国 — 外国人のための韓国生活・文化プラットフォーム",
+"Start your Korea life ↗":"韓国生活を始める ↗","🗺 Explore all of Korea":"🗺 韓国全土を見る","▶ Watch what's trending":"▶ トレンド動画を見る",
+"✦ New — get a day-by-day Korea itinerary in 30 seconds 일정 추천받기 →":"✦ 新機能 — 30秒で日ごとの韓国旅行プランを作成 →",
+"Living guides with official sources":"公式情報源付き生活ガイド","Countries in community":"コミュニティ参加国","Revenue-ready services":"申込可能なサービス","Provinces & metro cities covered":"対象の広域市・道","4-language request replies":"4言語でお問い合わせに返信",
+"Gyeongbokgung · Seoul":"景福宮 · ソウル","💜 K-pop light-stick ocean Shorts & Reels every week":"💜 K-POPペンライトの海 · 毎週ショートとリール",
+"BUILT FOR COLLABORATION WITH BRANDS, INSTITUTIONS & CREATORS":"ブランド・機関・クリエイターとの協業のために作られました",
+"Track 1 · Daily Updates · 매일 업데이트":"トラック1 · デイリーアップデート","Who it's for":"こんな方へ","Discover K-Culture":"Kカルチャーを知る","Festivals & Places · 축제·방문지":"祭りと訪問地","Explore Korea · 전국 여행":"韓国全土を旅する","Itinerary Planner · 일정 추천":"旅程プランナー","Living in Korea · 한국 생활 가이드":"韓国生活ガイド","Track 2 · Evergreen Library — Fixed Guides · 고정 생활 가이드":"トラック2 · 固定生活ガイド集","Health & Money in Korea · 건강보험 · 저축성 보험 이해하기":"韓国の健康とお金 · 健康保険 · 貯蓄型保険の理解","Trending Now · Instagram · Reels · Shorts":"今のトレンド · Instagram · リール · ショート","K-Pop · Concerts · K-Culture · K-Food":"K-POP · コンサート · Kカルチャー · Kフード","K-Shop · 인기 상품":"Kショップ · 人気商品","Consulting & Services · 1:1 Consulting $10–$40":"コンサルティングとサービス · 1:1相談 $10–$40","On-the-ground services · 현장 서비스":"現地サービス","Request Desk · 리퀘스트 데스크":"お問い合わせデスク","Q&A Board · 질문과 답변":"Q&A掲示板","Korean Culture Experiences · 한국문화 체험 — B2B 협업 & B2C 투어":"韓国文化体験 — B2B協業 & B2Cツアー","Gwangju–Jeonnam Local Experiences · 광주·전남 지자체 연계 체험":"光州・全南の自治体連携体験","Experience Tours · 독특한 한국 체험 투어 — 당일 · 1박2일 · 2박3일":"体験ツアー — 日帰り · 1泊2日 · 2泊3日","For Business · B2B":"ビジネス · B2B","How this site makes money":"このサイトの収益構造","Community voices":"コミュニティの声","FAQ":"よくある質問","For the Daon team · 다온 본부장님 전달용":"ダオン・チームへの引き継ぎ",
+"Today in Korea — new policies & useful news":"今日の韓国 —<br/>新しい政策と役立つニュース",
+"You want Korea — so why does it still feel so far away?":"韓国に行きたいのに —<br/>なぜまだ遠く感じるのでしょう？",
+"Not just K-pop. The whole culture, one story at a time.":"K-POPだけではありません。文化全体を、<br/>一つひとつの物語でお届けします。",
+"Korea's festival year, season by season.":"季節ごとに続く<br/>韓国の祭りの一年。",
+"Korea is bigger than Seoul. Every region has a story.":"韓国はソウルだけではありません。<br/>どの地域にも物語があります。",
+"Tell us your trip. We'll draft the days.":"旅の希望を教えてください。<br/>日ごとのプランを作ります。",
+"Living here is the easy part — once someone shows you how.":"ここでの暮らしは難しくありません —<br/>誰かが方法を教えてくれれば。",
+"Health insurance in Korea — and the savings-type kind, explained in plain English.":"韓国の健康保険 —<br/>そして貯蓄型保険まで、<br/>わかりやすく説明します。",
+"What Korea is watching, buying & eating this week":"今週、韓国が見て、買って、<br/>食べているもの",
+"The fan's Korea, without the rumours.":"噂なしで伝える<br/>ファンのための韓国。",
+"The products all over your feed — explained, priced, shippable.":"フィードで見たあの商品 —<br/>説明、価格、配送まで。",
+"Free to explore. Expert when it matters — for $10–$40.":"見るのは無料。大切な時は専門家へ —<br/>$10–$40。",
+"When a guide isn't enough, we arrange the real thing.":"ガイドだけでは足りない時、<br/>実際に手配します。",
+"One door for everything: consulting, cars, guides, buying & questions":"すべては一つの窓口へ：<br/>相談、車、ガイド、購入代行、質問",
+"Ask in public — everyone learns from the answer":"公開で質問しましょう —<br/>答えはみんなの役に立ちます",
+"체험은 두 갈래로 운영합니다 대학 협업, 그리고 여행자 투어":"体験は二つの形で運営します<br/>大学との協業、そして旅行者ツアー",
+"Korea's south, the way locals actually experience it":"地元の人が実際に楽しむ<br/>韓国の南部",
+"The Korea most visitors never get to see":"ほとんどの訪問者が見られない韓国",
+"Opportunities with global residents. Growth for your company.":"グローバル居住者との機会。<br/>貴社の成長につながります。",
+"One audience, six revenue streams":"一つの読者層、六つの収益源",
+"Loved by people who now call Korea home":"今は韓国を家と呼ぶ人々の物語",
+"Before you ask…":"お問い合わせの前に…",
+"Your Korea chapter starts with one conversation.":"あなたの韓国の物語は<br/>一度の会話から<br/>始まります。",
+"Launch handoff — domain & hosting":"公開引き継ぎ — ドメインとホスティング",
+"Everyday Korea, answered the way a foreigner support center would.":"外国人支援センターのように答える、日常の韓国生活ガイド。",
+"Fresh every morning: policy changes that affect foreign residents, deadlines you shouldn't miss, money-saving tips and free programs — each card stamped with its date and its official source. Newest on top. When a daily item settles into a permanent rule, it graduates into the Evergreen Library below.":"毎朝新しくお届けします：外国人居住者に影響する政策変更、見逃せない締切、節約のヒント、無料プログラム — 各カードには日付と公式情報源が表示されます。最新が一番上です。日常のニュースが固定のルールになったら、下の固定生活ガイドへ移ります。",
+"Language barriers, scattered information, products you can't buy from home, and rules nobody explains in English. We turn all of that into one clear, friendly system.":"言葉の壁、散らばった情報、自国では買えない商品、誰も英語で説明してくれないルール。そのすべてを、一つのわかりやすく親しみやすい仕組みに変えます。",
+"Five hundred years of tradition and the world's fastest-moving pop culture — living side by side in one city.":"500年の伝統と世界で最も速く動くポップカルチャーが、一つの都市で並んで生きています。",
+"Pick a topic. Every guide ends with the exact documents, apps and Korean phrases you need.":"テーマを選んでください。すべてのガイドの最後に、必要な書類、アプリ、韓国語フレーズが正確にまとまっています。",
+"Free guides answer most things. When you need a person, a car, a guide, or someone to buy and ship something for you — send one request here. We reply within 2 business days with next steps or a written quote. Asking costs nothing; you pay only after you approve a quote.":"無料ガイドでほとんど解決します。人、車、ガイド、または購入・発送してくれる誰かが必要な時は、ここから一度にご相談ください。営業日2日以内に次の手順か書面見積もりをお送りします。相談は無料で、見積もりを承認した後でのみお支払いいただきます。",
+"Guides are free forever. When you need a human — a visa question, a relocation, a trip plan — every 1:1 consulting quote falls between $10 and $40. Tell us the question and we confirm the format that fits your question; no hidden upsells.":"ガイドはずっと無料です。ビザの質問、移住、旅行計画など人が必要な時、1:1相談の見積もりはすべて$10–$40の範囲です。質問を教えていただければ合った形式を確認します。隠れた追加販売はありません。",
+"This is where free information turns into a working trip. Every service below starts at the Request Desk: tell us the region, date and group size — you get a written quote first, and you only pay after you approve it. No quote, no charge.":"無料情報が実際の旅に変わる場所です。以下のすべてのサービスはお問い合わせデスクから始まります：地域、日付、人数を教えていただければ、まず書面見積もりを受け取り、承認した後でのみお支払いいただきます。見積もりがなければ費用もかかりません。",
+"See the K-pop guide →":"K-POPガイドを見る →","Explore K-Culture →":"Kカルチャーを見る →","Food & living guides →":"食・生活ガイド →","Festival season map →":"祭りシーズンマップ →","Explore food guides →":"食ガイドを見る →","Plan a culture day →":"文化体験の一日を計画 →","See trending products →":"人気商品を見る →","K-pop & concert guide →":"K-POP・コンサートガイド →","Culture & etiquette guides →":"文化・マナーガイド →","Festival season map ↓":"祭りシーズンマップ ↓","Plan a winter festival trip →":"冬の祭り旅行を計画 →","Add it to my itinerary →":"旅程に追加 →","Blossom trip with car & guide →":"車とガイドで桜の旅 →","See experience tours →":"体験ツアーを見る →","Jeonju trip quote →":"全州旅行の見積もり →","Group trip & transfer →":"団体旅行・送迎の見積もり →","Draft my autumn days →":"秋の旅程を作る →","Heritage tour quote →":"文化遺産ツアーの見積もり →","✉ Request a festival trip":"✉ 祭り旅行を相談","Ask the Request Desk →":"お問い合わせデスクに聞く →","Send this itinerary for a quote →":"この旅程で見積もりを依頼 →","Copy itinerary":"旅程をコピー","⬇ Download (.txt)":"⬇ ダウンロード (.txt)","✉ Get a quote for this plan":"✉ このプランの見積もり","Experience tours":"体験ツアー","✉ Ask about consulting":"✉ 相談について聞く","See consulting guide prices":"相談の目安価格を見る","Reset":"リセット","Show more guides ↓":"ガイドをさらに表示 ↓","Ask the Info Desk 1:1 ↗":"情報デスクに1:1で聞く ↗","Ask us a question by email →":"メールで質問する →","Concert-day car & guide →":"公演日の車とガイド →","Ask in Q&A →":"Q&Aで質問 →","Plan a fan day →":"ファンの一日を計画 →","K-Food stories →":"Kフードの物語 →","Explore regions →":"地域を見る →","Buying proxy request →":"購入代行を相談 →","First-week guides →":"最初の1週間ガイド →","Group quote →":"団体見積もり →","✉ Plan my K-pop trip":"✉ K-POP旅行を計画","1:1 consulting $10–$40":"1:1相談 $10–$40","Visit BOJAGI ↗":"BOJAGIを見る ↗","Ask about corporate gifting":"企業ギフトを相談","✉ Buying proxy request":"✉ 購入代行を相談","Request a quote →":"見積もりを依頼 →","Send via my email app ↗":"メールアプリで送信 ↗","Post question & notify the team ↗":"質問を投稿してチームに通知 ↗","협업 문의하기 →":"協業を相談 →","체험 투어 코스 보기 ↓":"体験ツアーコースを見る ↓","⬇ 협업 제안서 요약 (.txt)":"⬇ 協業提案の概要 (.txt)","⬇ 협업 문의 양식 (.txt)":"⬇ 協業相談フォーム (.txt)","협업 문의 보내기 — 메일 앱으로 ↗":"協業相談をメールアプリで送信 ↗","문의 내용 복사하기":"相談内容をコピー","이 프로그램 협업 문의하기 →":"このプログラムの協業を相談 →","지자체 협업 제안하기 →":"自治体協業を提案 →","✉ 협업 문의하기":"✉ 協業を相談","겨울 추천 코스 신청하기 →":"冬のおすすめコースを申込 →","봄 코스 신청하기 →":"春のコースを申込 →","여름 코스 신청하기 →":"夏のコースを申込 →","가을 코스 신청하기 →":"秋のコースを申込 →","Request this tour →":"このツアーを申込 →","단체·대학 협업으로 문의 →":"団体・大学協業で相談 →","✉ Tour quote request":"✉ ツアー見積もり依頼","Campus·전남 협업":"キャンパス・全南協業","✉ Business inquiry":"✉ ビジネス相談","See it in the K-Shop →":"Kショップで見る →","Still stuck? Ask 1:1 →":"まだ困っていますか？1:1で聞く →","Install":"インストール","Install now":"今すぐインストール",
+"✉ Send a request 요청 보내기":"✉ お問い合わせを送る","How a request becomes a booking":"お問い合わせが予約になるまで","Languages — our plan 언어 계획":"言語 — 私たちの計画","❓ Ask a question 질문 남기기":"❓ 質問する",
+"Your name":"お名前","Email — where our reply goes":"メール — 返信先","What do you need?":"何が必要ですか？","Region":"地域","Date or period (if any)":"日付または期間（あれば）","Reply language":"返信言語","Details — route, group size, items to buy, your question":"詳細 — ルート、人数、購入品、質問","Nickname":"ニックネーム","Email (not shown on the board)":"メール（掲示板には表示されません）","Category":"分類","Your question":"質問","Details (optional)":"詳細（任意）","Email":"メール","I am a…":"私は…","What are you planning?":"何を計画していますか？",
+"Send the request":"お問い合わせを送る","One form, one inbox — consulting, cars, guides, buying proxy, anything.":"フォーム一つ、受信箱一つ — 相談、車、ガイド、購入代行、何でもどうぞ。","Get a reply in your language":"ご希望の言語で返信を受け取る","Within 2 business days: an answer, a booking link for consulting, or a written quote for a service.":"営業日2日以内に、回答、相談の予約リンク、またはサービスの書面見積もりをお送りします。","Approve before you pay":"支払いの前に承認","Quotes state the full price — car, guide, fees, shipping — before any payment. No approval, no charge.":"見積もりには車、ガイド、手数料、送料を含む総額が支払い前に表示されます。承認しなければ請求されません。","We stay reachable on the day":"当日も連絡できるように","Driver and guide details, pickup points and a contact channel in your language on service day.":"サービス当日に、ドライバーとガイドの情報、集合場所、ご希望の言語で連絡できる方法をお知らせします。",
+"Shops & Services":"ショップとサービス","Follow the trends":"トレンドをフォロー"
+},
+zh:{
+"Culture":"文化","🗓 Daily":"🗓 每日更新","Explore":"全国旅行","🧳 Planner":"🧳 行程规划","Living":"韩国生活","Info Desk":"生活信息台","Trending":"热门趋势","K-Shop":"K-Shop 商店","Services":"服务","🎓 Campus·전남":"🎓 校园·全南","🧭 Experiences":"🧭 体验之旅","✉ Request":"✉ 咨询","Business":"商务合作","Request ↗":"咨询 ↗",
+"✦ Korea, explained by people who live it — 외국인을 위한 한국 생활·문화 플랫폼":"✦ 由在韩国生活的人讲解韩国 — 面向外国人的韩国生活·文化平台",
+"Start your Korea life ↗":"开启韩国生活 ↗","🗺 Explore all of Korea":"🗺 探索韩国全境","▶ Watch what's trending":"▶ 观看热门视频",
+"✦ New — get a day-by-day Korea itinerary in 30 seconds 일정 추천받기 →":"✦ 新功能 — 30秒生成逐日韩国旅行行程 →",
+"Living guides with official sources":"附官方来源的生活指南","Countries in community":"社区参与国家","Revenue-ready services":"可直接申请的服务","Provinces & metro cities covered":"覆盖的广域市·道","4-language request replies":"以4种语言回复咨询",
+"Gyeongbokgung · Seoul":"景福宫 · 首尔","💜 K-pop light-stick ocean Shorts & Reels every week":"💜 K-pop应援棒海洋 · 每周短视频与Reels",
+"BUILT FOR COLLABORATION WITH BRANDS, INSTITUTIONS & CREATORS":"为与品牌、机构和创作者合作而建",
+"Track 1 · Daily Updates · 매일 업데이트":"栏目1 · 每日更新","Who it's for":"适合谁","Discover K-Culture":"了解K文化","Festivals & Places · 축제·방문지":"节庆与景点","Explore Korea · 전국 여행":"探索韩国全境","Itinerary Planner · 일정 추천":"行程规划","Living in Korea · 한국 생활 가이드":"韩国生活指南","Track 2 · Evergreen Library — Fixed Guides · 고정 생활 가이드":"栏目2 · 固定生活指南库","Health & Money in Korea · 건강보험 · 저축성 보험 이해하기":"韩国的健康与金钱 · 健康保险 · 储蓄型保险解读","Trending Now · Instagram · Reels · Shorts":"当前热门 · Instagram · Reels · Shorts","K-Pop · Concerts · K-Culture · K-Food":"K-pop · 演唱会 · K文化 · K美食","K-Shop · 인기 상품":"K-Shop · 热门商品","Consulting & Services · 1:1 Consulting $10–$40":"咨询与服务 · 一对一咨询 $10–$40","On-the-ground services · 현장 서비스":"实地服务","Request Desk · 리퀘스트 데스크":"咨询台","Q&A Board · 질문과 답변":"问答版","Korean Culture Experiences · 한국문화 체험 — B2B 협업 & B2C 투어":"韩国文化体验 — B2B合作 & B2C旅行","Gwangju–Jeonnam Local Experiences · 광주·전남 지자체 연계 체험":"光州·全南地方政府联动体验","Experience Tours · 독특한 한국 체험 투어 — 당일 · 1박2일 · 2박3일":"体验之旅 — 一日 · 两天一夜 · 三天两夜","For Business · B2B":"商务 · B2B","How this site makes money":"本站的盈利方式","Community voices":"社区声音","FAQ":"常见问题","For the Daon team · 다온 본부장님 전달용":"致Daon团队的交接",
+"Today in Korea — new policies & useful news":"今日韩国 —<br/>新政策与实用资讯",
+"You want Korea — so why does it still feel so far away?":"你向往韩国 —<br/>为什么仍觉得遥远？",
+"Not just K-pop. The whole culture, one story at a time.":"不只是K-pop。整个文化，<br/>一个故事一个故事讲给你听。",
+"Korea's festival year, season by season.":"四季流转的<br/>韩国节庆之年。",
+"Korea is bigger than Seoul. Every region has a story.":"韩国不止首尔。<br/>每个地区都有故事。",
+"Tell us your trip. We'll draft the days.":"告诉我们你的旅行。<br/>我们来规划每一天。",
+"Living here is the easy part — once someone shows you how.":"在这里生活其实不难 —<br/>只要有人告诉你方法。",
+"Health insurance in Korea — and the savings-type kind, explained in plain English.":"韩国的健康保险 —<br/>以及储蓄型保险，<br/>用简单的话讲清楚。",
+"What Korea is watching, buying & eating this week":"本周韩国在看什么、买什么、<br/>吃什么",
+"The fan's Korea, without the rumours.":"没有传闻的<br/>粉丝眼中的韩国。",
+"The products all over your feed — explained, priced, shippable.":"你动态里刷到的那些商品 —<br/>讲解、价格、配送一应俱全。",
+"Free to explore. Expert when it matters — for $10–$40.":"免费浏览。关键时刻找专家 —<br/>$10–$40。",
+"When a guide isn't enough, we arrange the real thing.":"当指南不够时，<br/>我们来实际安排。",
+"One door for everything: consulting, cars, guides, buying & questions":"所有需求一个入口：<br/>咨询、用车、导游、代购与提问",
+"Ask in public — everyone learns from the answer":"公开提问 —<br/>每个人都能从回答中受益",
+"체험은 두 갈래로 운영합니다 대학 협업, 그리고 여행자 투어":"体验以两种方式运营<br/>大学合作，以及旅行者之旅",
+"Korea's south, the way locals actually experience it":"本地人真正体验的<br/>韩国南部",
+"The Korea most visitors never get to see":"大多数访客看不到的韩国",
+"Opportunities with global residents. Growth for your company.":"与全球居民的机遇。<br/>助力贵公司成长。",
+"One audience, six revenue streams":"一个受众群，六种收入来源",
+"Loved by people who now call Korea home":"如今把韩国当作家的人们的故事",
+"Before you ask…":"咨询之前…",
+"Your Korea chapter starts with one conversation.":"你的韩国篇章<br/>从一次对话<br/>开始。",
+"Launch handoff — domain & hosting":"上线交接 — 域名与托管",
+"Everyday Korea, answered the way a foreigner support center would.":"像外国人支援中心一样解答日常韩国生活。",
+"Fresh every morning: policy changes that affect foreign residents, deadlines you shouldn't miss, money-saving tips and free programs — each card stamped with its date and its official source. Newest on top. When a daily item settles into a permanent rule, it graduates into the Evergreen Library below.":"每天清晨更新：影响外国居民的政策变化、不容错过的截止日期、省钱技巧和免费项目 — 每张卡片都标注日期和官方来源。最新在最上方。当日常资讯成为固定规则后，会移入下方的固定生活指南库。",
+"Language barriers, scattered information, products you can't buy from home, and rules nobody explains in English. We turn all of that into one clear, friendly system.":"语言障碍、分散的信息、在家买不到的商品、没人用英文解释的规则。我们把这一切变成一个清晰、友好的系统。",
+"Five hundred years of tradition and the world's fastest-moving pop culture — living side by side in one city.":"五百年的传统与世界上变化最快的流行文化，在同一座城市并肩而生。",
+"Pick a topic. Every guide ends with the exact documents, apps and Korean phrases you need.":"选择一个主题。每份指南结尾都准确列出你需要的文件、应用和韩语表达。",
+"Free guides answer most things. When you need a person, a car, a guide, or someone to buy and ship something for you — send one request here. We reply within 2 business days with next steps or a written quote. Asking costs nothing; you pay only after you approve a quote.":"免费指南能解答大多数问题。当你需要真人、用车、导游，或需要有人代购并寄送时 — 在这里一次提交即可。我们会在2个工作日内回复下一步或书面报价。咨询免费；只有在你批准报价后才付款。",
+"Guides are free forever. When you need a human — a visa question, a relocation, a trip plan — every 1:1 consulting quote falls between $10 and $40. Tell us the question and we confirm the format that fits your question; no hidden upsells.":"指南永久免费。当你需要真人帮助 — 签证问题、搬迁、旅行计划 — 一对一咨询报价都在$10–$40之间。告诉我们问题，我们会确认适合的形式；没有隐藏推销。",
+"This is where free information turns into a working trip. Every service below starts at the Request Desk: tell us the region, date and group size — you get a written quote first, and you only pay after you approve it. No quote, no charge.":"这里是免费信息变成实际旅行的地方。以下所有服务都从咨询台开始：告诉我们地区、日期和人数 — 先收到书面报价，批准后才付款。没有报价，就不收费。",
+"See the K-pop guide →":"查看K-pop指南 →","Explore K-Culture →":"探索K文化 →","Food & living guides →":"美食·生活指南 →","Festival season map →":"节庆季节地图 →","Explore food guides →":"查看美食指南 →","Plan a culture day →":"规划文化体验日 →","See trending products →":"查看热门商品 →","K-pop & concert guide →":"K-pop·演唱会指南 →","Culture & etiquette guides →":"文化·礼仪指南 →","Festival season map ↓":"节庆季节地图 ↓","Plan a winter festival trip →":"规划冬季节庆之旅 →","Add it to my itinerary →":"加入我的行程 →","Blossom trip with car & guide →":"用车+导游赏花之旅 →","See experience tours →":"查看体验之旅 →","Jeonju trip quote →":"全州旅行报价 →","Group trip & transfer →":"团体旅行·接送报价 →","Draft my autumn days →":"规划我的秋日行程 →","Heritage tour quote →":"文化遗产之旅报价 →","✉ Request a festival trip":"✉ 咨询节庆之旅","Ask the Request Desk →":"向咨询台提问 →","Send this itinerary for a quote →":"用此行程请求报价 →","Copy itinerary":"复制行程","⬇ Download (.txt)":"⬇ 下载 (.txt)","✉ Get a quote for this plan":"✉ 获取此计划报价","Experience tours":"体验之旅","✉ Ask about consulting":"✉ 咨询相关问题","See consulting guide prices":"查看咨询参考价格","Reset":"重置","Show more guides ↓":"显示更多指南 ↓","Ask the Info Desk 1:1 ↗":"向信息台一对一提问 ↗","Ask us a question by email →":"通过邮件提问 →","Concert-day car & guide →":"演出日用车+导游 →","Ask in Q&A →":"在问答版提问 →","Plan a fan day →":"规划粉丝一日 →","K-Food stories →":"K美食故事 →","Explore regions →":"探索地区 →","Buying proxy request →":"代购咨询 →","First-week guides →":"第一周指南 →","Group quote →":"团体报价 →","✉ Plan my K-pop trip":"✉ 规划K-pop之旅","1:1 consulting $10–$40":"一对一咨询 $10–$40","Visit BOJAGI ↗":"访问BOJAGI ↗","Ask about corporate gifting":"咨询企业礼品","✉ Buying proxy request":"✉ 代购咨询","Request a quote →":"请求报价 →","Send via my email app ↗":"通过我的邮件应用发送 ↗","Post question & notify the team ↗":"发布问题并通知团队 ↗","협업 문의하기 →":"咨询合作 →","체험 투어 코스 보기 ↓":"查看体验之旅路线 ↓","⬇ 협업 제안서 요약 (.txt)":"⬇ 合作提案概要 (.txt)","⬇ 협업 문의 양식 (.txt)":"⬇ 合作咨询表 (.txt)","협업 문의 보내기 — 메일 앱으로 ↗":"通过邮件应用发送合作咨询 ↗","문의 내용 복사하기":"复制咨询内容","이 프로그램 협업 문의하기 →":"咨询此项目合作 →","지자체 협업 제안하기 →":"提出地方政府合作 →","✉ 협업 문의하기":"✉ 咨询合作","겨울 추천 코스 신청하기 →":"申请冬季推荐路线 →","봄 코스 신청하기 →":"申请春季路线 →","여름 코스 신청하기 →":"申请夏季路线 →","가을 코스 신청하기 →":"申请秋季路线 →","Request this tour →":"申请此旅行 →","단체·대학 협업으로 문의 →":"以团体·大学合作咨询 →","✉ Tour quote request":"✉ 旅行报价请求","Campus·전남 협업":"校园·全南合作","✉ Business inquiry":"✉ 商务咨询","See it in the K-Shop →":"在K-Shop查看 →","Still stuck? Ask 1:1 →":"还卡住吗？一对一提问 →","Install":"安装","Install now":"立即安装",
+"✉ Send a request 요청 보내기":"✉ 发送咨询","How a request becomes a booking":"咨询如何变成预订","Languages — our plan 언어 계획":"语言 — 我们的计划","❓ Ask a question 질문 남기기":"❓ 提问",
+"Your name":"姓名","Email — where our reply goes":"邮箱 — 回复发送地址","What do you need?":"你需要什么？","Region":"地区","Date or period (if any)":"日期或时间段（如有）","Reply language":"回复语言","Details — route, group size, items to buy, your question":"详情 — 路线、人数、代购物品、你的问题","Nickname":"昵称","Email (not shown on the board)":"邮箱（不在版面公开）","Category":"分类","Your question":"你的问题","Details (optional)":"详情（可选）","Email":"邮箱","I am a…":"我是…","What are you planning?":"你计划做什么？",
+"Send the request":"发送咨询","One form, one inbox — consulting, cars, guides, buying proxy, anything.":"一张表、一个邮箱 — 咨询、用车、导游、代购，什么都可以。","Get a reply in your language":"用你的语言收到回复","Within 2 business days: an answer, a booking link for consulting, or a written quote for a service.":"2个工作日内：答复、咨询预订链接，或服务书面报价。","Approve before you pay":"付款前先批准","Quotes state the full price — car, guide, fees, shipping — before any payment. No approval, no charge.":"报价在付款前列明总价 — 用车、导游、费用、运费。不批准，不收费。","We stay reachable on the day":"当天保持联系","Driver and guide details, pickup points and a contact channel in your language on service day.":"服务当天告知司机与导游信息、集合地点，以及用你的语言联系的方式。",
+"Explore":"探索","Shops & Services":"商店与服务","Follow the trends":"关注趋势"
+},
+en:{
+"체험은 두 갈래로 운영합니다 대학 협업, 그리고 여행자 투어":"Experiences run two ways<br/>university collaboration, and traveler tours",
+"협업 문의하기 →":"Ask about collaboration →","체험 투어 코스 보기 ↓":"See experience tour courses ↓","⬇ 협업 제안서 요약 (.txt)":"⬇ Collaboration proposal summary (.txt)","⬇ 협업 문의 양식 (.txt)":"⬇ Collaboration inquiry form (.txt)","협업 문의 보내기 — 메일 앱으로 ↗":"Send collaboration inquiry — via email app ↗","문의 내용 복사하기":"Copy inquiry text","이 프로그램 협업 문의하기 →":"Ask about collaborating on this program →","지자체 협업 제안하기 →":"Propose local-government collaboration →","✉ 협업 문의하기":"✉ Collaboration inquiry","겨울 추천 코스 신청하기 →":"Apply for the winter course →","봄 코스 신청하기 →":"Apply for the spring course →","여름 코스 신청하기 →":"Apply for the summer course →","가을 코스 신청하기 →":"Apply for the autumn course →","단체·대학 협업으로 문의 →":"Ask as a group / university collaboration →","Campus·전남 협업":"Campus · Jeonnam collaboration"
+}};
+
+T.ko["Menu, section titles, buttons and core guidance now switch between four languages at the top of the page. Detailed guides stay in English with Korean phrases and official-source links, so visa and housing details are never distorted by translation. Replies are available in all four languages:"]="메뉴, 섹션 제목, 버튼과 핵심 안내는 이제 페이지 상단에서 네 가지 언어로 바꿀 수 있습니다. 상세 가이드는 한국어 표현과 공식 출처 링크를 포함한 영어로 유지해, 비자와 주거 정보가 번역으로 왜곡되지 않게 합니다. 네 가지 언어 모두로 답변드립니다:";
+T.ja["Menu, section titles, buttons and core guidance now switch between four languages at the top of the page. Detailed guides stay in English with Korean phrases and official-source links, so visa and housing details are never distorted by translation. Replies are available in all four languages:"]="メニュー、見出し、ボタン、主要案内は、ページ上部で4言語に切り替えられます。詳細ガイドは韓国語フレーズと公式情報源リンク付きの英語のままにし、ビザや住まいの情報が翻訳で歪まないようにしています。返信は4言語すべてで可能です：";
+T.zh["Menu, section titles, buttons and core guidance now switch between four languages at the top of the page. Detailed guides stay in English with Korean phrases and official-source links, so visa and housing details are never distorted by translation. Replies are available in all four languages:"]="菜单、章节标题、按钮和核心指南现在可在页面顶部切换四种语言。详细指南保留英文，并附韩语表达和官方来源链接，避免签证与住房信息因翻译而失真。四种语言均可回复：";
+T.ko["Why not every guide at once? A wrong visa or housing translation can cost a reader real money — so detailed guides keep the checked English text, Korean phrases and official sources until each translation is human-checked."]="왜 모든 가이드를 한 번에 번역하지 않나요? 비자나 주거 번역이 틀리면 독자가 실제 돈을 잃을 수 있기 때문입니다. 그래서 각 번역이 사람의 확인을 받을 때까지 상세 가이드는 검수된 영어 본문, 한국어 표현, 공식 출처를 유지합니다.";
+T.ja["Why not every guide at once? A wrong visa or housing translation can cost a reader real money — so detailed guides keep the checked English text, Korean phrases and official sources until each translation is human-checked."]="なぜすべてのガイドを一度に翻訳しないのですか？ビザや住まいの翻訳を間違えると、読者が実際のお金を失うことがあるからです。そのため、各翻訳が人の確認を受けるまで、詳細ガイドは確認済みの英語本文、韓国語フレーズ、公式情報源を維持します。";
+T.zh["Why not every guide at once? A wrong visa or housing translation can cost a reader real money — so detailed guides keep the checked English text, Korean phrases and official sources until each translation is human-checked."]="为什么不一次翻译所有指南？签证或住房翻译出错可能让读者损失真金白银。因此，在每种翻译经过人工核对之前，详细指南保留已核对的英文原文、韩语表达和官方来源。";
+
+[["❄ Winter in Korea · Dec–Feb 겨울 시즌","❄ 한국의 겨울 · 12–2월","❄ 韓国の冬 · 12–2月","❄ 韩国的冬天 · 12–2月"],
+["🌸 Spring in Korea · Mar–May 봄 시즌","🌸 한국의 봄 · 3–5월","🌸 韓国の春 · 3–5月","🌸 韩国的春天 · 3–5月"],
+["🌊 Summer in Korea · Jun–Aug 여름 시즌","🌊 한국의 여름 · 6–8월","🌊 韓国の夏 · 6–8月","🌊 韩国的夏天 · 6–8月"],
+["🍂 Autumn in Korea · Sep–Nov 가을 시즌","🍂 한국의 가을 · 9–11월","🍂 韓国の秋 · 9–11月","🍂 韩国的秋天 · 9–11月"]].forEach(function(r){T.ko[r[0]]=r[1];T.ja[r[0]]=r[2];T.zh[r[0]]=r[3];});
+var SEL="#seasonBadge,.navlinks a,header .navright .btn,.eyebrow,.heroBtns a,.heroPlannerLink,.heroStats span,.badgeFloat,.phone figcaption,.strip p,.kicker,h2,#infodesk>h3,.sub,.ctaStrip h3,.ctaStrip p,a.btn,button.btn,a.more,.qaCta,#request h3,#request label,#consult label,.steps4 b,.steps4 span,footer h4,footer .cols a,#request .rsub,.langNote";
+function norm(s){return (s||"").replace(/\s+/g," ").trim();}
+function pattern(text,lang){
+ var m=text.match(/^Plan an? (.+) trip →$/);
+ if(m&&CITIES[m[1]]){var c=CITIES[m[1]];return lang==="ko"?c[0]+" 여행 짜기 →":lang==="ja"?c[1]+"旅行を計画 →":lang==="zh"?"规划"+c[2]+"之旅 →":text;}
+ m=text.match(/^Book (.+) — (\$\d+) ↗$/);
+ if(m){return lang==="ko"?m[1]+" 예약 — "+m[2]+" ↗":lang==="ja"?m[1]+"を予約 — "+m[2]+" ↗":lang==="zh"?"预订"+m[1]+" — "+m[2]+" ↗":text;}
+ if(/^Email \S+@\S+( →)?$/.test(text)){return lang==="ko"?"이메일 "+text.replace(/^Email /,""):lang==="ja"?"メール "+text.replace(/^Email /,""):lang==="zh"?"邮箱 "+text.replace(/^Email /,""):text;}
+ return null;
+}
+var current="en",applying=false;
+function apply(lang){
+ if(!T[lang]&&lang!=="en")lang="en";
+ current=lang;applying=true;
+ document.documentElement.lang=lang==="zh"?"zh-CN":lang;
+ document.title=TITLES[lang]||TITLES.en;
+ var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",DESCS[lang]||DESCS.en);
+ document.querySelectorAll("[data-en]").forEach(function(el){
+  var v=el.getAttribute("data-"+lang)||el.getAttribute("data-en");
+  if(el.tagName==="H1"&&lang!=="en"){el.textContent=v;}else{el.innerHTML=v;}
+ });
+ document.querySelectorAll(SEL).forEach(function(el){
+  if(!el.dataset.i18nOrig)el.dataset.i18nOrig=el.innerHTML;
+  var key=norm(el.dataset.i18nOrig.replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&nbsp;/g," "));
+  var dict=T[lang]||{};
+  var out=dict[key]||pattern(key,lang)||el.dataset.i18nOrig;
+  if(el.innerHTML!==out)el.innerHTML=out;
+ });
+ var gs=document.getElementById("guideSearch");
+ if(gs){gs.placeholder=lang==="ko"?"키워드로 검색 — “ARC”, “전세”, “쓰레기”, “건강보험”, “면허”…":lang==="ja"?"キーワードで検索 —「ARC」「チョンセ」「ごみ」「健康保険」「免許」…":lang==="zh"?"按关键词搜索 — “ARC”“全租”“垃圾”“健康保险”“驾照”…":"Search by keyword — try “ARC”, “jeonse”, “trash”, “건강보험”, “license”…";}
+ var rl=document.getElementById("rLang");
+ if(rl)rl.selectedIndex=lang==="ko"?1:lang==="ja"?2:lang==="zh"?3:0;
+ document.documentElement.style.setProperty("--request-label",JSON.stringify(lang==="ko"?"문의 ↗":lang==="ja"?"相談 ↗":lang==="zh"?"咨询 ↗":"Request ↗"));
+ var sel=document.getElementById("langSelect");if(sel)sel.value=lang;
+ try{localStorage.setItem("annyeong-lang",lang);}catch(e){}
+ applying=false;
+}
+var sel=document.getElementById("langSelect");
+if(sel)sel.addEventListener("change",function(){apply(sel.value);});
+var saved="en";try{saved=localStorage.getItem("annyeong-lang")||"en";}catch(e){}
+apply(saved);
+var timer=null;
+new MutationObserver(function(muts){
+ if(applying||current==="en")return;
+ var relevant=muts.some(function(m){return Array.prototype.some.call(m.addedNodes,function(n){return n.nodeType===1&&(n.matches(SEL)||n.querySelector(SEL));});});
+ if(!relevant)return;
+ clearTimeout(timer);timer=setTimeout(function(){apply(current);},120);
+}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
 </body>
 </html>
