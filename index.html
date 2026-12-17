@@ -777,6 +777,35 @@ img{height:auto}
 @media(max-width:1180px){.langSelect{max-width:104px}}
 @media(max-width:480px){.langSelect{max-width:88px;font-size:12.5px;padding:0 4px}.nav{gap:7px}.logo{font-size:16px}.navright{gap:6px}}
 @media(max-width:380px){.langSelect{max-width:76px}.logo{font-size:14px}.navright .btn{padding:9px 8px!important}}
+
+/* DAILY KOREAN WORD PUZZLE */
+.puzzleSec{background:linear-gradient(180deg,var(--gold-soft),var(--bg) 85%);padding:64px 0 72px}
+.puzzleKicker{text-align:center;color:var(--pink);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.puzzleTitle{font-family:var(--serif);font-size:clamp(30px,4vw,44px);line-height:1.16;font-weight:700;margin:0 0 16px;text-align:center}
+.puzzleSub{color:var(--ink2);font-size:17px;text-align:center;max-width:760px;margin:0 auto 36px}
+.puzzleCard{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 28px}
+.puzzleMeta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:18px}
+.puzzleClue{font-size:20px;font-weight:800;text-align:center;margin:0 0 6px}
+.puzzleClueSub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 22px}
+.puzzleSlots{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;min-height:64px}
+.puzzleSlot{width:60px;height:64px;border:2px dashed var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;font-family:"Noto Sans KR",sans-serif;background:var(--bg)}
+.puzzleSlot.filled{border-style:solid;border-color:var(--green);background:var(--green-soft)}
+.puzzleTiles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.puzzleTile{min-width:60px;height:64px;padding:0 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:30px;font-weight:900;font-family:"Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(27,77,62,.10)}
+.puzzleTile:hover{border-color:var(--gold)}
+.puzzleTile.used{opacity:.25;pointer-events:none}
+.puzzleBtns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.puzzleBtn{border-radius:14px;padding:12px 20px;font-weight:800;font-size:15px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.puzzleBtn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.puzzleMsg{text-align:center;font-weight:800;min-height:28px;margin:18px 0 0}
+.puzzleMsg.ok{color:var(--mint)} .puzzleMsg.no{color:var(--coral)}
+.puzzleAnswer{display:none;margin-top:20px;border-top:1px solid var(--line);padding-top:20px;text-align:center}
+.puzzleAnswer.show{display:block}
+.puzzleWord{font-size:40px;font-weight:900;font-family:"Noto Sans KR",sans-serif;line-height:1.2}
+.puzzleRoman{color:var(--gold-d);font-weight:800;margin-bottom:10px}
+.puzzleExample{font-size:17px;margin:8px 0 2px}
+.puzzleExampleEn{color:var(--muted);font-size:14px;margin:0}
+@media(max-width:540px){.puzzleCard{padding:24px 18px}.puzzleSlot,.puzzleTile{min-width:52px;width:52px;height:58px;font-size:26px}}
 </style>
 </head>
 <body>
@@ -785,7 +814,7 @@ img{height:auto}
   <div class="wrap nav">
     <a class="logo" href="#top">annyeong<b>·</b>korea<small>K-LIFE PLATFORM</small></a>
     <nav class="navlinks" id="navlinks">
-      <a href="#culture">Culture</a><a href="#daily" title="Daily Updates" style="color:var(--gold-d);font-weight:800">🗓 Daily</a><a href="#regions" title="Explore Korea">Explore</a><a href="#planner" title="Itinerary planner — 일정 추천" style="color:var(--gold-d);font-weight:800">🧳 Planner</a><a href="#living" title="Living in Korea">Living</a><a href="#infodesk" title="Life Info Desk">Info Desk</a><a href="#trending">Trending</a><a href="#shop">K-Shop</a><a href="#services">Services</a><a href="#campus" title="University culture programs & Jeonnam experiences" style="color:var(--gold-d);font-weight:800">🎓 Campus·전남</a><a href="#experiences" title="Experience tours — day, 1-night & 2-night courses" style="color:var(--gold-d);font-weight:800">🧭 Experiences</a><a href="#tours" title="Tour products — festival group tours, sponsored, private & custom" style="color:var(--gold-d);font-weight:800">🎟 Tours</a><a href="#event-promo" title="Event promotion for organizers">📣 Event Promo</a><a href="#request" title="Request Desk" style="color:var(--gold-d);font-weight:800">✉ Request</a><a href="#business" title="For Business">Business</a>
+      <a href="#culture">Culture</a><a href="#daily" title="Daily Updates" style="color:var(--gold-d);font-weight:800">🗓 Daily</a><a href="#puzzle" title="Daily Korean word puzzle — 오늘의 한국어 낱말퍼즐" style="color:var(--gold-d);font-weight:800">🧩 Puzzle</a><a href="#regions" title="Explore Korea">Explore</a><a href="#planner" title="Itinerary planner — 일정 추천" style="color:var(--gold-d);font-weight:800">🧳 Planner</a><a href="#living" title="Living in Korea">Living</a><a href="#infodesk" title="Life Info Desk">Info Desk</a><a href="#trending">Trending</a><a href="#shop">K-Shop</a><a href="#services">Services</a><a href="#campus" title="University culture programs & Jeonnam experiences" style="color:var(--gold-d);font-weight:800">🎓 Campus·전남</a><a href="#experiences" title="Experience tours — day, 1-night & 2-night courses" style="color:var(--gold-d);font-weight:800">🧭 Experiences</a><a href="#tours" title="Tour products — festival group tours, sponsored, private & custom" style="color:var(--gold-d);font-weight:800">🎟 Tours</a><a href="#event-promo" title="Event promotion for organizers">📣 Event Promo</a><a href="#request" title="Request Desk" style="color:var(--gold-d);font-weight:800">✉ Request</a><a href="#business" title="For Business">Business</a>
     </nav>
     <div class="navright">
       <select class="langSelect" id="langSelect" aria-label="Language / 언어 / 言語 / 语言">
@@ -874,6 +903,34 @@ img{height:auto}
     <div class="miniCard"><span class="season">Festivals</span><h3>Festival dates, verified</h3><p>Season windows live in the festival map; exact dates are posted here only after the organiser or VisitKorea confirms them.</p><a class="more" href="#festivals">Festival season map →</a></div>
   </div>
 
+</div></section>
+
+
+<!-- DAILY KOREAN WORD PUZZLE — a new word every day (date-seeded, static) -->
+<section class="puzzleSec" id="puzzle"><div class="wrap">
+  <div class="puzzleKicker" id="puzzleKicker">🧩 Daily Korean Word Puzzle · 오늘의 낱말퍼즐</div>
+  <div class="puzzleTitle" id="puzzleTitle">One Korean word a day</div>
+  <p class="puzzleSub" id="puzzleSub">A little side event for your Korea life: read the meaning, tap the syllable tiles in the right order, and learn today's word. A new puzzle arrives every day.</p>
+  <div class="puzzleCard">
+    <div class="puzzleMeta"><span id="puzzleDate"></span><span id="puzzleStreak"></span></div>
+    <p class="puzzleClue" id="puzzleClue"></p>
+    <p class="puzzleClueSub" id="puzzleClueSub"></p>
+    <div class="puzzleSlots" id="puzzleSlots" aria-live="polite"></div>
+    <div class="puzzleTiles" id="puzzleTiles"></div>
+    <div class="puzzleBtns">
+      <button type="button" class="puzzleBtn" id="puzzleUndo"></button>
+      <button type="button" class="puzzleBtn" id="puzzleHint"></button>
+      <button type="button" class="puzzleBtn primary" id="puzzleCheck"></button>
+      <button type="button" class="puzzleBtn" id="puzzleReveal"></button>
+    </div>
+    <p class="puzzleMsg" id="puzzleMsg" role="status"></p>
+    <div class="puzzleAnswer" id="puzzleAnswer">
+      <div class="puzzleWord" id="puzzleWord"></div>
+      <div class="puzzleRoman" id="puzzleRoman"></div>
+      <p class="puzzleExample" id="puzzleExample"></p>
+      <p class="puzzleExampleEn" id="puzzleExampleEn"></p>
+    </div>
+  </div>
 </div></section>
 
 <!-- WHO -->
@@ -4566,6 +4623,234 @@ new MutationObserver(function(muts){
  if(!relevant)return;
  clearTimeout(timer);timer=setTimeout(function(){apply(current);},120);
 }).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
+
+<script>
+/* Daily Korean word puzzle — date-seeded (Asia/Seoul), no server needed.
+   Same word for everyone all day; a new word tomorrow. */
+(function(){
+"use strict";
+/* [word, romanization, meaning EN, meaning JA, meaning ZH, meaning KO, example KO, example EN] */
+var WORDS=[
+["감사","gamsa","gratitude; thanks","感謝","感谢","고마운 마음","감사합니다!","Thank you!"],
+["사랑","sarang","love","愛","爱","소중히 아끼는 마음","사랑해요.","I love you."],
+["친구","chingu","friend","友達","朋友","가깝게 지내는 사람","친구랑 밥 먹었어요.","I ate with a friend."],
+["음식","eumsik","food","食べ物","食物","먹는 것","한국 음식이 맛있어요.","Korean food is delicious."],
+["여행","yeohaeng","travel; a trip","旅行","旅行","다른 곳으로 떠나는 일","제주도로 여행 가요.","I'm traveling to Jeju Island."],
+["학교","hakgyo","school","学校","学校","공부하는 곳","학교에 가요.","I go to school."],
+["시장","sijang","market","市場","市场","물건을 사고파는 곳","시장에서 과일을 샀어요.","I bought fruit at the market."],
+["바다","bada","the sea","海","大海","넓고 큰 물","바다가 정말 예뻐요.","The sea is really pretty."],
+["산책","sanchaek","a stroll; a walk","散歩","散步","천천히 걷는 것","저녁에 산책해요.","I take a walk in the evening."],
+["커피","keopi","coffee","コーヒー","咖啡","커피 음료","커피 한 잔 주세요.","One coffee, please."],
+["김치","gimchi","kimchi","キムチ","泡菜","배추를 절여 만든 음식","김치가 매워요.","The kimchi is spicy."],
+["한복","hanbok","hanbok, traditional Korean clothing","韓服","韩服","한국 전통 옷","한복을 입어 봤어요.","I tried on a hanbok."],
+["축제","chukje","festival","祭り","庆典","즐겁게 여는 큰 행사","축제에 사람이 많아요.","There are many people at the festival."],
+["음악","eumak","music","音楽","音乐","소리로 만든 예술","음악을 들어요.","I listen to music."],
+["영화","yeonghwa","movie; film","映画","电影","스크린으로 보는 이야기","영화를 봤어요.","I watched a movie."],
+["날씨","nalssi","weather","天気","天气","하늘의 상태","오늘 날씨가 좋아요.","The weather is nice today."],
+["가족","gajok","family","家族","家人","함께 사는 식구","가족이 보고 싶어요.","I miss my family."],
+["집","jip","house; home","家","家","사는 곳","집에 가고 싶어요.","I want to go home."],
+["물","mul","water","水","水","마시는 물","물 좀 주세요.","Water, please."],
+["밥","bap","cooked rice; a meal","ご飯","饭","쌀로 지은 음식","밥 먹었어요?","Have you eaten?"],
+["빵","ppang","bread","パン","面包","밀가루로 구운 음식","빵이 부드러워요.","The bread is soft."],
+["과일","gwail","fruit","果物","水果","사과·배 같은 열매","과일을 좋아해요.","I like fruit."],
+["사과","sagwa","apple (also: apology)","りんご","苹果","빨간 과일; 미안하다는 말","사과 하나 주세요.","One apple, please."],
+["우유","uyu","milk","牛乳","牛奶","소에서 나는 흰 음료","우유를 마셔요.","I drink milk."],
+["맥주","maekju","beer","ビール","啤酒","보리로 만든 술","맥주 한 잔 할까요?","Shall we have a beer?"],
+["소주","soju","soju, Korean distilled spirit","焼酎","烧酒","한국의 대표적인 술","소주는 써요.","Soju is bitter."],
+["고기","gogi","meat","肉","肉","먹는 고기","고기를 구워요.","We grill meat."],
+["채소","chaeso","vegetables","野菜","蔬菜","먹는 풀·뿌리","채소를 많이 먹어요.","I eat lots of vegetables."],
+["병원","byeongwon","hospital","病院","医院","아플 때 가는 곳","병원에 가야 해요.","I need to go to the hospital."],
+["약국","yakguk","pharmacy","薬局","药店","약을 파는 곳","약국이 어디예요?","Where is the pharmacy?"],
+["버스","beoseu","bus","バス","公交车","여러 사람이 타는 차","버스를 타요.","I take the bus."],
+["지하철","jihacheol","subway; metro","地下鉄","地铁","땅 아래로 다니는 기차","지하철이 빨라요.","The subway is fast."],
+["기차","gicha","train","列車","火车","철길로 다니는 차","기차로 부산에 가요.","I go to Busan by train."],
+["비행기","bihaenggi","airplane","飛行機","飞机","하늘을 나는 탈것","비행기를 탔어요.","I took a plane."],
+["호텔","hotel","hotel","ホテル","酒店","여행자가 자는 곳","호텔이 깨끗해요.","The hotel is clean."],
+["방","bang","room","部屋","房间","집 안의 칸","방이 넓어요.","The room is spacious."],
+["문","mun","door","ドア","门","들고 나는 입구","문을 열어 주세요.","Please open the door."],
+["창문","changmun","window","窓","窗户","빛과 바람이 드는 구멍","창문을 닫았어요.","I closed the window."],
+["책","chaek","book","本","书","읽는 글 묶음","책을 읽어요.","I read a book."],
+["노래","norae","song","歌","歌","부르는 음악","노래를 불러요.","I sing a song."],
+["춤","chum","dance","ダンス","舞蹈","몸을 움직이는 예술","춤을 춰요.","I dance."],
+["사진","sajin","photo","写真","照片","찍은 그림","사진 찍어 주세요.","Please take a photo."],
+["선물","seonmul","gift; present","プレゼント","礼物","고마워서 주는 물건","선물을 받았어요.","I received a gift."],
+["돈","don","money","お金","钱","물건을 사는 데 쓰는 것","돈이 없어요.","I have no money."],
+["시간","sigan","time","時間","时间","때와 길이","시간이 없어요.","I have no time."],
+["오늘","oneul","today","今日","今天","지금 이날","오늘은 바빠요.","I'm busy today."],
+["내일","naeil","tomorrow","明日","明天","오늘의 다음 날","내일 만나요.","See you tomorrow."],
+["어제","eoje","yesterday","昨日","昨天","오늘의 전날","어제 비가 왔어요.","It rained yesterday."],
+["아침","achim","morning","朝","早上","해 뜰 무렵","아침에 일어나요.","I wake up in the morning."],
+["저녁","jeonyeok","evening; dinner","夕方・夕食","晚上；晚饭","해 질 무렵; 저녁밥","저녁 먹었어요.","I ate dinner."],
+["밤","bam","night","夜","夜晚","해 진 뒤 어두운 때","밤하늘이 예뻐요.","The night sky is pretty."],
+["봄","bom","spring","春","春天","꽃 피는 계절","봄에 꽃이 펴요.","Flowers bloom in spring."],
+["여름","yeoreum","summer","夏","夏天","더운 계절","여름에는 바다에 가요.","In summer we go to the sea."],
+["가을","gaeul","autumn; fall","秋","秋天","단풍 드는 계절","가을 단풍이 아름다워요.","Autumn leaves are beautiful."],
+["겨울","gyeoul","winter","冬","冬天","추운 계절","겨울에는 눈이 와요.","It snows in winter."],
+["눈","nun","snow (also: eye)","雪","雪","하늘에서 내리는 흰 얼음","눈이 와요.","It's snowing."],
+["비","bi","rain","雨","雨","하늘에서 내리는 물","비가 많이 와요.","It's raining a lot."],
+["바람","baram","wind","風","风","움직이는 공기","바람이 시원해요.","The wind is cool."],
+["하늘","haneul","sky","空","天空","머리 위 넓은 공간","하늘이 파래요.","The sky is blue."],
+["산","san","mountain","山","山","높이 솟은 땅","산에 올라가요.","We climb the mountain."],
+["강","gang","river","川","江河","길게 흐르는 물","강이 길어요.","The river is long."],
+["섬","seom","island","島","岛","물에 둘러싸인 땅","섬으로 배를 타요.","We take a boat to the island."],
+["마을","maeul","village; neighborhood","村・町","村庄","사람들이 모여 사는 곳","마을이 조용해요.","The village is quiet."],
+["도시","dosi","city","都市","城市","크고 번화한 곳","서울은 큰 도시예요.","Seoul is a big city."],
+["나라","nara","country","国","国家","국가가 있는 땅","한국은 아름다운 나라예요.","Korea is a beautiful country."],
+["언어","eoneo","language","言語","语言","말과 글","한국어를 배워요.","I'm learning Korean."],
+["말","mal","words; speech (also: horse)","言葉","话","입으로 하는 소리","말이 빨라요.","You speak fast."],
+["이름","ireum","name","名前","名字","부르는 말","이름이 뭐예요?","What's your name?"],
+["나이","nai","age","年齢","年龄","살아온 햇수","나이가 어떻게 되세요?","How old are you?"],
+["일","il","work; a task","仕事","工作","하는 일","일이 많아요.","I have a lot of work."],
+["공부","gongbu","study","勉強","学习","배우는 일","한국어를 공부해요.","I study Korean."],
+["운동","undong","exercise; sport","運動","运动","몸을 움직이는 활동","매일 운동해요.","I exercise every day."],
+["건강","geongang","health","健康","健康","몸이 튼튼한 상태","건강이 중요해요.","Health is important."],
+["행복","haengbok","happiness","幸せ","幸福","마음이 기쁜 상태","행복하세요!","Be happy!"],
+["희망","huimang","hope","希望","希望","바라는 마음","희망을 잃지 마세요.","Don't lose hope."],
+["꿈","kkum","dream","夢","梦想","자며 보는 것; 바라는 것","꿈이 커요.","My dream is big."],
+["마음","maeum","heart; mind","心","心","느끼고 생각하는 곳","마음이 따뜻해요.","My heart feels warm."],
+["웃음","useum","laughter; a smile","笑い","笑容","웃는 소리와 표정","웃음이 예뻐요.","Your smile is pretty."],
+["눈물","nunmul","tears","涙","眼泪","슬플 때 나는 물","눈물이 났어요.","Tears came to my eyes."],
+["정","jeong","jeong — warm affection that grows over time","情","情分","오래 쌓이는 따뜻한 마음","한국에는 정이 있어요.","Korea has jeong."],
+["인연","inyeon","fate; a destined connection","縁","缘分","사람 사이의 운명 같은 만남","우리는 인연이에요.","We were meant to meet."],
+["약속","yaksok","promise; an appointment","約束","约定","하기로 정한 것","약속을 지켜요.","I keep my promises."],
+["기다림","gidarim","waiting","待ち時間","等待","기다리는 일","기다림이 길었어요.","The wait was long."],
+["추억","chueok","memory; recollection","思い出","回忆","지난 일의 기억","좋은 추억이에요.","It's a good memory."],
+["고향","gohyang","hometown","故郷","故乡","태어나 자란 곳","고향이 그리워요.","I miss my hometown."],
+["바다마을","badamaeul","seaside village","海辺の村","海边村庄","바닷가 마을","바다마을이 평화로워요.","The seaside village is peaceful."],
+["벚꽃","beotkkot","cherry blossom","桜","樱花","봄에 피는 연분홍 꽃","벚꽃이 폈어요.","The cherry blossoms bloomed."],
+["단풍","danpung","autumn leaves","紅葉","红叶","가을에 붉게 물든 잎","단풍이 붉어요.","The autumn leaves are red."],
+["온천","oncheon","hot spring","温泉","温泉","따뜻한 물이 솟는 곳","온천에서 쉬어요.","We rest at the hot spring."],
+["사찰","sachal","Buddhist temple","寺院","寺庙","부처님을 모신 곳","사찰이 고요해요.","The temple is serene."],
+["궁궐","gunggwol","palace","宮殿","宫殿","임금이 살던 집","궁궐이 웅장해요.","The palace is magnificent."],
+["한강","hangang","the Han River","漢江","汉江","서울을 흐르는 큰 강","한강에서 산책해요.","We stroll by the Han River."],
+["맛집","matjip","a delicious restaurant locals swear by","美味しい店","美食店","음식이 맛있는 가게","이 집이 맛집이에요.","This place is a famous eatery."],
+["카페","kape","cafe","カフェ","咖啡馆","커피 마시는 가게","카페에서 공부해요.","I study at a cafe."],
+["편의점","pyeonuijeom","convenience store","コンビニ","便利店","24시간 여는 작은 가게","편의점에서 샀어요.","I bought it at the convenience store."],
+["배달","baedal","delivery","配達","外卖配送","물건을 가져다주는 일","배달이 빨라요.","Delivery is fast."],
+["할인","harin","discount","割引","折扣","값을 깎아 주는 것","할인 중이에요.","It's on sale."],
+["무료","muryo","free of charge","無料","免费","돈을 받지 않는 것","입장이 무료예요.","Admission is free."],
+["예약","yeyak","reservation; booking","予約","预约","미리 정해 두는 것","예약했어요.","I made a reservation."],
+["공항","gonghang","airport","空港","机场","비행기가 뜨고 내리는 곳","공항에 도착했어요.","I arrived at the airport."],
+["여권","yeogwon","passport","パスポート","护照","외국 갈 때 쓰는 증명서","여권을 챙기세요.","Bring your passport."],
+["비자","bija","visa","ビザ","签证","입국 허가","비자가 필요해요.","You need a visa."],
+["안녕","annyeong","hello; goodbye (casual)","こんにちは","你好","만나거나 헤어질 때 하는 인사","안녕! 잘 지내?","Hi! How are you?"],
+["고마움","gomaum","thankfulness","感謝の気持ち","感激","고맙게 여기는 마음","고마움을 전했어요.","I expressed my thanks."],
+["미안함","mianham","feeling sorry","申し訳なさ","歉意","미안하게 여기는 마음","미안함을 느꼈어요.","I felt sorry."],
+["축하","chukha","congratulations","お祝い","祝贺","기쁜 일을 기뻐해 주는 말","생일 축하해요!","Happy birthday!"],
+["응원","eungwon","cheering; support","応援","应援","힘내라고 돕는 마음","응원할게요!","I'll cheer for you!"],
+["용기","yonggi","courage","勇気","勇气","겁내지 않는 마음","용기를 내세요.","Be brave."],
+["노력","noryeok","effort","努力","努力","힘써 애쓰는 일","노력이 중요해요.","Effort matters."],
+["성공","seonggong","success","成功","成功","목적을 이룬 것","성공을 축하해요.","Congratulations on your success."],
+["시작","sijak","beginning; start","始まり","开始","처음 여는 것","새로운 시작이에요.","It's a new beginning."]
+];
+var STR={
+en:{kicker:"🧩 Daily Korean Word Puzzle · 오늘의 낱말퍼즐",title:"One Korean word a day",sub:"A little side event for your Korea life: read the meaning, tap the syllable tiles in the right order, and learn today's word. A new puzzle arrives every day.",clue:"Today's word means…",clueSub:"Tap the tiles in order to build the Korean word.",undo:"↩ Undo",hint:"💡 Hint",check:"Check ✓",reveal:"Show answer",streak:"🔥 {n}-day streak",today:"Today · ",correct:"🎉 Correct! Come back tomorrow for a new word.",wrong:"Not quite — try a different order.",incomplete:"Fill every box first.",hintFirst:"Hint: it starts with “{s}”.",hintRoman:"Hint: it sounds like “{r}”.",solvedAlready:"You already solved today's puzzle. 🎉",revealed:"Here's today's word — a new one arrives tomorrow."},
+ko:{kicker:"🧩 오늘의 한국어 낱말퍼즐",title:"하루에 한국어 낱말 하나",sub:"한국 생활을 위한 작은 번외 행사입니다. 뜻을 읽고 음절 타일을 순서대로 눌러 오늘의 단어를 완성해 보세요. 매일 새 퍼즐이 열립니다.",clue:"오늘의 단어 뜻은…",clueSub:"타일을 순서대로 눌러 한국어 단어를 만드세요.",undo:"↩ 되돌리기",hint:"💡 힌트",check:"확인 ✓",reveal:"정답 보기",streak:"🔥 {n}일 연속",today:"오늘 · ",correct:"🎉 정답입니다! 내일 새 단어로 만나요.",wrong:"아쉬워요 — 순서를 바꿔 보세요.",incomplete:"빈칸을 모두 채워 주세요.",hintFirst:"힌트: “{s}”로 시작해요.",hintRoman:"힌트: “{r}”처럼 읽어요.",solvedAlready:"오늘 퍼즐은 이미 풀었어요. 🎉",revealed:"오늘의 단어입니다 — 내일 새 단어가 열려요."},
+ja:{kicker:"🧩 今日の韓国語単語パズル",title:"1日1つの韓国語",sub:"韓国生活の小さなおまけイベントです。意味を読んで、音節タイルを順番にタップして今日の単語を完成させましょう。毎日新しいパズルが届きます。",clue:"今日の単語の意味は…",clueSub:"タイルを順番にタップして韓国語の単語を作りましょう。",undo:"↩ 戻す",hint:"💡 ヒント",check:"確認 ✓",reveal:"答えを見る",streak:"🔥 {n}日連続",today:"今日 · ",correct:"🎉 正解です！明日また新しい単語で会いましょう。",wrong:"惜しい — 順番を変えてみましょう。",incomplete:"すべてのマスを埋めてください。",hintFirst:"ヒント：「{s}」で始まります。",hintRoman:"ヒント：「{r}」のように読みます。",solvedAlready:"今日のパズルは解き終わっています。🎉",revealed:"今日の単語です — 明日新しい単語が届きます。"},
+zh:{kicker:"🧩 今日韩语单词拼图",title:"每天一个韩语单词",sub:"这是为您的韩国生活准备的小活动：读懂意思，按顺序点击音节块，拼出今天的单词。每天都有新拼图。",clue:"今天的单词意思是…",clueSub:"按顺序点击音节块，拼出韩语单词。",undo:"↩ 撤销",hint:"💡 提示",check:"确认 ✓",reveal:"查看答案",streak:"🔥 连续 {n} 天",today:"今天 · ",correct:"🎉 答对了！明天再来挑战新单词。",wrong:"差一点 — 换个顺序试试。",incomplete:"请先填满所有空格。",hintFirst:"提示：以“{s}”开头。",hintRoman:"提示：读音像“{r}”。",solvedAlready:"您已经解开今天的拼图了。🎉",revealed:"这就是今天的单词 — 明天会有新单词。"}
+};
+function kstToday(){
+ try{
+  var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  return parts; /* YYYY-MM-DD */
+ }catch(e){
+  var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ }
+}
+function seedFrom(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){var s=seed||1;return function(){s=Math.imul(s^s>>>15,2246822519);s^=s>>>13;s=Math.imul(s,3266489917);s^=s>>>16;return (s>>>0)/4294967296;};}
+var today=kstToday();
+var dayIndex=Math.floor(Date.parse(today+"T00:00:00Z")/86400000);
+var entry=WORDS[((dayIndex%WORDS.length)+WORDS.length)%WORDS.length];
+var word=entry[0], syllables=word.split("");
+var rand=rng(seedFrom(today+"|"+word));
+var tiles=syllables.map(function(s,i){return {s:s,id:i};});
+for(var i=tiles.length-1;i>0;i--){var j=Math.floor(rand()*(i+1));var t=tiles[i];tiles[i]=tiles[j];tiles[j]=t;}
+if(tiles.length>1&&tiles.map(function(x){return x.s;}).join("")===word){tiles.push(tiles.shift());}
+var picked=[], hints=0, solved=false, revealed=false;
+var lang="en";try{lang=localStorage.getItem("annyeong-lang")||"en";}catch(e){}
+if(!STR[lang])lang="en";
+function $(id){return document.getElementById(id);}
+function store(){try{return JSON.parse(localStorage.getItem("annyeong-puzzle")||"{}");}catch(e){return {};}}
+function save(o){try{localStorage.setItem("annyeong-puzzle",JSON.stringify(o));}catch(e){}}
+var state=store();
+if(state.date===today&&state.solved)solved=true;
+function meaning(){
+ if(lang==="ko")return entry[5];
+ if(lang==="ja")return entry[3];
+ if(lang==="zh")return entry[4];
+ return entry[2];
+}
+function render(){
+ var t=STR[lang]||STR.en;
+ $("puzzleKicker").textContent=t.kicker;
+ $("puzzleTitle").textContent=t.title;
+ $("puzzleSub").textContent=t.sub;
+ $("puzzleDate").textContent=t.today+today;
+ $("puzzleStreak").textContent=(state.streak||0)>0?t.streak.replace("{n}",state.streak):"";
+ $("puzzleClue").textContent=t.clue+" “"+meaning()+"”";
+ $("puzzleClueSub").textContent=t.clueSub+" ("+syllables.length+" syllables · "+entry[1].length+" letters)";
+ $("puzzleUndo").textContent=t.undo;
+ $("puzzleHint").textContent=t.hint;
+ $("puzzleCheck").textContent=t.check;
+ $("puzzleReveal").textContent=t.reveal;
+ var slots=$("puzzleSlots");slots.innerHTML="";
+ syllables.forEach(function(_,idx){
+  var d=document.createElement("div");
+  d.className="puzzleSlot"+(picked[idx]?" filled":"");
+  d.textContent=picked[idx]?picked[idx].s:"";
+  slots.appendChild(d);
+ });
+ var box=$("puzzleTiles");box.innerHTML="";
+ tiles.forEach(function(tile){
+  var b=document.createElement("button");
+  b.type="button";b.className="puzzleTile"+(picked.indexOf(tile)>=0?" used":"");
+  b.textContent=tile.s;b.setAttribute("aria-label",tile.s);
+  b.addEventListener("click",function(){
+   if(solved||revealed||picked.length>=syllables.length)return;
+   picked.push(tile);setMsg("","");render();
+  });
+  box.appendChild(b);
+ });
+ if(solved||revealed)showAnswer();
+}
+function setMsg(text,cls){var m=$("puzzleMsg");m.textContent=text;m.className="puzzleMsg"+(cls?" "+cls:"");}
+function showAnswer(){
+ $("puzzleAnswer").className="puzzleAnswer show";
+ $("puzzleWord").textContent=word;
+ $("puzzleRoman").textContent=entry[1]+" · "+meaning()+(lang!=="en"?" · "+entry[2]:"");
+ $("puzzleExample").textContent=entry[6];
+ $("puzzleExampleEn").textContent=entry[7];
+}
+$("puzzleUndo").addEventListener("click",function(){if(solved||revealed)return;picked.pop();setMsg("","");render();});
+$("puzzleHint").addEventListener("click",function(){
+ var t=STR[lang]||STR.en;hints++;
+ if(hints===1)setMsg(t.hintFirst.replace("{s}",syllables[0]),"");
+ else setMsg(t.hintRoman.replace("{r}",entry[1]),"");
+});
+$("puzzleCheck").addEventListener("click",function(){
+ var t=STR[lang]||STR.en;
+ if(solved){setMsg(t.solvedAlready,"ok");return;}
+ if(picked.length<syllables.length){setMsg(t.incomplete,"no");return;}
+ var guess=picked.map(function(x){return x.s;}).join("");
+ if(guess===word){
+  solved=true;
+  var yesterday=new Date(Date.parse(today+"T00:00:00Z")-86400000).toISOString().slice(0,10);
+  state={date:today,solved:true,streak:(state.date===yesterday||state.date===today)?(state.streak||0)+(state.date===today?0:1):1};
+  save(state);render();setMsg(t.correct,"ok");
+ }else{setMsg(t.wrong,"no");}
+});
+$("puzzleReveal").addEventListener("click",function(){
+ var t=STR[lang]||STR.en;revealed=true;picked=tiles.slice().sort(function(a,b){return a.id-b.id;});
+ render();setMsg(t.revealed,"");
+});
+var sel=document.getElementById("langSelect");
+if(sel)sel.addEventListener("change",function(){lang=STR[sel.value]?sel.value:"en";render();});
+render();
+if(solved)setMsg((STR[lang]||STR.en).solvedAlready,"ok");
 })();
 </script>
 
