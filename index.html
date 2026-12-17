@@ -417,6 +417,7 @@ footer .flogo{color:#fff;font-size:24px;font-weight:900;letter-spacing:-.03em}
 .tourCard.is-closed .timg img{filter:grayscale(.7)}
 #tourStatusTabs{margin-bottom:10px}
 #tourStatusTabs .tab .cnt{font-weight:900;opacity:.75;margin-left:4px}
+.tourStatusNote{color:var(--ink2);font-size:17px;text-align:center;max-width:760px;margin:0 auto 22px}
 #tourStatusEmpty{display:none;text-align:center;color:var(--muted);font-weight:700;padding:26px 10px;border:1.5px dashed var(--line);border-radius:var(--radius);margin-bottom:8px}
 @media(max-width:640px){.trackCard{padding:22px 18px}.tourCard .in{padding:18px}}
 /* SEASONAL PICKS — winter featured first, other seasons at a glance */
@@ -2255,23 +2256,23 @@ img{height:auto}
   <!-- TOUR STATUS FILTER — 진행/비진행 여부로 보기.
        상태 변경법: 아래 카드의 data-status 값만 바꾸면 배지·필터·개수가 자동 반영됩니다.
        open=모집 중 / upcoming=모집 예정 / confirmed=진행 확정 / closed=마감·미진행 -->
-  <div class="tabs" id="tourStatusTabs" role="group" aria-label="Filter festival tours by status — 투어 진행 상태로 보기">
-    <button class="tab on" type="button" data-sf="all" aria-pressed="true">전체 · All<span class="cnt" data-cnt="all"></span></button>
-    <button class="tab" type="button" data-sf="open" aria-pressed="false">🟢 모집 중 · Recruiting<span class="cnt" data-cnt="open"></span></button>
-    <button class="tab" type="button" data-sf="upcoming" aria-pressed="false">🕐 모집 예정 · Coming soon<span class="cnt" data-cnt="upcoming"></span></button>
-    <button class="tab" type="button" data-sf="confirmed" aria-pressed="false">✅ 진행 확정 · Confirmed<span class="cnt" data-cnt="confirmed"></span></button>
-    <button class="tab" type="button" data-sf="closed" aria-pressed="false">⛔ 마감·미진행 · Closed<span class="cnt" data-cnt="closed"></span></button>
+  <div class="tabs" id="tourStatusTabs" role="group" aria-label="Filter festival tours by status">
+    <button class="tab on" type="button" data-sf="all" aria-pressed="true">All<span class="cnt" data-cnt="all"></span></button>
+    <button class="tab" type="button" data-sf="open" aria-pressed="false">🟢 Recruiting<span class="cnt" data-cnt="open"></span></button>
+    <button class="tab" type="button" data-sf="upcoming" aria-pressed="false">🕐 Coming soon<span class="cnt" data-cnt="upcoming"></span></button>
+    <button class="tab" type="button" data-sf="confirmed" aria-pressed="false">✅ Confirmed<span class="cnt" data-cnt="confirmed"></span></button>
+    <button class="tab" type="button" data-sf="closed" aria-pressed="false">⛔ Closed<span class="cnt" data-cnt="closed"></span></button>
   </div>
   <p class="deskCount" id="tourStatusCount" role="status" style="text-align:center"></p>
-  <p class="sub" style="text-align:center;margin-bottom:22px">각 투어 카드에 진행 상태가 표시됩니다. 지금은 모두 <b>모집 예정</b>이며, 모집이 열리거나 출발이 확정되면 카드 배지가 바뀝니다. · Every tour card shows its status — all are <b>coming soon</b> for now; badges change when recruiting opens or a departure is confirmed.</p>
-  <div id="tourStatusEmpty">이 상태의 투어가 아직 없습니다. 다른 상태를 눌러 보세요. · No tours in this status yet — try another filter.</div>
+  <p class="tourStatusNote" id="tourStatusNote">Every tour card shows its status — all are <b>coming soon</b> for now; badges change when recruiting opens or a departure is confirmed.</p>
+  <div id="tourStatusEmpty">No tours in this status yet — try another filter.</div>
   <div class="grid3" id="festivalTourGrid">
-    <article class="tourCard" data-status="upcoming"><div class="timg" style="background:linear-gradient(135deg,#F7C8D8,#E88BB0 50%,#FFF3E0);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:#5B2340;font-weight:900;font-size:22px;text-align:center;padding:20px">🌸 Plum &amp; Cherry Blossom<span class="dur">봄 · SPRING</span></div><div class="in"><span class="tag">PAID GROUP · 최소 30명</span><span class="statusBadge st-upcoming">🕐 모집 예정 · Coming soon</span><h3>Gwangyang Plum &amp; Jinhae Cherry Blossom <span class="kr">광양 매화축제 · 진해 벚꽃축제</span></h3><p class="pitch">3월 광양 매화부터 3월 말~4월 진해 군항제 벚꽃까지, 개화 시기에 맞춰 출발합니다.</p><div class="tourMeta">당일 59,000원부터(광양) · 진해 79,000원 · 1박2일 149,000원부터 · 개화 시기 확정 후 공고</div><div class="tourBtns"><button class="btn btn-pink" type="button" data-reqtype="Festival group tour — paid, join-in (유료 축제 투어 모집)" data-reqregion="Multiple regions / cross-country" data-reqmsg="I'd like the spring blossom festival tour (Gwangyang plum / Jinhae cherry blossom). People / departure city: ">Join this tour →</button></div></div></article>
-    <article class="tourCard" data-status="upcoming"><div class="timg"><img src="assets/img-135035135a5f.jpg" alt="Sea and Modo Island off Jindo, where the Mysterious Sea Road appears at low tide" loading="lazy" decoding="async"/><span class="dur">봄 물때 · SPRING TIDES</span></div><div class="in"><span class="tag">PAID GROUP · 최소 30명</span><span class="statusBadge st-upcoming">🕐 모집 예정 · Coming soon</span><h3>Jindo Mysterious Sea Road <span class="kr">진도 신비의 바닷길 · 신안 연계</span></h3><p class="pitch">물때에 바다가 갈라지는 날에만 열리는 길. 물때표·장화·차량을 맞춰 안전하게 걷습니다.</p><div class="tourMeta">1박2일 149,000원부터 권장 · 물때 일정 확정 후 공고</div><div class="tourBtns"><button class="btn btn-pink" type="button" data-reqtype="Festival group tour — paid, join-in (유료 축제 투어 모집)" data-reqregion="Gwangju &amp; Jeolla" data-reqmsg="I'd like the Jindo Mysterious Sea Road tour. People / departure city: ">Join this tour →</button></div></div></article>
-    <article class="tourCard" data-status="upcoming"><div class="timg"><img src="assets/img-279b46db9fa5.jpg" alt="Terraced green tea fields of Boseong in Jeollanam-do" loading="lazy" decoding="async"/><span class="dur">4–5월 · MAY</span></div><div class="in"><span class="tag">PAID GROUP · 최소 30명</span><span class="statusBadge st-upcoming">🕐 모집 예정 · Coming soon</span><h3>Boseong Tea Festival <span class="kr">보성 다향대축제</span></h3><p class="pitch">녹차밭 걷기, 찻잎 따기, 다례 체험까지. 광주 출발 당일 상품으로도 운영합니다.</p><div class="tourMeta">당일 59,000원 · 1박2일 149,000원부터 · 광주 출발</div><div class="tourBtns"><button class="btn btn-pink" type="button" data-reqtype="Festival group tour — paid, join-in (유료 축제 투어 모집)" data-reqregion="Gwangju &amp; Jeolla" data-reqmsg="I'd like the Boseong Tea Festival tour. People / departure city: ">Join this tour →</button></div></div></article>
-    <article class="tourCard" data-status="upcoming"><div class="timg" style="background:linear-gradient(135deg,#7A4A21,#C07F10 55%,#F59E0B);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:22px;text-align:center;padding:20px">🌊 Boryeong Mud Festival<span class="dur">7월 · SUMMER</span></div><div class="in"><span class="tag">PAID GROUP · 최소 30명</span><span class="statusBadge st-upcoming">🕐 모집 예정 · Coming soon</span><h3>Boryeong Mud Festival <span class="kr">보령 머드축제</span></h3><p class="pitch">여름 대표 축제. 숙소와 차량이 빨리 차는 주말이라 모집을 일찍 마감합니다.</p><div class="tourMeta">당일 69,000원 · 1박2일 149,000원부터 · 숙박 포함(1박 상품)</div><div class="tourBtns"><button class="btn btn-pink" type="button" data-reqtype="Festival group tour — paid, join-in (유료 축제 투어 모집)" data-reqregion="Daejeon &amp; Chungcheong" data-reqmsg="I'd like the Boryeong Mud Festival tour. People / departure city: ">Join this tour →</button></div></div></article>
-    <article class="tourCard" data-status="upcoming"><div class="timg" style="background:linear-gradient(135deg,#123528,#1B4D3E 45%,#9A6206);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:22px;text-align:center;padding:20px">🏮 Jinju Namgang Lantern Festival<span class="dur">10월 · AUTUMN</span></div><div class="in"><span class="tag">PAID GROUP · 최소 30명</span><span class="statusBadge st-upcoming">🕐 모집 예정 · Coming soon</span><h3>Jinju Namgang Lantern Festival <span class="kr">진주 남강유등축제</span></h3><p class="pitch">남강 위에 뜨는 수천 개 유등, 가을밤의 대표 장면. 야간 축제라 1박을 권장합니다.</p><div class="tourMeta">당일 69,000원 · 1박2일 149,000원부터 권장 · 야간 프로그램</div><div class="tourBtns"><button class="btn btn-pink" type="button" data-reqtype="Festival group tour — paid, join-in (유료 축제 투어 모집)" data-reqregion="Multiple regions / cross-country" data-reqmsg="I'd like the Jinju Namgang Lantern Festival tour. People / departure city: ">Join this tour →</button></div></div></article>
-    <article class="tourCard" data-status="upcoming"><div class="timg"><img src="assets/img-4a68c3068302.jpg" alt="Iljumun gate of Daeheungsa Temple under Duryunsan mountain in Haenam" loading="lazy" decoding="async"/><span class="dur">10월 말 · LATE OCT</span></div><div class="in"><span class="tag">PAID GROUP · 최소 30명</span><span class="statusBadge st-upcoming">🕐 모집 예정 · Coming soon</span><h3>Haenam Minam Food Festival <span class="kr">해남 미남축제 · 고흥 유자 연계</span></h3><p class="pitch">남도의 맛을 모은 음식 축제와 땅끝, 가을 고흥 유자까지 잇는 남도 가을 상품입니다.</p><div class="tourMeta">당일 59,000원 · 1박2일 149,000원부터 · 음식·체험 중심(식비 자유식)</div><div class="tourBtns"><button class="btn btn-pink" type="button" data-reqtype="Festival group tour — paid, join-in (유료 축제 투어 모집)" data-reqregion="Gwangju &amp; Jeolla" data-reqmsg="I'd like the Haenam Minam Festival tour. People / departure city: ">Join this tour →</button></div></div></article>
+    <article class="tourCard" data-status="upcoming"><div class="timg" style="background:linear-gradient(135deg,#F7C8D8,#E88BB0 50%,#FFF3E0);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:#5B2340;font-weight:900;font-size:22px;text-align:center;padding:20px">🌸 Plum &amp; Cherry Blossom<span class="dur">봄 · SPRING</span></div><div class="in"><span class="tag">PAID GROUP · 최소 30명</span><span class="statusBadge st-upcoming">🕐 Coming soon</span><h3>Gwangyang Plum &amp; Jinhae Cherry Blossom <span class="kr">광양 매화축제 · 진해 벚꽃축제</span></h3><p class="pitch">3월 광양 매화부터 3월 말~4월 진해 군항제 벚꽃까지, 개화 시기에 맞춰 출발합니다.</p><div class="tourMeta">당일 59,000원부터(광양) · 진해 79,000원 · 1박2일 149,000원부터 · 개화 시기 확정 후 공고</div><div class="tourBtns"><button class="btn btn-pink" type="button" data-reqtype="Festival group tour — paid, join-in (유료 축제 투어 모집)" data-reqregion="Multiple regions / cross-country" data-reqmsg="I'd like the spring blossom festival tour (Gwangyang plum / Jinhae cherry blossom). People / departure city: ">Join this tour →</button></div></div></article>
+    <article class="tourCard" data-status="upcoming"><div class="timg"><img src="assets/img-135035135a5f.jpg" alt="Sea and Modo Island off Jindo, where the Mysterious Sea Road appears at low tide" loading="lazy" decoding="async"/><span class="dur">봄 물때 · SPRING TIDES</span></div><div class="in"><span class="tag">PAID GROUP · 최소 30명</span><span class="statusBadge st-upcoming">🕐 Coming soon</span><h3>Jindo Mysterious Sea Road <span class="kr">진도 신비의 바닷길 · 신안 연계</span></h3><p class="pitch">물때에 바다가 갈라지는 날에만 열리는 길. 물때표·장화·차량을 맞춰 안전하게 걷습니다.</p><div class="tourMeta">1박2일 149,000원부터 권장 · 물때 일정 확정 후 공고</div><div class="tourBtns"><button class="btn btn-pink" type="button" data-reqtype="Festival group tour — paid, join-in (유료 축제 투어 모집)" data-reqregion="Gwangju &amp; Jeolla" data-reqmsg="I'd like the Jindo Mysterious Sea Road tour. People / departure city: ">Join this tour →</button></div></div></article>
+    <article class="tourCard" data-status="upcoming"><div class="timg"><img src="assets/img-279b46db9fa5.jpg" alt="Terraced green tea fields of Boseong in Jeollanam-do" loading="lazy" decoding="async"/><span class="dur">4–5월 · MAY</span></div><div class="in"><span class="tag">PAID GROUP · 최소 30명</span><span class="statusBadge st-upcoming">🕐 Coming soon</span><h3>Boseong Tea Festival <span class="kr">보성 다향대축제</span></h3><p class="pitch">녹차밭 걷기, 찻잎 따기, 다례 체험까지. 광주 출발 당일 상품으로도 운영합니다.</p><div class="tourMeta">당일 59,000원 · 1박2일 149,000원부터 · 광주 출발</div><div class="tourBtns"><button class="btn btn-pink" type="button" data-reqtype="Festival group tour — paid, join-in (유료 축제 투어 모집)" data-reqregion="Gwangju &amp; Jeolla" data-reqmsg="I'd like the Boseong Tea Festival tour. People / departure city: ">Join this tour →</button></div></div></article>
+    <article class="tourCard" data-status="upcoming"><div class="timg" style="background:linear-gradient(135deg,#7A4A21,#C07F10 55%,#F59E0B);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:22px;text-align:center;padding:20px">🌊 Boryeong Mud Festival<span class="dur">7월 · SUMMER</span></div><div class="in"><span class="tag">PAID GROUP · 최소 30명</span><span class="statusBadge st-upcoming">🕐 Coming soon</span><h3>Boryeong Mud Festival <span class="kr">보령 머드축제</span></h3><p class="pitch">여름 대표 축제. 숙소와 차량이 빨리 차는 주말이라 모집을 일찍 마감합니다.</p><div class="tourMeta">당일 69,000원 · 1박2일 149,000원부터 · 숙박 포함(1박 상품)</div><div class="tourBtns"><button class="btn btn-pink" type="button" data-reqtype="Festival group tour — paid, join-in (유료 축제 투어 모집)" data-reqregion="Daejeon &amp; Chungcheong" data-reqmsg="I'd like the Boryeong Mud Festival tour. People / departure city: ">Join this tour →</button></div></div></article>
+    <article class="tourCard" data-status="upcoming"><div class="timg" style="background:linear-gradient(135deg,#123528,#1B4D3E 45%,#9A6206);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:22px;text-align:center;padding:20px">🏮 Jinju Namgang Lantern Festival<span class="dur">10월 · AUTUMN</span></div><div class="in"><span class="tag">PAID GROUP · 최소 30명</span><span class="statusBadge st-upcoming">🕐 Coming soon</span><h3>Jinju Namgang Lantern Festival <span class="kr">진주 남강유등축제</span></h3><p class="pitch">남강 위에 뜨는 수천 개 유등, 가을밤의 대표 장면. 야간 축제라 1박을 권장합니다.</p><div class="tourMeta">당일 69,000원 · 1박2일 149,000원부터 권장 · 야간 프로그램</div><div class="tourBtns"><button class="btn btn-pink" type="button" data-reqtype="Festival group tour — paid, join-in (유료 축제 투어 모집)" data-reqregion="Multiple regions / cross-country" data-reqmsg="I'd like the Jinju Namgang Lantern Festival tour. People / departure city: ">Join this tour →</button></div></div></article>
+    <article class="tourCard" data-status="upcoming"><div class="timg"><img src="assets/img-4a68c3068302.jpg" alt="Iljumun gate of Daeheungsa Temple under Duryunsan mountain in Haenam" loading="lazy" decoding="async"/><span class="dur">10월 말 · LATE OCT</span></div><div class="in"><span class="tag">PAID GROUP · 최소 30명</span><span class="statusBadge st-upcoming">🕐 Coming soon</span><h3>Haenam Minam Food Festival <span class="kr">해남 미남축제 · 고흥 유자 연계</span></h3><p class="pitch">남도의 맛을 모은 음식 축제와 땅끝, 가을 고흥 유자까지 잇는 남도 가을 상품입니다.</p><div class="tourMeta">당일 59,000원 · 1박2일 149,000원부터 · 음식·체험 중심(식비 자유식)</div><div class="tourBtns"><button class="btn btn-pink" type="button" data-reqtype="Festival group tour — paid, join-in (유료 축제 투어 모집)" data-reqregion="Gwangju &amp; Jeolla" data-reqmsg="I'd like the Haenam Minam Festival tour. People / departure city: ">Join this tour →</button></div></div></article>
   </div>
 
   <div style="height:26px"></div>
@@ -3275,56 +3276,99 @@ document.getElementById("qaForm").addEventListener("submit",function(e){
   apply("all");
 })();
 
-/* ---------- Festival tour products: status badges + filter ----------
+/* ---------- Festival tour products: status badges + filter (i18n) ----------
    상태 변경은 카드의 data-status 값만 바꾸면 됩니다:
-   open=모집 중 / upcoming=모집 예정 / confirmed=진행 확정 / closed=마감·미진행 */
+   open=Recruiting / upcoming=Coming soon / confirmed=Confirmed / closed=Closed
+   Badge, filter, note, empty and count text follow the site language
+   selector (EN / 한국어 / 日本語 / 中文) automatically. */
 (function(){
-  var LABELS={
-    open:"🟢 모집 중 · Now recruiting",
-    upcoming:"🕐 모집 예정 · Coming soon",
-    confirmed:"✅ 진행 확정 · Confirmed departure",
-    closed:"⛔ 마감·미진행 · Closed / not running"
+  var STR={
+    en:{all:"All",open:"🟢 Recruiting",upcoming:"🕐 Coming soon",confirmed:"✅ Confirmed",closed:"⛔ Closed",
+        aria:"Filter festival tours by status",
+        note:"Every tour card shows its status — all are <b>coming soon</b> for now; badges change when recruiting opens or a departure is confirmed.",
+        empty:"No tours in this status yet — try another filter.",
+        count:function(n){return n+" tour"+(n===1?"":"s")+" shown";}},
+    ko:{all:"전체",open:"🟢 모집 중",upcoming:"🕐 모집 예정",confirmed:"✅ 진행 확정",closed:"⛔ 마감",
+        aria:"투어 진행 상태로 보기",
+        note:"각 투어 카드에 진행 상태가 표시됩니다. 지금은 모두 <b>모집 예정</b>이며, 모집이 열리거나 출발이 확정되면 카드 배지가 바뀝니다.",
+        empty:"이 상태의 투어가 아직 없습니다. 다른 상태를 눌러 보세요.",
+        count:function(n){return "투어 "+n+"건 표시 중";}},
+    ja:{all:"すべて",open:"🟢 募集中",upcoming:"🕐 募集予定",confirmed:"✅ 催行確定",closed:"⛔ 締切",
+        aria:"ツアーの進行状況で絞り込む",
+        note:"各ツアーカードに進行状況が表示されます。現在はすべて<b>募集予定</b>で、募集開始や催行確定の際にバッジが変わります。",
+        empty:"この状態のツアーはまだありません。別のフィルターをお試しください。",
+        count:function(n){return "ツアー"+n+"件を表示中";}},
+    zh:{all:"全部",open:"🟢 招募中",upcoming:"🕐 即将招募",confirmed:"✅ 已确定成行",closed:"⛔ 已截止",
+        aria:"按旅游状态筛选",
+        note:"每张旅游卡片都会显示状态。目前全部为<b>即将招募</b>，开始招募或确定成行后，徽章会随之更新。",
+        empty:"暂无此状态的旅游项目，请尝试其他筛选。",
+        count:function(n){return "显示 "+n+" 个旅游项目";}}
   };
-  var tabs=document.querySelectorAll("#tourStatusTabs .tab"),
+  var tabsWrap=document.getElementById("tourStatusTabs"),
+      tabs=document.querySelectorAll("#tourStatusTabs .tab"),
       cards=document.querySelectorAll("#festivalTourGrid .tourCard"),
       count=document.getElementById("tourStatusCount"),
-      empty=document.getElementById("tourStatusEmpty");
+      empty=document.getElementById("tourStatusEmpty"),
+      note=document.getElementById("tourStatusNote");
   if(!tabs.length||!cards.length)return;
   var totals={all:cards.length,open:0,upcoming:0,confirmed:0,closed:0};
   cards.forEach(function(c){
     var st=c.getAttribute("data-status");
-    if(!LABELS[st])st="upcoming";
+    if(!STR.en[st]||st==="all")st="upcoming";
     totals[st]++;
-    var badge=c.querySelector(".statusBadge");
-    if(badge){badge.className="statusBadge st-"+st;badge.textContent=LABELS[st];}
-    if(st==="closed"){
-      c.classList.add("is-closed");
-      var btn=c.querySelector(".tourBtns .btn");
-      if(btn){btn.disabled=true;btn.textContent="⛔ 마감·미진행 · Closed";}
-    }
+    if(st==="closed")c.classList.add("is-closed");
   });
-  tabs.forEach(function(t){
-    var key=t.getAttribute("data-sf"),
-        cnt=t.querySelector("[data-cnt]");
-    if(cnt)cnt.textContent=" ("+(totals[key]||0)+")";
-  });
-  function apply(f){
+  var active="all";
+  function curLang(){
+    var sel=document.getElementById("langSelect");
+    var lang=(sel&&sel.value)||"";
+    if(!STR[lang]){try{lang=localStorage.getItem("annyeong-lang")||"en";}catch(e){lang="en";}}
+    if(!STR[lang])lang=(document.documentElement.lang||"en").slice(0,2);
+    return STR[lang]?lang:"en";
+  }
+  function render(){
+    var t=STR[curLang()];
+    if(tabsWrap)tabsWrap.setAttribute("aria-label",t.aria);
+    tabs.forEach(function(tab){
+      var key=tab.getAttribute("data-sf");
+      tab.innerHTML=(t[key]||key)+'<span class="cnt" data-cnt="'+key+'"> ('+(totals[key]||0)+')</span>';
+    });
+    cards.forEach(function(c){
+      var st=c.getAttribute("data-status");
+      if(!t[st]||st==="all")st="upcoming";
+      var badge=c.querySelector(".statusBadge");
+      if(badge){badge.className="statusBadge st-"+st;badge.textContent=t[st];}
+      if(st==="closed"){
+        var btn=c.querySelector(".tourBtns .btn");
+        if(btn){btn.disabled=true;btn.textContent=t.closed;}
+      }
+    });
+    if(note)note.innerHTML=t.note;
+    if(empty)empty.textContent=t.empty;
     var n=0;
     cards.forEach(function(c){
-      var show=(f==="all"||c.getAttribute("data-status")===f);
+      var show=(active==="all"||c.getAttribute("data-status")===active);
       c.style.display=show?"":"none"; if(show)n++;
     });
-    empty.style.display=n?"none":"block";
-    count.textContent=n+" tour"+(n===1?"":"s")+" · 투어 "+n+"건 표시 중";
+    if(empty)empty.style.display=n?"none":"block";
+    if(count)count.textContent=t.count(n);
   }
-  tabs.forEach(function(t){
-    t.addEventListener("click",function(){
+  tabs.forEach(function(tab){
+    tab.addEventListener("click",function(){
       tabs.forEach(function(x){x.classList.remove("on");x.setAttribute("aria-pressed","false");});
-      t.classList.add("on"); t.setAttribute("aria-pressed","true");
-      apply(t.getAttribute("data-sf"));
+      tab.classList.add("on"); tab.setAttribute("aria-pressed","true");
+      active=tab.getAttribute("data-sf");
+      render();
     });
   });
-  apply("all");
+  var langSel=document.getElementById("langSelect");
+  if(langSel)langSel.addEventListener("change",function(){
+    render();
+    /* Re-render after the main i18n pass so status text is never reverted. */
+    setTimeout(render,0);
+  });
+  render();
+  setTimeout(render,0);
 })();
 
 /* ---------- Campus & Jeonnam: application, presets, material downloads ----------
