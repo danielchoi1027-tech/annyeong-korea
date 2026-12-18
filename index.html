@@ -1315,10 +1315,10 @@ img{height:auto}
   <div style="height:26px"></div>
   <div class="calc">
     <div>
-      <h3>💰 Seoul cost-of-living estimator</h3>
-      <p>Drag, tap, and see a realistic monthly budget before you move. Based on typical 2025–26 Seoul rents and everyday prices — a planning guide, not a quote.</p>
+      <h3>💰 Korea cost-of-living estimator</h3>
+      <p>Pick a city, drag, tap, and see a realistic monthly budget before you move. Based on typical 2025–26 rents and everyday prices in Korea's major cities, scaled by each city's rent level relative to Seoul — a planning guide, not a quote.</p>
       <label for="citySel">City</label>
-      <select id="citySel"><option value="seoul">Seoul</option><option value="busan">Busan</option><option value="incheon">Incheon</option><option value="daejeon">Daejeon</option></select>
+      <select id="citySel"><option value="seoul">Seoul · 서울</option><option value="busan">Busan · 부산</option><option value="incheon">Incheon · 인천</option><option value="daegu">Daegu · 대구</option><option value="daejeon">Daejeon · 대전</option><option value="gwangju">Gwangju · 광주</option><option value="ulsan">Ulsan · 울산</option><option value="sejong">Sejong · 세종</option><option value="suwon">Suwon · 수원</option><option value="jeju">Jeju · 제주</option><option value="jeonju">Jeonju · 전주</option><option value="gyeongju">Gyeongju · 경주</option><option value="cheongju">Cheongju · 청주</option><option value="changwon">Changwon · 창원</option><option value="gangneung">Gangneung · 강릉</option><option value="yeosu">Yeosu · 여수</option></select>
       <label>Housing style</label>
       <div class="seg" id="houseSeg">
         <button data-h="share">Share house</button><button class="on" data-h="studio">Studio (원룸)</button><button data-h="apt">1-bed apartment</button>
@@ -1330,7 +1330,7 @@ img{height:auto}
       <div style="font-weight:800;color:#6b7385;font-size:13px;letter-spacing:.08em">ESTIMATED MONTHLY BUDGET</div>
       <div class="big" id="calcTotal">$1,480</div>
       <div id="calcRows"></div>
-      <small>Excludes the key-money deposit (보증금), which for a studio typically runs ₩5–10M and is refundable. One-time setup costs (ARC, SIM, deposit) are covered in the full relocation guide.</small>
+      <small>Excludes the refundable key-money deposit (보증금). For a studio it typically runs ₩5–10M in Seoul and is often lower in regional cities, but it varies widely by building and neighbourhood. One-time setup costs (ARC, SIM, deposit) are covered in the full relocation guide.</small>
     </div>
   </div>
 
@@ -2765,11 +2765,29 @@ function renderLiving(k){
 renderLiving("Visa & ARC");
 
 /* ---------- Cost calculator ---------- */
+/* City rent levels are planning estimates scaled relative to Seoul,
+   informed by 2025-26 regional rent levels (Korea Real Estate Board /
+   MOLIT filed-contract reporting): Seoul highest; Incheon, Suwon and
+   Sejong next; Busan, Daegu, Ulsan, Jeju and Changwon mid-range;
+   Daejeon, Gwangju, Cheongju, Gangneung, Yeosu, Jeonju and Gyeongju
+   lower. "base" scales food, transport, leisure and misc. costs. */
 var COST={
  seoul:{rent:{share:420,studio:620,apt:1050},base:1},
  busan:{rent:{share:300,studio:450,apt:760},base:.88},
  incheon:{rent:{share:320,studio:480,apt:800},base:.92},
- daejeon:{rent:{share:260,studio:390,apt:660},base:.82}
+ daegu:{rent:{share:290,studio:430,apt:720},base:.84},
+ daejeon:{rent:{share:260,studio:390,apt:660},base:.82},
+ gwangju:{rent:{share:250,studio:380,apt:640},base:.80},
+ ulsan:{rent:{share:300,studio:450,apt:760},base:.88},
+ sejong:{rent:{share:320,studio:470,apt:800},base:.90},
+ suwon:{rent:{share:340,studio:500,apt:850},base:.94},
+ jeju:{rent:{share:310,studio:460,apt:780},base:.90},
+ jeonju:{rent:{share:230,studio:350,apt:590},base:.78},
+ gyeongju:{rent:{share:230,studio:340,apt:570},base:.78},
+ cheongju:{rent:{share:250,studio:380,apt:640},base:.82},
+ changwon:{rent:{share:280,studio:420,apt:710},base:.85},
+ gangneung:{rent:{share:250,studio:380,apt:640},base:.84},
+ yeosu:{rent:{share:250,studio:370,apt:620},base:.82}
 };
 var house="studio", lifeNames=["Frugal","Moderate","Social"];
 function calc(){
