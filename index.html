@@ -11,9 +11,9 @@
      uses the apple-touch-icon + meta tags below. A service worker would
      need to sit at the domain root (sw.js) to control the page — add it
      when hosting on annyeong-korea.com for offline support. -->
-<link rel="manifest" href="data:application/json;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI0ZBRjhGNCIsImRlc2NyaXB0aW9uIjoiS29yZWFuIGN1bHR1cmUsIGxpdmluZyBndWlkZXMsIGl0aW5lcmFyeSBwbGFubmluZywgYnV5aW5nIHByb3h5IGFuZCAxOjEgY29uc3VsdGluZyBmb3IgZm9yZWlnbmVycyBpbiBLb3JlYS4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImljb25zIjpbeyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiIxOTJ4MTkyIiwic3JjIjoiaWNvbi0xOTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6ImFueSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJtYXNrYWJsZSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifV0sImxhbmciOiJlbiIsIm5hbWUiOiJBbm55ZW9uZyBLb3JlYSDigJQgSy1MaWZlIFBsYXRmb3JtIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdC1wcmltYXJ5Iiwic2NvcGUiOiIuLi8iLCJzaG9ydF9uYW1lIjoiQW5ueWVvbmcgS29yZWEiLCJzdGFydF91cmwiOiIuLi8iLCJ0aGVtZV9jb2xvciI6IiMxQjREM0UifQ=="/>
-<link rel="icon" type="image/png" sizes="192x192" href="assets/img-ce761de2c69e.jpg"/>
-<link rel="apple-touch-icon" sizes="180x180" href="assets/img-a181f73d0a23.jpg"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"/>
+<link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
@@ -4978,5 +4978,8 @@ if(solved)setMsg((STR[lang]||STR.en).solvedAlready,"ok");
 })();
 </script>
 
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+</script>
 </body>
 </html>
