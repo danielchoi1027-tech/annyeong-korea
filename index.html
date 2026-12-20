@@ -4880,12 +4880,46 @@ function _cleanStr(t){
  var key=t.trim();
  if(_PURE[key])return t.replace(key,_PURE[key]);
  var out=t.replace(/[가-힣]+(?:[ \t]*[·,][ \t]*[가-힣]+)*/g,"");
- out=out.replace(/\(\s*[,·\s]*\)/g,"").replace(/\(\s*[,·]\s*/g,"(").replace(/\s*[,·]\s*\)/g,")");
- out=out.replace(/\s*·\s*·\s*/g," · ").replace(/\s+—\s+—\s+/g," — ");
- out=out.replace(/^(\s*)[·—\-,/]\s*/,"$1").replace(/\s*[·—\-,/](\s*)$/,"$1");
- out=out.replace(/^(\s*)[·—\-,/]\s*/,"$1").replace(/\s*[·—\-,/](\s*)$/,"$1");
+ /* empty wrappers left where the Korean gloss was: "", (), “”, '' */
+ out=out.replace(/"\s*"/g,"").replace(/'\s*'/g,"").replace(/“\s*”/g,"").replace(/‘\s*’/g,"");
+ out=out.replace(/\(\s*[,·\s]*\)/g,"").replace(/\[\s*[,·\s]*\]/g,"");
+ out=out.replace(/\(\s*[,·]\s*/g,"(").replace(/\s*[,·]\s*\)/g,")");
+ /* orphan separators: "BOJAGI · — craft" -> "BOJAGI — craft" */
+ out=out.replace(/\s*[·•|]\s*(?=[—–-])/g," ").replace(/([—–-])\s*[·•|]\s*/g,"$1 ");
+ out=out.replace(/\s*[·•|]\s*(?=[·•|])/g,"").replace(/\s+—\s+—\s+/g," — ");
+ out=out.replace(/\s*[·•|]\s*(?=[.,!?%)\]])/g,"").replace(/([(\[])\s*[·•|]\s*/g,"$1");
+ for(var i=0;i<3;i++){
+  out=out.replace(/^(\s*)[·•|—–\-,/]\s*/,"$1").replace(/\s*[·•|—–\-,/](\s*)$/,"$1");
+ }
  out=out.replace(/\s{2,}/g," ").replace(/\s+([.,!?%)])/g,"$1").replace(/([(])\s+/g,"$1");
+ out=out.replace(/\.\s*\.(?!\.)/g,".").replace(/,\s*,/g,",");
  return out;
+}
+/* The .kr gloss is hidden by CSS in non-Korean modes, but the separator text
+   nodes around it ("Tip of the Day · " + hidden + " — title",
+   "bojagi (" + hidden + ") — ...", "Add to Home Screen · " + hidden)
+   are separate nodes with no Korean in them, so _cleanStr never sees them.
+   Trim those orphan separators; originals are kept for Korean restore. */
+function _trimNode(n,fn){
+ if(!n||n.nodeType!==3)return;
+ if(!_origText.has(n))_origText.set(n,n.nodeValue);
+ n.nodeValue=fn(_origText.get(n));
+}
+function _cleanKrSeparators(root){
+ if(!root||!root.querySelectorAll)return;
+ root.querySelectorAll(".kr:not(.keep)").forEach(function(el){
+  if(el.closest(".keep"))return;
+  _trimNode(el.previousSibling,function(t){
+   return t.replace(/\s*\(\s*$/," ")
+           .replace(/(^|\s)[·•|\/—–-]\s*$/,"$1")
+           .replace(/\s{2,}$/," ");
+  });
+  _trimNode(el.nextSibling,function(t){
+   return t.replace(/^\s*\)\s*/," ")
+           .replace(/^\s*[,·•|]\s*/," ")
+           .replace(/^\s{2,}/," ");
+  });
+ });
 }
 function _exempt(el){
  if(!el||el.nodeType!==1)return true;
@@ -4899,6 +4933,7 @@ function _exempt(el){
 }
 function _stripRoot(root){
  if(!root)return;
+ _cleanKrSeparators(root);
  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(function(n){
