@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-season="winter">
+<html lang="en" data-season="christmas">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
-<meta name="theme-color" content="#1B4D3E"/>
+<meta name="theme-color" content="#C1272D"/>
 <!-- PWA / Add to Home Screen: manifest + icons live in assets/ (the only
      folder this static page can serve besides index.html). On the site's
      own HTTPS domain this enables Chrome's install prompt; iOS Safari
@@ -824,6 +824,61 @@ header .wrap{max-width:none;padding:0 20px}
 .tag,.gcard .cat,.rcard .rtags span{line-height:1.35}
 .ccard h3,.rcard h3,.tourCard h3,.modCard h3{line-height:1.3}
 .rtop{flex-wrap:wrap}
+
+/* CHRISTMAS 2026-12-21 — logo clarity + Christmas-week palette (white/red, green point).
+   Seasonal principle: Dec 18-27 = christmas, Dec-Feb otherwise winter (script below). */
+html[data-season="christmas"]{
+  --bg:#FFFDF9; --bg2:#FDECEC; --bg3:#EAF4EC; --ink:#202B24; --ink2:#43524A; --muted:#6E7A70;
+  --line:#F0D8D8; --green:#0F5132; --green-d:#0A3D26; --green-soft:#E3F0E7;
+  --gold:#C1272D; --gold-d:#A31F24; --gold-soft:#FDE3E3;
+  --pink:#C1272D; --pink-d:#9E1B21; --pink-soft:#FDECEC;
+  --coral:#C1272D; --mint:#1E7A4C; --yellow:#E3B505; --violet:#0F5132; --navy:#0A3D26;
+  --card:#FFFFFF; --season:#C1272D; --season-soft:#FDE3E3; --glow:rgba(193,39,45,.16);
+  --shadow:0 10px 34px rgba(122,31,36,.12);
+}
+@media (prefers-color-scheme: dark){
+  html[data-season="christmas"]{ --bg:#171210; --bg2:#241818; --bg3:#14241B; --ink:#FFF7EE; --ink2:#E8DCD2;
+    --muted:#B9AFA6; --line:#4A2E2E; --card:#211A18; --green:#4CAF7D; --green-d:#8FD0B4; --green-soft:#173528;
+    --gold:#FF7A72; --gold-d:#FF9A94; --gold-soft:#3A1E1E; --pink:#E05252; --pink-d:#FF7A72; --pink-soft:#3A1E1E;
+    --navy:#0A3D26; --season:#FF7A72; --season-soft:#3A1E1E; }
+}
+header{background:color-mix(in srgb,#FFFFFF 94%,transparent);border-bottom:3px solid #C1272D}
+@media (prefers-color-scheme: dark){header{background:color-mix(in srgb,#171210 92%,transparent)}}
+.nav{height:78px}
+.logo{font-size:29px;line-height:1.05;letter-spacing:-.035em;color:#0F5132;padding:6px 0}
+.logo b{color:#C1272D}
+.logo small{display:block;margin-top:6px;font-size:10.5px;line-height:1.25;letter-spacing:.24em;color:#A31F24;font-weight:800}
+@media(max-width:1500px){.logo{font-size:25px}.logo small{font-size:9.5px}}
+@media(max-width:1180px){.nav{height:74px}.logo{font-size:24px}.logo small{font-size:9px;margin-top:5px}}
+@media(max-width:480px){.logo{font-size:21px}.logo small{font-size:8px;letter-spacing:.18em}}
+@media(max-width:380px){.logo{font-size:19px}}
+html[data-season="christmas"] .hero{background:
+  radial-gradient(720px 420px at 88% -6%, rgba(193,39,45,.16), transparent 62%),
+  radial-gradient(2px 2px at 12% 22%, rgba(255,255,255,.98) 50%, transparent 51%),
+  radial-gradient(1.6px 1.6px at 28% 64%, rgba(255,255,255,.95) 50%, transparent 51%),
+  radial-gradient(2.2px 2.2px at 44% 14%, rgba(255,255,255,.98) 50%, transparent 51%),
+  radial-gradient(1.6px 1.6px at 58% 38%, rgba(255,255,255,.9) 50%, transparent 51%),
+  radial-gradient(2px 2px at 71% 70%, rgba(255,255,255,.95) 50%, transparent 51%),
+  radial-gradient(1.5px 1.5px at 84% 30%, rgba(255,255,255,.95) 50%, transparent 51%),
+  radial-gradient(560px 380px at -8% 12%, #E3F0E7, transparent 60%),
+  linear-gradient(180deg,#FFF5F5,#FFFDF9 80%)}
+html[data-season="christmas"] .seasonBadge{background:#C1272D;color:#FFFFFF}
+html[data-season="christmas"] .seasonBadge .kr{color:#FFE3E3}
+html[data-season="christmas"] .eyebrow{color:#0F5132}
+html[data-season="christmas"] h1 .hl{color:#C1272D}
+html[data-season="christmas"] h1 .u{box-shadow:inset 0 -14px 0 #FADDDD}
+html[data-season="christmas"] .strip{background:#0A3D26}
+html[data-season="christmas"] .strip p{color:#FFD9D9}
+html[data-season="christmas"] .dailySec{background:linear-gradient(180deg,#FDECEC,#FFFDF9 82%)}
+html[data-season="christmas"] .alt{background:linear-gradient(180deg,#FDECEC,#FFFDF9 90%)}
+html[data-season="christmas"] .ccard,html[data-season="christmas"] .rcard,html[data-season="christmas"] .tourCard{border-top:3px solid #E8B4B4}
+html[data-season="christmas"] .btn-pink{background:#C1272D;box-shadow:0 10px 24px rgba(193,39,45,.30)}
+html[data-season="christmas"] .btn-pink:hover{background:#9E1B21}
+html[data-season="christmas"] .ctaStrip{background:linear-gradient(120deg,#0A3D26,#0F5132 58%,#8E1B21);color:#FFFFFF}
+html[data-season="christmas"] footer{background:#0A3D26}
+html[data-season="christmas"] .plannerSec{background:linear-gradient(180deg,#FFFDF9,#EAF4EC 55%,#FFFDF9)}
+html[data-season="christmas"] .miniCard .season{background:#FDECEC;color:#A31F24}
+
 </style>
 </head>
 <body>
@@ -845,12 +900,12 @@ header .wrap{max-width:none;padding:0 20px}
 </header>
 
 <main id="top">
-<div style="background:linear-gradient(90deg,#123528,#1B4D3E 55%,#9A6206);color:#fff;padding:14px 0"><div class="wrap" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="font-weight:800">🎄 Stage Dongmyeong Winter Lounge 2026 · Dec 18–27, 17:00–21:00 <span style="font-weight:600;opacity:.92">— photo, dessert, coffee &amp; indie-book booths, RC-car sessions and a Naver Pay reward event at Asia Culture Plaza, Gwangju. <span class="kr">스테이지동명 윈터라운지, 오늘 개막!</span></span></div><a href="#daily" style="background:#F59E0B;color:#152620;font-weight:900;padding:9px 16px;border-radius:999px;text-decoration:none;white-space:nowrap">See details →</a></div></div>
+<div style="background:linear-gradient(90deg,#8E1B21,#C1272D 52%,#0F5132);color:#fff;padding:14px 0"><div class="wrap" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="font-weight:800">🎄 Stage Dongmyeong Winter Lounge 2026 · Dec 18–27, 17:00–21:00 <span style="font-weight:600;opacity:.92">— photo, dessert, coffee &amp; indie-book booths, RC-car sessions and a Naver Pay reward event at Asia Culture Plaza, Gwangju. <span class="kr">스테이지동명 윈터라운지, 오늘 개막!</span></span></div><a href="#daily" style="background:#FFFFFF;color:#A31F24;font-weight:900;padding:9px 16px;border-radius:999px;text-decoration:none;white-space:nowrap">See details →</a></div></div>
 
 <!-- HERO -->
 <div class="hero"><div class="wrap heroGrid">
   <div>
-    <div><span class="seasonBadge" id="seasonBadge">❄ Winter in Korea · Dec–Feb <span class="kr">겨울 시즌</span></span></div>
+    <div><span class="seasonBadge" id="seasonBadge">🎄 Christmas in Korea · Dec 18–27 <span class="kr">크리스마스 주간</span></span></div>
     <div class="eyebrow">✦ Korea, explained by people who live it</div>
     <h1 data-en="Fall in love with Korea. Live here like a local." data-ko="한국을 사랑하게 되는 곳. 현지인처럼 살아보세요." data-ja="韓国が好きになる場所。地元の人のように暮らしてみましょう。" data-zh="爱上韩国，像当地人一样生活。">Fall in love with Korea. <span class="hl">Live here</span> like a local.</h1>
     <p class="lead" data-en="From K-culture deep-dives and honest living guides to the products all over your Reels feed — plus 1:1 consulting for travelers, expats, creators and brands entering Korea." data-ko="K-컬처 심층 가이드부터 솔직한 한국 생활 정보, 릴스에서 보던 바로 그 인기 상품, 그리고 여행자·외국인 거주자·크리에이터·브랜드를 위한 1:1 컨설팅까지 한곳에 담았습니다." data-ja="Kカルチャーの深掘りガイドから正直な韓国生活情報、リールで見たあの人気商品、そして旅行者・在住外国人・クリエイター・ブランドのための1:1コンサルティングまで、ひとつの場所にまとめました。" data-zh="从K文化深度指南、真实的韩国生活信息，到你在短视频里刷到的热门商品，再到为旅行者、在韩外国人、创作者和品牌提供的一对一咨询——全部汇聚于此。">From K-culture deep-dives and honest living guides to the products all over your Reels feed — plus 1:1 consulting for travelers, expats, creators and brands entering Korea.</p>
@@ -4242,10 +4297,11 @@ document.getElementById("consultForm").addEventListener("submit",function(e){
    feels in-season (see SEASONAL THEME in the stylesheet).
    Dec–Feb winter · Mar–May spring · Jun–Aug summer · Sep–Nov autumn. */
 (function(){
-  var m=new Date().getMonth()+1;
-  var season=(m===12||m<=2)?"winter":(m<=5?"spring":(m<=8?"summer":"autumn"));
+  var now=new Date(), m=now.getMonth()+1, d=now.getDate();
+  var season=(m===12&&d>=18&&d<=27)?"christmas":((m===12||m<=2)?"winter":(m<=5?"spring":(m<=8?"summer":"autumn")));
   document.documentElement.setAttribute("data-season",season);
-  var labels={winter:"❄ Winter in Korea · Dec–Feb <span class='kr'>겨울 시즌</span>",
+  var labels={christmas:"🎄 Christmas in Korea · Dec 18–27 <span class='kr'>크리스마스 주간</span>",
+              winter:"❄ Winter in Korea · Dec–Feb <span class='kr'>겨울 시즌</span>",
               spring:"🌸 Spring in Korea · Mar–May <span class='kr'>봄 시즌</span>",
               summer:"🌊 Summer in Korea · Jun–Aug <span class='kr'>여름 시즌</span>",
               autumn:"🍂 Autumn in Korea · Sep–Nov <span class='kr'>가을 시즌</span>"};
