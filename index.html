@@ -976,6 +976,14 @@ html[data-season="christmas"] .alt{background:linear-gradient(180deg,#FDECEC,#FF
 .heroTopLabel .topMore{display:block;font-size:13px;font-weight:800;margin-top:4px;color:#FFE9A8}
 @media(max-width:640px){.heroTopLabel{max-width:calc(100% - 32px);bottom:12px;left:12px;padding:10px 13px}.heroTopLabel .topTitle{font-size:16px}}
 .rcard.heroTarget{outline:3px solid var(--gold);outline-offset:3px;transition:outline-color .4s}
+
+/* SANTA TOP ISSUE + MOBILE OVERLAP 2026-12-21 */
+.heroPromo{position:absolute;top:16px;right:16px;z-index:4;background:linear-gradient(135deg,#C1272D,#8E1B21);color:#fff;border:2px solid rgba(255,255,255,.85);border-radius:18px;padding:10px 14px;font-weight:900;box-shadow:0 14px 34px rgba(142,27,33,.38);transform:rotate(2deg);pointer-events:none;text-align:center;line-height:1.25}
+.heroPromo small{display:block;font-size:11px;letter-spacing:.12em;color:#FFE9A8}
+.heroModalBody{line-height:1.65}.heroModalBody ul{margin:10px 0 10px 18px;padding:0}.heroModalBody li{margin:5px 0}.heroModalBody .rel{margin-top:14px;padding-top:12px;border-top:1px solid #eee}
+@media(max-width:900px){.heroMedia{position:relative;padding-bottom:54px}.phone{width:138px;right:10px;bottom:0;transform:rotate(3deg);box-shadow:0 24px 50px rgba(20,30,25,.35);border:6px solid #111;border-radius:28px;overflow:hidden;background:#111;z-index:6}.phone img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}.phone figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;padding:26px 10px 10px;font-size:11px;line-height:1.35}.heroTopLabel{max-width:calc(100% - 150px)}}
+@media(max-width:520px){.heroMedia{padding-bottom:46px}.phone{width:118px;right:6px}.heroPromo{top:10px;right:10px;padding:8px 10px;font-size:13px}.heroTopLabel{max-width:calc(100% - 132px)}}
+
 </style>
 </head>
 <body>
@@ -1023,11 +1031,11 @@ html[data-season="christmas"] .alt{background:linear-gradient(180deg,#FDECEC,#FF
   </div>
   <figure class="heroMedia" style="margin:0">
     <a class="heroLink" id="heroLink" href="#regions" aria-label="Today's top issue — see details">
-    <span class="badgeFloat" id="heroBadge"><i></i><span id="heroCaption">Gyeongbokgung · Seoul</span></span>
+    <span class="heroPromo" id="heroPromo" style="display:none"><small>🎅 TOP ISSUE</small><span id="heroPromoText">Damyang Santa Festival</span></span><span class="badgeFloat" id="heroBadge"><i></i><span id="heroCaption">Gyeongbokgung · Seoul</span></span>
     <img class="mainImg" id="heroPhoto" src="assets/img-72699371d7bd.jpg" alt="Visitors wearing colorful hanbok at Gyeongbokgung Palace in Seoul"/>
     <span class="heroTopLabel"><span class="topKicker" id="heroTopKicker">Today's Top Issue</span><span class="topTitle" id="heroTopTitle">Gyeongbokgung · Seoul</span><span class="topMore" id="heroTopMore">Tap to see details →</span></span>
     </a>
-<div class="heroModal" id="heroModal" role="dialog" aria-modal="true" aria-labelledby="heroModalTitle"><div class="heroModalCard"><img id="heroModalImg" alt=""/><div id="heroModalKicker" style="font-weight:900;color:#C1272D;margin-top:14px"></div><h3 id="heroModalTitle"></h3><p id="heroModalBody"></p><div class="heroModalBtns"><a id="heroModalExplore" href="#regions" style="background:#0F5132;color:#fff">Explore this place →</a><a href="#planner" style="background:#C1272D;color:#fff">Plan my trip →</a><a href="#request" style="background:#FFF3D6;color:#7A4A00">Ask us →</a><button class="heroModalClose" id="heroModalClose" type="button">Close</button></div></div></div>
+<div class="heroModal" id="heroModal" role="dialog" aria-modal="true" aria-labelledby="heroModalTitle"><div class="heroModalCard"><img id="heroModalImg" alt=""/><div id="heroModalKicker" style="font-weight:900;color:#C1272D;margin-top:14px"></div><h3 id="heroModalTitle"></h3><div class="heroModalBody" id="heroModalBody"></div><div class="heroModalBtns"><a id="heroModalExplore" href="#regions" style="background:#0F5132;color:#fff">Explore this place →</a><a href="#planner" style="background:#C1272D;color:#fff">Plan my trip →</a><a href="#request" style="background:#FFF3D6;color:#7A4A00">Ask us →</a><button class="heroModalClose" id="heroModalClose" type="button">Close</button></div></div></div>
 <script>
 /* Daily hero photo — season/event curation 2026-12-21 (Choi: not popularity alone).
    Priority: 1) event windows (Christmas, New Year sunrise, Seollal, Chuseok)
@@ -1080,6 +1088,11 @@ html[data-season="christmas"] .alt{background:linear-gradient(180deg,#FDECEC,#FF
  var item, themeLabel=null;
  if(theme){item=pool[theme.idx[((dayNum%theme.idx.length)+theme.idx.length)%theme.idx.length]];themeLabel=theme.label;}
  else{item=pool[(((dayNum+10)%pool.length)+pool.length)%pool.length];}
+ var isSanta=(md>=1221&&md<=1225);
+ if(isSanta){
+   item={src:pool[11].src,city:"Suncheon",alt:"Damyang bamboo forest with Christmas Santa Festival promotion overlay",cap:{en:"🎅 Damyang Santa Festival · Dec 24–25",ko:"🎅 담양 산타축제 · 12월 24–25일",ja:"🎅 潭陽サンタ祭り · 12月24–25日",zh:"🎅 潭阳圣诞老人节 · 12月24–25日"}};
+   themeLabel={en:"🎄 Christmas Week · Top Issue",ko:"🎄 크리스마스 주간 · 톱 이슈",ja:"🎄 クリスマス週間 · トップ",zh:"🎄 圣诞周 · 头条"};
+ }
  function lang(){try{return localStorage.getItem("annyeong-lang")||"en";}catch(e){return "en";}}
  var topText={en:{k:"Today's Top Issue",m:"Tap to see details \u2192"},ko:{k:"\uc624\ub298\uc758 \ud1b1 \uc774\uc288",m:"\ub20c\ub7ec\uc11c \uc790\uc138\ud788 \ubcf4\uae30 \u2192"},ja:{k:"\u4eca\u65e5\u306e\u30c8\u30c3\u30d7",m:"\u30bf\u30c3\u30d7\u3057\u3066\u8a73\u7d30\u3078 \u2192"},zh:{k:"\u4eca\u65e5\u5934\u6761",m:"\u70b9\u51fb\u67e5\u770b\u8be6\u60c5 \u2192"}};
  function apply(){
@@ -1089,6 +1102,7 @@ html[data-season="christmas"] .alt{background:linear-gradient(180deg,#FDECEC,#FF
    var k=document.getElementById("heroTopKicker"),ti=document.getElementById("heroTopTitle"),mo=document.getElementById("heroTopMore"),link=document.getElementById("heroLink");
    if(k)k.textContent=themeLabel?(themeLabel[l]||themeLabel.en):t.k; if(ti)ti.textContent=item.cap[l]||item.cap.en; if(mo)mo.textContent=t.m;
    if(link)link.setAttribute("aria-label",t.k+" — "+(item.cap[l]||item.cap.en));
+   var pr=document.getElementById("heroPromo"); if(pr){pr.style.display=isSanta?"block":"none"; var pt=document.getElementById("heroPromoText"); if(pt)pt.textContent=item.cap[l]||item.cap.en;}
  }
  var heroLink=document.getElementById("heroLink");
  var stories={
@@ -1111,7 +1125,15 @@ html[data-season="christmas"] .alt{background:linear-gradient(180deg,#FDECEC,#FF
    document.getElementById("heroModalKicker").textContent=themeLabel?(themeLabel[l]||themeLabel.en):((topText[l]||topText.en).k);
    document.getElementById("heroModalTitle").textContent=item.cap[l]||item.cap.en;
    var st=stories[item.city]||stories.Seoul;
-   document.getElementById("heroModalBody").textContent=st[l]||st.en;
+   var mb=document.getElementById("heroModalBody");
+   if(isSanta){
+     var santa={
+      en:"<p><b>The 8th Damyang Santa Festival</b> — Damyang's Christmas gift to Jeonnam.</p><ul><li><b>When:</b> Dec 24–25, 2026 · Opening Dec 24 at 18:00</li><li><b>Where:</b> Metasequoia Land, Damyang</li><li><b>Dec 24:</b> Opening concert &amp; fireworks laser show</li><li><b>Dec 25:</b> Carol dance party &amp; parade</li><li><b>Admission:</b> Fully refunded as Damyang Love Gift Certificates</li><li><b>Parking/transport:</b> 1,470 parking spaces · 3 shuttle buses every 30 minutes</li></ul><div class='rel'><b>Connected Christmas Week:</b> Stage Dongmyeong Winter Lounge (Gwangju, Dec 18–27) · ACC Winter Festa · Hampyeong Winter Light Festival. Use the buttons below to plan the trip or ask us about a tour.</div><p style='font-size:13px;opacity:.75'>Source: Yonhap News and festival announcements. Confirm same-day programme before travelling.</p>",
+      ko:"<p><b>제8회 담양 산타축제</b> — 전남의 크리스마스 선물입니다.</p><ul><li><b>일정:</b> 2026년 12월 24–25일 · 개막 24일 18시</li><li><b>장소:</b> 담양 메타세쿼이아랜드</li><li><b>24일:</b> 개막 콘서트·불꽃 레이저쇼</li><li><b>25일:</b> 캐럴 댄스파티·퍼레이드</li><li><b>입장료:</b> 담양사랑상품권으로 전액 환급</li><li><b>주차/교통:</b> 주차 1,470면 · 셔틀 3대 30분 간격</li></ul><div class='rel'><b>크리스마스 주간 연결:</b> 스테이지동명 윈터라운지(광주 12/18–27) · ACC 윈터 페스타 · 함평 겨울빛축제. 아래 버튼으로 일정 짜기나 투어 문의를 해보세요.</div><p style='font-size:13px;opacity:.75'>출처: 연합뉴스 등. 방문 전 당일 프로그램을 확인하세요.</p>",
+      ja:"<p><b>第8回 潭陽サンタ祭り</b></p><ul><li><b>日程:</b> 2026年12月24–25日 · 開幕24日18時</li><li><b>場所:</b> 潭陽メタセコイアランド</li><li><b>24日:</b> コンサート・花火レーザーショー</li><li><b>25日:</b> キャロルダンスパーティー・パレード</li><li><b>入場料:</b> 潭陽愛商品券で全額還付</li><li><b>駐車:</b> 1,470台 · シャトル3台30分間隔</li></ul><div class='rel'><b>クリスマス週間の関連:</b> 光州ACCウィンターフェスタなど。下のボタンで旅程やツアーをご相談ください。</div>",
+      zh:"<p><b>第8届潭阳圣诞老人节</b></p><ul><li><b>时间:</b> 2026年12月24–25日 · 24日18时开幕</li><li><b>地点:</b> 潭阳水杉乐园</li><li><b>24日:</b> 演唱会与烟花激光秀</li><li><b>25日:</b> 圣诞颂歌舞会与游行</li><li><b>门票:</b> 以潭阳爱心商品券全额返还</li><li><b>停车:</b> 1,470个车位 · 3辆班车每30分钟一班</li></ul><div class='rel'><b>圣诞周相关:</b> 光州ACC冬季嘉年华等。用下方按钮规划行程或咨询旅游。</div>"};
+     mb.innerHTML=santa[l]||santa.en;
+   } else { mb.textContent=st[l]||st.en; }
    m.classList.add("open");
  }
  if(heroLink)heroLink.addEventListener("click",openHeroArticle);
