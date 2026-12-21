@@ -1009,6 +1009,36 @@ html[data-season="christmas"] .alt{background:linear-gradient(180deg,#FDECEC,#FF
 .dailyModalBtns a,.dailyModalClose{border:0;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer;text-decoration:none}
 @media(max-width:800px){.dcard .dimg{aspect-ratio:16/9}.dailyModalIn{padding:20px}.dailyModalIn h3{font-size:23px}}
 </style>
+
+<style>
+/* Global keyword search 2026-12-21 */
+.gsearch{background:linear-gradient(90deg,#FFF7E8,#FFFDF9 55%,#EAF4EE);border-bottom:1px solid var(--line);padding:18px 0 16px}
+html[data-season="christmas"] .gsearch{background:linear-gradient(90deg,#FFF1F1,#FFFDF9 55%,#EAF4EE)}
+.gsearchBox{position:relative;max-width:860px;margin:0 auto}
+.gsearchRow{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #0F5132;border-radius:999px;padding:6px 8px 6px 20px;box-shadow:0 14px 34px rgba(15,81,50,.16)}
+.gsearchRow:focus-within{border-color:#C1272D;box-shadow:0 14px 34px rgba(193,39,45,.20)}
+.gsearchIcon{font-size:20px;flex:0 0 auto}
+#globalSearch{flex:1;min-width:0;border:0;outline:none;background:none;font-size:17px;color:#17211c;min-height:44px}
+#globalSearchBtn{flex:0 0 auto;border:0;border-radius:999px;background:#C1272D;color:#fff;font-weight:900;padding:12px 24px;cursor:pointer}
+.gsearchChips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.gsearchChips button{border:1px solid var(--line);background:rgba(255,255,255,.85);color:#33413a;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;min-height:36px}
+.gsearchChips button.on{background:#0F5132;color:#fff;border-color:#0F5132}
+.gsearchPop{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:9px;font-size:13px;color:var(--muted);font-weight:700;align-items:center}
+.gsearchPop button{border:0;background:none;color:#A31F24;font-weight:900;cursor:pointer;padding:4px 6px;min-height:32px}
+#globalSearchResults{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:120;background:#fff;color:#17211c;border:1px solid #E5DDD2;border-radius:20px;box-shadow:0 30px 70px rgba(15,25,20,.28);max-height:min(68vh,560px);overflow:auto;display:none;text-align:left}
+#globalSearchResults.open{display:block}
+.gsHead{padding:14px 18px 8px;font-weight:900;color:#0F5132;font-size:14px}
+.gsItem{display:flex;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #F0E9DC;padding:13px 18px;cursor:pointer;align-items:flex-start}
+.gsItem:hover,.gsItem.active{background:#FFF6E5}
+.gsBadge{flex:0 0 auto;font-size:11px;font-weight:900;letter-spacing:.04em;border-radius:999px;padding:5px 9px;background:#EAF4EE;color:#0F5132;margin-top:2px}
+.gsBadge.daily{background:#FDECEC;color:#A31F24}.gsBadge.city{background:#FFF3D6;color:#7A4A00}.gsBadge.tour{background:#E8F0FE;color:#274690}.gsBadge.service{background:#F3E8FD;color:#5B2A86}
+.gsItem b{display:block;font-size:15.5px;line-height:1.35}
+.gsItem span{display:block;font-size:13.5px;color:#5c6a61;line-height:1.45;margin-top:2px}
+.gsEmpty{padding:22px 18px;color:#5c6a61;line-height:1.6}
+.searchHit{outline:4px solid #F2C063!important;outline-offset:4px;transition:outline-color .4s}
+@media(max-width:640px){.gsearch{padding:14px 0 12px}.gsearchRow{padding-left:14px}#globalSearch{font-size:16px}#globalSearchBtn{padding:11px 16px}.gsItem{padding:12px 14px}}
+@media(prefers-color-scheme:dark){.gsearch{background:#10211A}.gsearchRow{background:#13241D}#globalSearch{color:#F2EFE6}.gsearchChips button{background:#13241D;color:#C9D2C9}#globalSearchResults{background:#13241D;color:#F2EFE6;border-color:#24443A}.gsItem{background:#13241D;border-top-color:#24443A}.gsItem:hover,.gsItem.active{background:#1C3A2E}.gsItem span{color:#A9B8AE}}
+</style>
 </head>
 <body>
 
@@ -1027,6 +1057,20 @@ html[data-season="christmas"] .alt{background:linear-gradient(180deg,#FDECEC,#FF
     </div>
   </div>
 </header>
+<!-- GLOBAL SEARCH — guides · Daily · cities · tours · services -->
+<div class="gsearch" id="globalSearchWrap"><div class="wrap">
+  <div class="gsearchBox">
+    <div class="gsearchRow">
+      <span class="gsearchIcon" aria-hidden="true">🔎</span>
+      <input id="globalSearch" type="search" autocomplete="off" placeholder="Search guides, news, cities, tours &amp; services — try “visa”, “Busan”, “festival”…" aria-label="Search Annyeong Korea"/>
+      <button id="globalSearchBtn" type="button">Search</button>
+    </div>
+    <div id="globalSearchResults" role="listbox" aria-label="Search results"></div>
+    <div class="gsearchChips" id="globalSearchChips"></div>
+    <div class="gsearchPop" id="globalSearchPop"></div>
+  </div>
+</div></div>
+
 
 <main id="top">
 <div style="background:linear-gradient(90deg,#8E1B21,#C1272D 52%,#0F5132);color:#fff;padding:14px 0"><div class="wrap" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="font-weight:800">🎄 Stage Dongmyeong Winter Lounge 2026 · Dec 18–27, 17:00–21:00 <span style="font-weight:600;opacity:.92">— photo, dessert, coffee &amp; indie-book booths, RC-car sessions and a Naver Pay reward event at Asia Culture Plaza, Gwangju. <span class="kr">스테이지동명 윈터라운지, 오늘 개막!</span></span></div><a href="#daily" style="background:#FFFFFF;color:#A31F24;font-weight:900;padding:9px 16px;border-radius:999px;text-decoration:none;white-space:nowrap">See details →</a></div></div>
@@ -1112,6 +1156,7 @@ html[data-season="christmas"] .alt{background:linear-gradient(180deg,#FDECEC,#FF
  var item, themeLabel=null;
  if(theme){item=pool[theme.idx[((dayNum%theme.idx.length)+theme.idx.length)%theme.idx.length]];themeLabel=theme.label;}
  else{item=pool[(((dayNum+10)%pool.length)+pool.length)%pool.length];}
+ if((ymd.m>=11||ymd.m<=2)&&item===pool[10])item=pool[7]; /* winter: no Boseong spring tea fields */
  var isSanta=(md>=1221&&md<=1225);
  if(isSanta){
    item={src:pool[11].src,city:"Suncheon",alt:"Damyang bamboo forest with Christmas Santa Festival promotion overlay",cap:{en:"🎅 Damyang Santa Festival · Dec 24–25",ko:"🎅 담양 산타축제 · 12월 24–25일",ja:"🎅 潭陽サンタ祭り · 12月24–25日",zh:"🎅 潭阳圣诞老人节 · 12月24–25日"}};
@@ -3487,7 +3532,7 @@ var TIPS=[
    [/gangwon|snow/i,"assets/img-570291d44525.jpg","Seoraksan mountain valley"],
    [/health insurance|hospital|medical/i,"assets/img-cda832e7b45a.jpg","Seoul National University Hospital"],
    [/hanji|craft|kiip|korean classes|students|elementary/i,"assets/img-f7cadd6c4215.jpg","Korean university campus in spring"],
-   [/seasonal worker|farm/i,"assets/img-279b46db9fa5.jpg","Boseong green tea fields"],
+   [/seasonal worker|farm/i,"assets/img-5dfe723059c8.jpg","Suncheon Bay reed beds in winter"],
    [/grand sale|shopping|discount/i,"assets/img-408b78b5a6ae.jpg","Hongdae street in Seoul at night"],
    [/delivery|taxi|bus/i,"assets/img-408b78b5a6ae.jpg","Busy Seoul street at night"],
    [/visa|k-eta|arrival|immigration|permanent residence|e-7|top-tier/i,"assets/img-12d750cc6e5d.jpg","Government Complex Sejong"],
@@ -5555,5 +5600,151 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 </script>
 
 <div class="dailyModal" id="dailyModal" role="dialog" aria-modal="true" aria-labelledby="dailyModalTitle"><div class="dailyModalCard"><img class="dmImg" id="dailyModalImg" alt=""/><div class="dailyModalIn"><div id="dailyModalKicker" style="font-weight:900;color:#C1272D"></div><h3 id="dailyModalTitle"></h3><p id="dailyModalBody"></p><div class="dact" id="dailyModalAct"></div><div class="dailyModalBtns"><a id="dailyModalSrc" href="#" target="_blank" rel="noopener" style="background:#0F5132;color:#fff">Official source →</a><a href="#request" style="background:#C1272D;color:#fff" onclick="document.getElementById('dailyModal').classList.remove('open')">Ask us →</a><button class="dailyModalClose" id="dailyModalClose" type="button" style="background:#eee;color:#222">Close</button></div></div></div></div>
+
+<script>
+/* Global keyword search 2026-12-21: guides + Daily + cities + tours + services.
+   Click a result -> guide/Daily article modal, or scroll+highlight the card. */
+(function(){
+"use strict";
+var input=document.getElementById("globalSearch"),box=document.getElementById("globalSearchResults"),
+    btn=document.getElementById("globalSearchBtn"),chipsEl=document.getElementById("globalSearchChips"),
+    popEl=document.getElementById("globalSearchPop");
+if(!input||!box)return;
+var STR={
+ en:{ph:"Search guides, news, cities, tours & services — try \u201cvisa\u201d, \u201cBusan\u201d, \u201cfestival\u201d\u2026",btn:"Search",pop:"Popular:",all:"All",guide:"Guides",daily:"Daily",city:"Cities",tour:"Tours",service:"Services",results:"results",none:"No results for \u201c{q}\u201d. Try a shorter keyword — or ask us and we will find it for you.",ask:"Ask us \u2192"},
+ ko:{ph:"가이드·뉴스·도시·투어·서비스 검색 — “비자”, “부산”, “축제”처럼 입력하세요…",btn:"검색",pop:"인기 검색어:",all:"전체",guide:"가이드",daily:"데일리",city:"도시",tour:"투어",service:"서비스",results:"개 결과",none:"“{q}” 결과가 없습니다. 더 짧은 키워드로 해보시거나, 문의하시면 찾아드리겠습니다.",ask:"문의하기 →"},
+ ja:{ph:"ガイド・ニュース・都市・ツアー・サービスを検索 —「ビザ」「釜山」「祭り」など…",btn:"検索",pop:"人気:",all:"すべて",guide:"ガイド",daily:"デイリー",city:"都市",tour:"ツアー",service:"サービス",results:"件",none:"「{q}」の結果がありません。短いキーワードで試すか、お問い合わせください。",ask:"相談する →"},
+ zh:{ph:"搜索指南、新闻、城市、旅游与服务 — 试试“签证”“釜山”“庆典”…",btn:"搜索",pop:"热门:",all:"全部",guide:"指南",daily:"每日",city:"城市",tour:"旅游",service:"服务",results:"条结果",none:"没有“{q}”的结果。试试更短的关键词，或咨询我们。",ask:"咨询我们 →"}
+};
+var CATS=["all","guide","daily","city","tour","service"],activeCat="all",results=[],activeIdx=-1;
+function lang(){try{var l=localStorage.getItem("annyeong-lang")||"en";return STR[l]?l:"en";}catch(e){return "en";}}
+function esc(t){return String(t||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function clean(t){return String(t||"").replace(/\s+/g," ").trim();}
+function titleOf(el){var h=el.querySelector("h3,h4");return clean(h?h.textContent:el.textContent).slice(0,110);}
+function snipOf(el){var p=el.querySelector("p");return clean(p?p.textContent:"").slice(0,150);}
+function highlight(el){
+  if(!el)return;
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+  el.classList.add("searchHit");
+  setTimeout(function(){el.classList.remove("searchHit");},2600);
+}
+function buildIndex(){
+  var idx=[],l=lang();
+  try{(window.GUIDES||[]).forEach(function(g){
+    idx.push({cat:"guide",title:l==="ko"?(g.kr||g.t):g.t,snip:g.s,hay:(g.t+" "+g.kr+" "+g.s+" "+g.kw).toLowerCase(),
+      go:function(){var sec=document.getElementById("infodesk");if(sec)sec.scrollIntoView({behavior:"smooth"});
+        if(typeof window.openGuide==="function")setTimeout(function(){window.openGuide(g);},450);}});
+  });}catch(e){}
+  try{(window.DAILY||[]).forEach(function(x){
+    idx.push({cat:"daily",title:l==="ko"?(x.kr||x.t):x.t,snip:x.d+" · "+x.s,hay:(x.t+" "+x.kr+" "+x.s+" "+x.a).toLowerCase(),
+      go:function(){var cards=document.querySelectorAll("#dailyGrid .dcard"),found=null;
+        cards.forEach(function(c){if(!found&&c.textContent.indexOf(x.t.slice(0,24))>-1)found=c;});
+        if(found){highlight(found);setTimeout(function(){found.click();},650);}
+        else{var sec=document.getElementById("daily");if(sec)sec.scrollIntoView({behavior:"smooth"});}}});
+  });}catch(e){}
+  document.querySelectorAll("#regions .rcard").forEach(function(el){
+    if(el.classList.contains("ask"))return;
+    idx.push({cat:"city",title:titleOf(el),snip:snipOf(el),hay:clean(el.textContent).toLowerCase(),
+      go:function(){var t=document.querySelector("#regionTabs .tab");if(t)t.click();setTimeout(function(){highlight(el);},60);}});
+  });
+  document.querySelectorAll("#experiences .tourCard,#tours .tourCard").forEach(function(el){
+    idx.push({cat:"tour",title:titleOf(el),snip:snipOf(el),hay:clean(el.textContent).toLowerCase(),
+      go:function(){var t=document.querySelector("#tourTabs .tab");if(t)t.click();setTimeout(function(){highlight(el);},60);}});
+  });
+  document.querySelectorAll("#services .bcard,#services .plan").forEach(function(el){
+    idx.push({cat:"service",title:titleOf(el),snip:snipOf(el),hay:clean(el.textContent).toLowerCase(),
+      go:function(){highlight(el);}});
+  });
+  idx.push({cat:"daily",title:l==="ko"?"담양 산타축제 · 12월 24–25일":"Damyang Santa Festival · Dec 24–25",
+    snip:l==="ko"?"메타세쿼이아랜드 · 개막 24일 18시 · 콘서트·불꽃 레이저쇼":"Metasequoia Land · opening Dec 24 18:00 · concert & fireworks laser show",
+    hay:"damyang santa festival christmas 담양 산타축제 크리스마스 메타세쿼이아랜드",
+    go:function(){window.scrollTo({top:0,behavior:"smooth"});var h=document.getElementById("heroLink");if(h)setTimeout(function(){h.click();},500);}});
+  var KR={Seoul:"서울",Busan:"부산",Incheon:"인천",Daegu:"대구",Daejeon:"대전",Gwangju:"광주",Ulsan:"울산",Sejong:"세종",Jeju:"제주",Gyeongju:"경주",Jeonju:"전주",Gangneung:"강릉",Sokcho:"속초",Yeosu:"여수",Suncheon:"순천",Suwon:"수원",Chuncheon:"춘천",Pohang:"포항",Tongyeong:"통영",Andong:"안동",Danyang:"단양",Boseong:"보성",Jinhae:"진해",Jindo:"진도",Haenam:"해남",Boryeong:"보령",Jinju:"진주"};
+  idx.forEach(function(it){Object.keys(KR).forEach(function(k){if(it.title.indexOf(k)>-1||it.hay.indexOf(k.toLowerCase())>-1)it.hay+=" "+KR[k];});});
+  return idx;
+}
+var INDEX=buildIndex();
+function score(item,words,q){
+  var sc=0,title=item.title.toLowerCase();
+  words.forEach(function(w){
+    if(title.indexOf(w)>-1)sc+=10;
+    if(item.hay.indexOf(w)>-1)sc+=3;else sc-=100;
+  });
+  if(title.indexOf(q)>-1)sc+=15;
+  return sc;
+}
+function renderChips(){
+  var t=STR[lang()];chipsEl.innerHTML="";
+  CATS.forEach(function(c){
+    var b=document.createElement("button");b.type="button";b.textContent=t[c];
+    if(c===activeCat)b.className="on";
+    b.addEventListener("click",function(){activeCat=c;renderChips();run();input.focus();});
+    chipsEl.appendChild(b);
+  });
+  popEl.innerHTML="<span>"+esc(t.pop)+"</span>";
+  ["visa","ARC","Busan","festival","health insurance","jeonse","guide"].forEach(function(k){
+    var b=document.createElement("button");b.type="button";b.textContent=k;
+    b.addEventListener("click",function(){input.value=k;run();input.focus();});
+    popEl.appendChild(b);
+  });
+}
+function applyLang(){
+  var t=STR[lang()];input.placeholder=t.ph;btn.textContent=t.btn;INDEX=buildIndex();renderChips();
+  if(input.value.trim())run();
+}
+function close(){box.classList.remove("open");activeIdx=-1;}
+function run(){
+  var q=input.value.trim().toLowerCase(),t=STR[lang()];
+  if(q.length<2){close();return;}
+  var SYN={visa:["비자","체류"],arc:["외국인등록","거주카드"],busan:["부산"],seoul:["서울"],jeju:["제주"],festival:["축제"],tour:["투어","여행"],guide:["가이드","안내"],insurance:["보험","건강보험"],health:["건강","병원"],housing:["주거","전세","월세"],jeonse:["전세"],bank:["은행","계좌"],job:["일자리","구직","근로"],work:["일","근로"],study:["유학","공부"],christmas:["크리스마스","산타"],santa:["산타","담양"],damyang:["담양"],winter:["겨울","눈"],food:["음식","맛집"],shopping:["쇼핑","구매"],car:["차량","자동차"],driver:["기사","차량"],airport:["공항"],비자:["visa"],부산:["busan"],서울:["seoul"],제주:["jeju"],축제:["festival"],투어:["tour"],보험:["insurance"],전세:["jeonse"],담양:["damyang"],산타:["santa"]};
+  var words=q.split(/\s+/);
+  var expanded=words.slice();
+  words.forEach(function(w){(SYN[w]||[]).forEach(function(x){if(expanded.indexOf(x)<0)expanded.push(x);});});
+  results=INDEX.filter(function(it){return activeCat==="all"||it.cat===activeCat;})
+    .map(function(it){var base=score(it,words,q);var syn=0;expanded.forEach(function(w){if(it.hay.indexOf(w)>-1)syn+=2;if(it.title.toLowerCase().indexOf(w)>-1)syn+=6;});return {it:it,sc:(base>0?base+syn:(syn>=8?syn-40:base))};})
+    .filter(function(r){return r.sc>0;})
+    .sort(function(a,b){return b.sc-a.sc;}).slice(0,12).map(function(r){return r.it;});
+  activeIdx=results.length?0:-1;
+  if(!results.length){
+    box.innerHTML="<div class='gsEmpty'>"+esc(t.none.replace("{q}",input.value.trim()))+
+      " <a href='#request' style='color:#C1272D;font-weight:900'>"+esc(t.ask)+"</a></div>";
+  }else{
+    box.innerHTML="<div class='gsHead'>"+results.length+" "+esc(t.results)+"</div>"+
+      results.map(function(it,i){
+        return "<button type='button' class='gsItem"+(i===activeIdx?" active":"")+"' data-i='"+i+"' role='option'>"+
+          "<span class='gsBadge "+it.cat+"'>"+esc(t[it.cat])+"</span>"+
+          "<span style='flex:1;min-width:0'><b>"+esc(it.title)+"</b><span>"+esc(it.snip)+"</span></span></button>";
+      }).join("");
+    box.querySelectorAll(".gsItem").forEach(function(el){
+      el.addEventListener("click",function(){choose(+el.getAttribute("data-i"));});
+    });
+  }
+  box.classList.add("open");
+}
+function choose(i){
+  var it=results[i];if(!it)return;close();input.blur();it.go();
+}
+input.addEventListener("input",run);
+input.addEventListener("focus",function(){if(input.value.trim().length>=2)run();});
+btn.addEventListener("click",function(){if(results.length)choose(Math.max(activeIdx,0));else run();});
+input.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){close();}
+  else if(e.key==="Enter"){e.preventDefault();if(results.length)choose(Math.max(activeIdx,0));}
+  else if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+    e.preventDefault();if(!results.length)return;
+    activeIdx=(activeIdx+(e.key==="ArrowDown"?1:-1)+results.length)%results.length;
+    box.querySelectorAll(".gsItem").forEach(function(el,i){el.classList.toggle("active",i===activeIdx);});
+    var cur=box.querySelector(".gsItem.active");if(cur)cur.scrollIntoView({block:"nearest"});
+  }
+});
+document.addEventListener("click",function(e){
+  if(!e.target.closest("#globalSearchWrap"))close();
+});
+var sel=document.getElementById("langSelect");
+if(sel)sel.addEventListener("change",function(){setTimeout(applyLang,30);});
+applyLang();
+window.__globalSearchCount=INDEX.length;
+})();
+</script>
 </body>
 </html>
