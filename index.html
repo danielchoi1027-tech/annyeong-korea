@@ -964,6 +964,18 @@ html[data-season="christmas"] .hero{background:
  linear-gradient(135deg,#FDE3E3 0%,#FFFDF9 42%,#EAF4EC 78%,#FDECEC 100%)}
 html[data-season="christmas"] .alt{background:linear-gradient(180deg,#FDECEC,#FFFDF9 55%,#EAF4EC)}
 @media (prefers-color-scheme: dark){html[data-season="christmas"] body{background:#171210}html[data-season="christmas"] .hero{background:radial-gradient(820px 500px at 92% -10%,rgba(193,39,45,.34),transparent 62%),radial-gradient(680px 460px at -10% 8%,rgba(15,81,50,.38),transparent 60%),linear-gradient(135deg,#2A1518,#171210 48%,#10241B)}}
+
+/* HERO TOP ISSUE LINK 2026-12-21 */
+.heroLink{display:block;position:relative;border-radius:30px;text-decoration:none;color:inherit;cursor:pointer}
+.heroLink:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.heroLink .mainImg{display:block;transition:transform .35s ease,filter .35s ease}
+.heroLink:hover .mainImg{transform:scale(1.015);filter:brightness(1.04)}
+.heroTopLabel{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 190px);background:rgba(20,24,22,.78);color:#fff;border-radius:18px;padding:12px 16px;backdrop-filter:blur(6px);box-shadow:var(--shadow);z-index:3}
+.heroTopLabel .topKicker{display:block;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#FFD166;margin-bottom:3px}
+.heroTopLabel .topTitle{display:block;font-size:19px;font-weight:900;line-height:1.25}
+.heroTopLabel .topMore{display:block;font-size:13px;font-weight:800;margin-top:4px;color:#FFE9A8}
+@media(max-width:640px){.heroTopLabel{max-width:calc(100% - 32px);bottom:12px;left:12px;padding:10px 13px}.heroTopLabel .topTitle{font-size:16px}}
+.rcard.heroTarget{outline:3px solid var(--gold);outline-offset:3px;transition:outline-color .4s}
 </style>
 </head>
 <body>
@@ -1010,27 +1022,32 @@ html[data-season="christmas"] .alt{background:linear-gradient(180deg,#FDECEC,#FF
     </div>
   </div>
   <figure class="heroMedia" style="margin:0">
+    <a class="heroLink" id="heroLink" href="#regions" aria-label="Today's top issue — see details">
     <span class="badgeFloat" id="heroBadge"><i></i><span id="heroCaption">Gyeongbokgung · Seoul</span></span>
     <img class="mainImg" id="heroPhoto" src="assets/img-72699371d7bd.jpg" alt="Visitors wearing colorful hanbok at Gyeongbokgung Palace in Seoul"/>
+    <span class="heroTopLabel"><span class="topKicker" id="heroTopKicker">Today's Top Issue</span><span class="topTitle" id="heroTopTitle">Gyeongbokgung · Seoul</span><span class="topMore" id="heroTopMore">Tap to see details →</span></span>
+    </a>
 <script>
 /* Daily hero photo 2026-12-21: same photo all day (Asia/Seoul date), changes next day.
-   Pool uses existing credited asset photos already on the page; caption matches photo. */
+   Pool ordered by foreign-visitor popularity (Seoul/Busan/Jeju/Jeonju/Gyeongju first,
+   lesser-known places later); caption matches photo. Offset +10 anchors 2026-12-21
+   to pool[0] Gyeongbokgung, so Christmas week runs through the most popular places. */
 (function(){
  var pool=[
-  {src:"assets/img-72699371d7bd.jpg",alt:"Visitors wearing colorful hanbok at Gyeongbokgung Palace in Seoul",cap:{en:"Gyeongbokgung · Seoul",ko:"경복궁 · 서울",ja:"景福宮 · ソウル",zh:"景福宫 · 首尔"}},
-  {src:"assets/img-511caaec029c.jpg",alt:"Colorful hillside houses of Gamcheon Culture Village in Busan",cap:{en:"Gamcheon Culture Village · Busan",ko:"감천문화마을 · 부산",ja:"甘川文化村 · 釜山",zh:"甘川文化村 · 釜山"}},
-  {src:"assets/img-bf6598f67776.jpg",alt:"Seongsan Ilchulbong sunrise peak rising from the sea on Jeju Island",cap:{en:"Seongsan Ilchulbong · Jeju",ko:"성산일출봉 · 제주",ja:"城山日出峰 · 済州",zh:"城山日出峰 · 济州"}},
-  {src:"assets/img-42bc66d3b005.jpg",alt:"Traditional hanok rooftops of Jeonju Hanok Village",cap:{en:"Jeonju Hanok Village",ko:"전주 한옥마을",ja:"全州韓屋村",zh:"全州韩屋村"}},
-  {src:"assets/img-279b46db9fa5.jpg",alt:"Terraced green tea fields of Boseong in Jeollanam-do",cap:{en:"Boseong tea fields · Jeonnam",ko:"보성 차밭 · 전남",ja:"宝城の茶畑 · 全羅南道",zh:"宝城茶田 · 全罗南道"}},
-  {src:"assets/img-5dfe723059c8.jpg",alt:"Reed beds and birds on the water at Suncheon Bay",cap:{en:"Suncheon Bay · Jeonnam",ko:"순천만 · 전남",ja:"順天湾 · 全羅南道",zh:"顺天湾 · 全罗南道"}},
-  {src:"assets/img-e65be58b3ea3.jpg",alt:"Colorful lanterns in the courtyard of Bulguksa Temple in Gyeongju",cap:{en:"Bulguksa Temple · Gyeongju",ko:"불국사 · 경주",ja:"仏国寺 · 慶州",zh:"佛国寺 · 庆州"}},
-  {src:"assets/img-651c999be4b5.jpg",alt:"Seoul skyline and Lotte Tower over the Han River at night",cap:{en:"Han River · Seoul",ko:"한강 · 서울",ja:"漢江 · ソウル",zh:"汉江 · 首尔"}},
-  {src:"assets/img-81f96f861eee.jpg",alt:"Yeosu harbour and bay beneath green hills",cap:{en:"Yeosu harbour · Jeonnam",ko:"여수항 · 전남",ja:"麗水港 · 全羅南道",zh:"丽水港 · 全罗南道"}},
-  {src:"assets/img-21854ef2ece3.jpg",alt:"Tall bamboo stalks and a pavilion inside Damyang's Juknokwon bamboo forest",cap:{en:"Juknokwon bamboo forest · Damyang",ko:"죽녹원 · 담양",ja:"竹緑苑 · 潭陽",zh:"竹绿苑 · 潭阳"}},
-  {src:"assets/img-757734c0ca32.jpg",alt:"The coffee-cup sculpture on Anmok Beach in Gangneung",cap:{en:"Anmok Beach · Gangneung",ko:"안목해변 · 강릉",ja:"安木海辺 · 江陵",zh:"安木海滩 · 江陵"}},
-  {src:"assets/img-9da64e0e1346.jpg",alt:"Gwangju cityscape around the Asia Culture Center",cap:{en:"Asia Culture Center · Gwangju",ko:"국립아시아문화전당 · 광주",ja:"国立アジア文化殿堂 · 光州",zh:"国立亚洲文化殿堂 · 光州"}},
-  {src:"assets/img-408b78b5a6ae.jpg",alt:"Busy Hongdae street in Seoul at night",cap:{en:"Hongdae · Seoul",ko:"홍대 · 서울",ja:"弘大 · ソウル",zh:"弘大 · 首尔"}},
-  {src:"assets/img-570291d44525.jpg",alt:"Seoraksan mountain valley in autumn foliage near Sokcho",cap:{en:"Seoraksan · Sokcho",ko:"설악산 · 속초",ja:"雪岳山 · 束草",zh:"雪岳山 · 束草"}}
+  {src:"assets/img-72699371d7bd.jpg",city:"Seoul",alt:"Visitors wearing colorful hanbok at Gyeongbokgung Palace in Seoul",cap:{en:"Gyeongbokgung · Seoul",ko:"경복궁 · 서울",ja:"景福宮 · ソウル",zh:"景福宫 · 首尔"}},
+  {src:"assets/img-408b78b5a6ae.jpg",city:"Seoul",alt:"Busy Hongdae street in Seoul at night",cap:{en:"Hongdae · Seoul",ko:"홍대 · 서울",ja:"弘大 · ソウル",zh:"弘大 · 首尔"}},
+  {src:"assets/img-511caaec029c.jpg",city:"Busan",alt:"Colorful hillside houses of Gamcheon Culture Village in Busan",cap:{en:"Gamcheon Culture Village · Busan",ko:"감천문화마을 · 부산",ja:"甘川文化村 · 釜山",zh:"甘川文化村 · 釜山"}},
+  {src:"assets/img-bf6598f67776.jpg",city:"Jeju",alt:"Seongsan Ilchulbong sunrise peak rising from the sea on Jeju Island",cap:{en:"Seongsan Ilchulbong · Jeju",ko:"성산일출봉 · 제주",ja:"城山日出峰 · 済州",zh:"城山日出峰 · 济州"}},
+  {src:"assets/img-42bc66d3b005.jpg",city:"Jeonju",alt:"Traditional hanok rooftops of Jeonju Hanok Village",cap:{en:"Jeonju Hanok Village",ko:"전주 한옥마을",ja:"全州韓屋村",zh:"全州韩屋村"}},
+  {src:"assets/img-e65be58b3ea3.jpg",city:"Gyeongju",alt:"Colorful lanterns in the courtyard of Bulguksa Temple in Gyeongju",cap:{en:"Bulguksa Temple · Gyeongju",ko:"불국사 · 경주",ja:"仏国寺 · 慶州",zh:"佛国寺 · 庆州"}},
+  {src:"assets/img-651c999be4b5.jpg",city:"Seoul",alt:"Seoul skyline and Lotte Tower over the Han River at night",cap:{en:"Han River · Seoul",ko:"한강 · 서울",ja:"漢江 · ソウル",zh:"汉江 · 首尔"}},
+  {src:"assets/img-570291d44525.jpg",city:"Sokcho",alt:"Seoraksan mountain valley in autumn foliage near Sokcho",cap:{en:"Seoraksan · Sokcho",ko:"설악산 · 속초",ja:"雪岳山 · 束草",zh:"雪岳山 · 束草"}},
+  {src:"assets/img-81f96f861eee.jpg",city:"Yeosu",alt:"Yeosu harbour and bay beneath green hills",cap:{en:"Yeosu harbour · Jeonnam",ko:"여수항 · 전남",ja:"麗水港 · 全羅南道",zh:"丽水港 · 全罗南道"}},
+  {src:"assets/img-757734c0ca32.jpg",city:"Gangneung",alt:"The coffee-cup sculpture on Anmok Beach in Gangneung",cap:{en:"Anmok Beach · Gangneung",ko:"안목해변 · 강릉",ja:"安木海辺 · 江陵",zh:"安木海滩 · 江陵"}},
+  {src:"assets/img-279b46db9fa5.jpg",city:"Suncheon",alt:"Terraced green tea fields of Boseong in Jeollanam-do",cap:{en:"Boseong tea fields · Jeonnam",ko:"보성 차밭 · 전남",ja:"宝城の茶畑 · 全羅南道",zh:"宝城茶田 · 全罗南道"}},
+  {src:"assets/img-21854ef2ece3.jpg",city:"Suncheon",alt:"Tall bamboo stalks and a pavilion inside Damyang's Juknokwon bamboo forest",cap:{en:"Juknokwon bamboo forest · Damyang",ko:"죽녹원 · 담양",ja:"竹緑苑 · 潭陽",zh:"竹绿苑 · 潭阳"}},
+  {src:"assets/img-5dfe723059c8.jpg",city:"Suncheon",alt:"Reed beds and birds on the water at Suncheon Bay",cap:{en:"Suncheon Bay · Jeonnam",ko:"순천만 · 전남",ja:"順天湾 · 全羅南道",zh:"顺天湾 · 全罗南道"}},
+  {src:"assets/img-9da64e0e1346.jpg",city:"Gwangju",alt:"Gwangju cityscape around the Asia Culture Center",cap:{en:"Asia Culture Center · Gwangju",ko:"국립아시아문화전당 · 광주",ja:"国立アジア文化殿堂 · 光州",zh:"国立亚洲文化殿堂 · 光州"}}
  ];
  function seoulDayNumber(){
    try{
@@ -1038,13 +1055,28 @@ html[data-season="christmas"] .alt{background:linear-gradient(180deg,#FDECEC,#FF
      return Math.floor(Date.UTC(+parts[0],+parts[1]-1,+parts[2])/86400000);
    }catch(e){var n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000);}
  }
- var item=pool[((seoulDayNumber()%pool.length)+pool.length)%pool.length];
+ var item=pool[(((seoulDayNumber()+10)%pool.length)+pool.length)%pool.length];
  function lang(){try{return localStorage.getItem("annyeong-lang")||"en";}catch(e){return "en";}}
+ var topText={en:{k:"Today's Top Issue",m:"Tap to see details \u2192"},ko:{k:"\uc624\ub298\uc758 \ud1b1 \uc774\uc288",m:"\ub20c\ub7ec\uc11c \uc790\uc138\ud788 \ubcf4\uae30 \u2192"},ja:{k:"\u4eca\u65e5\u306e\u30c8\u30c3\u30d7",m:"\u30bf\u30c3\u30d7\u3057\u3066\u8a73\u7d30\u3078 \u2192"},zh:{k:"\u4eca\u65e5\u5934\u6761",m:"\u70b9\u51fb\u67e5\u770b\u8be6\u60c5 \u2192"}};
  function apply(){
-   var img=document.getElementById("heroPhoto"),cap=document.getElementById("heroCaption");
+   var img=document.getElementById("heroPhoto"),cap=document.getElementById("heroCaption"),l=lang(),t=topText[l]||topText.en;
    if(img){img.src=item.src;img.alt=item.alt;}
-   if(cap)cap.textContent=item.cap[lang()]||item.cap.en;
+   if(cap)cap.textContent=item.cap[l]||item.cap.en;
+   var k=document.getElementById("heroTopKicker"),ti=document.getElementById("heroTopTitle"),mo=document.getElementById("heroTopMore"),link=document.getElementById("heroLink");
+   if(k)k.textContent=t.k; if(ti)ti.textContent=item.cap[l]||item.cap.en; if(mo)mo.textContent=t.m;
+   if(link)link.setAttribute("aria-label",t.k+" — "+(item.cap[l]||item.cap.en));
  }
+ var heroLink=document.getElementById("heroLink");
+ if(heroLink)heroLink.addEventListener("click",function(ev){
+   var cards=document.querySelectorAll("#regionGrid .rcard"),target=null;
+   for(var i=0;i<cards.length;i++){var h=cards[i].querySelector("h3");if(h&&h.textContent.indexOf(item.city)===0){target=cards[i];break;}}
+   if(target){ev.preventDefault();
+     var tab=document.querySelector('#regionTabs .tab[data-rt="all"]'); if(tab)tab.click();
+     target.scrollIntoView({behavior:"smooth",block:"center"});
+     target.classList.add("heroTarget"); setTimeout(function(){target.classList.remove("heroTarget");},2600);
+     try{history.replaceState(null,"","#regions");}catch(e){}
+   }
+ });
  apply();
  var sel=document.getElementById("langSelect");
  if(sel)sel.addEventListener("change",function(){setTimeout(apply,0);});
