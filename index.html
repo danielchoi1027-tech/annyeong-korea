@@ -2140,8 +2140,8 @@ html[data-season="christmas"] .gsearch{background:linear-gradient(90deg,#FFF1F1,
   </div>
 
   <figure class="campusHero" style="margin-inline:0">
-    <img src="assets/img-f7cadd6c4215.jpg" alt="Cherry blossoms on a Korean university campus in spring" loading="lazy" decoding="async"/>
-    <figcaption>Spring on a Korean campus — culture programs for every season below</figcaption>
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Korea_Seoul_Snow_18.jpg?width=1200" alt="Heavy snow at Gyeongbokgung Palace in Seoul in winter" loading="lazy" decoding="async"/>
+    <figcaption>Winter in Korea — culture programs for every season below</figcaption>
   </figure>
 
   <div class="seasonStrip" style="grid-template-columns:repeat(3,1fr);margin:0 0 22px" id="collabModels">
@@ -2914,6 +2914,12 @@ html[data-season="christmas"] .gsearch{background:linear-gradient(90deg,#FFF1F1,
       <li>Hahoe Folk Village, Andong — Bernard Gagnon, <span class="lic">CC0</span> · <a href="https://commons.wikimedia.org/wiki/File:Hahoe_Folk_Village_03.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></li>
       <li>Dodamsambong peaks, Danyang — Republic of Korea, <span class="lic">CC BY-SA 2.0</span> · <a href="https://commons.wikimedia.org/wiki/File:Danyanggun_Travel_Day2_02_(32359798405).jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></li>
       <li>Anmok Beach coffee sculpture, Gangneung — Mobius6, <span class="lic">CC BY-SA 4.0</span> · <a href="https://commons.wikimedia.org/wiki/File:Anmok_Beach_20220430_008.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></li>
+      <li>Seoul Station subway platform (transport guides) — LERK, <span class="lic">CC BY-SA 4.0</span> · <a href="https://commons.wikimedia.org/wiki/File:Seoul-metro-426-Seoul-station-platform-20181122-173020.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></li>
+      <li>Yeouido Station subway platform (transport guides) — LERK, <span class="lic">CC BY-SA 4.0</span> · <a href="https://commons.wikimedia.org/wiki/File:Seoul-metro-line-9-915-Yeouido-station-platform-20180914-151052.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></li>
+      <li>Christmas ornaments in Seoul (winter festival cards) — Daderot, <span class="lic">CC0</span> · <a href="https://commons.wikimedia.org/wiki/File:Christmas_ornaments_in_Seoul,_South_Korea_-_DSC00723.JPG" target="_blank" rel="noopener">Wikimedia Commons ↗</a></li>
+      <li>Heavy snow at Gyeongbokgung (winter guides) — Korea.net / Korean Culture and Information Service (Jeon Han) · <a href="https://commons.wikimedia.org/wiki/File:Korea_Seoul_Snow_18.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></li>
+      <li>Apartment clusters in Wangsimni, Seoul (housing guides) — taylorandayumi, <span class="lic">CC BY 2.0</span> · <a href="https://commons.wikimedia.org/wiki/File:Korea-Seoul-Wangsimni.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></li>
+      <li>Convenience-store dosirak (daily-life guides) — Brett Cox · <a href="https://commons.wikimedia.org/wiki/File:Convenience_store_dosirak.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></li>
     </ul>
   </details>
   <!-- VISITOR COUNTER — real counts from GoatCounter (site code: annyeongkorea).
@@ -3423,7 +3429,13 @@ var IMG={
  emergencyDept:["https://commons.wikimedia.org/wiki/Special:FilePath/Emergency_department_seoul_national_university_hospital.jpg?width=800","Emergency department, Seoul National University Hospital — parkyongjoo, via Wikimedia Commons"],
  bloodPressure:["https://commons.wikimedia.org/wiki/Special:FilePath/Automatic_Blood_Pressure_Meter_and_Nursing_Information_Computer_at_SNU_Hospital_ward.jpg?width=800","Blood pressure meter at SNU Hospital — U2em, via Wikimedia Commons"],
  ambulance:["https://commons.wikimedia.org/wiki/Special:FilePath/Ambulance_Daehakro_Seoul_Korea.jpg?width=800","Ambulance in Daehakro, Seoul — parkyongjoo, via Wikimedia Commons"],
- hospitalNight:["https://commons.wikimedia.org/wiki/Special:FilePath/Night_view_at_Seoul_National_University_Hospital_lobby.jpg?width=800","Seoul National University Hospital lobby at night — U2em, via Wikimedia Commons"]
+ hospitalNight:["https://commons.wikimedia.org/wiki/Special:FilePath/Night_view_at_Seoul_National_University_Hospital_lobby.jpg?width=800","Seoul National University Hospital lobby at night — U2em, via Wikimedia Commons"],
+ subway:["https://commons.wikimedia.org/wiki/Special:FilePath/Seoul-metro-426-Seoul-station-platform-20181122-173020.jpg?width=800","Seoul Station subway platform, Line 4 — LERK, CC BY-SA 4.0"],
+ subway2:["https://commons.wikimedia.org/wiki/Special:FilePath/Seoul-metro-line-9-915-Yeouido-station-platform-20180914-151052.jpg?width=800","Yeouido Station subway platform, Line 9 — LERK, CC BY-SA 4.0"],
+ christmasSeoul:["https://commons.wikimedia.org/wiki/Special:FilePath/Christmas_ornaments_in_Seoul,_South_Korea_-_DSC00723.JPG?width=800","Christmas ornaments in Seoul — Daderot, CC0"],
+ snowPalace:["https://commons.wikimedia.org/wiki/Special:FilePath/Korea_Seoul_Snow_18.jpg?width=800","Heavy snow at Gyeongbokgung, Seoul — Korea.net (Jeon Han), via Wikimedia Commons"],
+ apartments:["https://commons.wikimedia.org/wiki/Special:FilePath/Korea-Seoul-Wangsimni.jpg?width=800","Apartment clusters in Wangsimni, Seoul — taylorandayumi, CC BY 2.0"],
+ convenience:["https://commons.wikimedia.org/wiki/Special:FilePath/Convenience_store_dosirak.jpg?width=800","Convenience-store dosirak in Korea — Brett Cox, via Wikimedia Commons"]
 };
 function pool(){return Array.prototype.slice.call(arguments).map(function(k){return IMG[k]});}
 var GUIDE_IMG_RULES=[
@@ -3433,7 +3445,7 @@ var GUIDE_IMG_RULES=[
  [/temple|templestay/i,pool("bulguksa","hwaeomsa","daeheungsa","baegyangsa","unjusa")],
  [/cherry|spring:/i,pool("jinhae","campus","campus2")],
  [/autumn|foliage/i,pool("seoraksan","baegyangsa","seoraksan2")],
- [/winter|cold snap|snow/i,pool("seoulNight","suncheon","suwon")],
+ [/winter|cold snap|snow/i,pool("snowPalace","christmasSeoul","suncheon")],
  [/summer|monsoon|heat/i,pool("mudFest","yeosu","jindo","jeju")],
  [/seollal|chuseok|lunar new year|harvest/i,pool("jeonju","hahoe","bibimbap","jinjuLantern")],
  [/sick at night|holiday\?/i,pool("hospitalNight","emergencyDept","ambulance")],
@@ -3454,32 +3466,32 @@ var GUIDE_IMG_RULES=[
  [/part-time work/i,pool("hongdae","daeguMarket","campus")],
  [/job|contract|wage|severance|workplace|hoesik|working holiday/i,pool("hongdae2","seoulNight","daeguMarket","tongyeong")],
  [/tax|pension/i,pool("seoulNight","hongdae","gwangju")],
- [/jeonse|wolse|rent|deposit|real-estate|goshiwon|share house|officetel|apartment|neighbor|ondol|heating|moving in|address|registry/i,pool("gamcheon","jeonju","tongyeong","hahoe","gamcheon2","chuncheon")],
+ [/jeonse|wolse|rent|deposit|real-estate|goshiwon|share house|officetel|apartment|neighbor|ondol|heating|moving in|address|registry/i,pool("apartments","gamcheon","jeonju","tongyeong","hahoe","gamcheon2")],
  [/utilities|internet|wifi|bills|gas|electricity/i,pool("chuncheon","seoulNight","gamcheon2")],
  [/bank|mobile pay|kakaopay|naver pay|atm|foreign cards|check cards|credit cards|send money|refunds|disputes|consumer/i,pool("hongdae","daeguMarket","seoulNight","bt21")],
  [/phone number|phone contract|sim|esim|apps that run/i,pool("hongdae2","seoulNight","hongdae")],
  [/first 72|before you fly|k-eta|e-arrival|arrival/i,pool("songdo","seoulNight","songdo2")],
  [/residence card|arc registration|visa|permanent residence|marriage visa|dependent|re-entry|traveling abroad|report changes|government24|certificates/i,pool("songdo","gwangju","suwon","hongdae","pohang","chuncheon")],
- [/subway|bus|taxi|bicycle|kickboard|renting a car|parking|tolls|traffic|drive legally|license/i,pool("hongdae","ulsanBridge","sinanBridge","daejeonBridge","songdo","chuncheon","ulsanBridge2")],
+ [/subway|bus|taxi|bicycle|kickboard|renting a car|parking|tolls|traffic|drive legally|license/i,pool("subway","subway2","tmoney","hongdae","ulsanBridge","sinanBridge")],
  [/pregnancy|birth|baby|childcare|kindergarten|school|children|family|danuri|multicultural|pets/i,pool("hampyeong","jeonju2","campus","hahoe","gamcheon")],
  [/emergenc/i,pool("ambulance","emergencyDept","hospitalNight")],
  [/lost|scam|phishing|typhoon|heavy rain|earthquake|fire safety|car accidents|violence|legal help/i,pool("ulsanBridge","suwon","pohang","daejeonBridge","chuncheon")],
- [/trash|recycling|delivery|groceries|second-hand|post|parcel|jjimjilbang|bath|laundry|hair|salon|weather|fine dust|libraries|community centers|convenience/i,pool("daeguMarket","hongdae","gwangju","chuncheon","tongyeong","pohang")]
+ [/trash|recycling|delivery|groceries|second-hand|post|parcel|jjimjilbang|bath|laundry|hair|salon|weather|fine dust|libraries|community centers|convenience/i,pool("convenience","daeguMarket","hongdae","gwangju","chuncheon","tongyeong")]
 ];
 var CAT_IMG_POOL={
  start:pool("songdo","seoulNight","hongdae","gamcheon"),
  visa:pool("gwangju","suwon","songdo2","pohang"),
- housing:pool("gamcheon","jeonju","tongyeong","hahoe"),
+ housing:pool("apartments","gamcheon","jeonju","tongyeong"),
  money:pool("hongdae","daeguMarket","seoulNight","bt21"),
  health:pool("hospital","emergencyDept","bloodPressure","hospitalNight"),
- move:pool("hongdae","ulsanBridge","gokseongStation","sinanBridge"),
+ move:pool("subway","subway2","tmoney","gokseongStation"),
  work:pool("campus","hongdae2","tongyeong","seoulNight"),
  family:pool("hampyeong","jeonju2","hahoe","campus"),
  daily:pool("daeguMarket","hongdae","gwangju","chuncheon"),
  safety:pool("ulsanBridge","suwon","seoulNight","pohang"),
  culture:pool("hanbok","palace","bulguksa","celadon"),
  food:pool("bibimbap","bindaetteok","daeguMarket","gangneung"),
- season:pool("jinhae","mudFest","seoraksan","jinjuLantern")
+ season:pool("snowPalace","jinhae","mudFest","seoraksan")
 };
 var _guideImgCycle={};
 function guideImg(g){
@@ -3658,27 +3670,29 @@ var TIPS=[
   });
 
   var DAILY_IMG_RULES=[
-   [/daegu|suseong/i,"assets/img-c0e8fa7627e6.jpg","Daegu market street"],
-   [/hampyeong/i,"assets/img-d31420de88e3.jpg","Hampyeong festival grounds"],
-   [/busan|oncheoncheon/i,"assets/img-511caaec029c.jpg","Gamcheon Culture Village, Busan"],
-   [/gwangju|acc winter/i,"assets/img-9da64e0e1346.jpg","Gwangju and the Asia Culture Center"],
-   [/jeju/i,"assets/img-bf6598f67776.jpg","Seongsan Ilchulbong, Jeju"],
-   [/hangang|seoul plaza|seoul winter|seoul adds|seoul immigration|seoul sends|house-hunting/i,"assets/img-651c999be4b5.jpg","Seoul and the Han River at night"],
-   [/gangwon|snow/i,"assets/img-570291d44525.jpg","Seoraksan mountain valley"],
-   [/health insurance|hospital|medical/i,"assets/img-cda832e7b45a.jpg","Seoul National University Hospital"],
-   [/hanji|craft|kiip|korean classes|students|elementary/i,"assets/img-f7cadd6c4215.jpg","Korean university campus in spring"],
-   [/seasonal worker|farm/i,"assets/img-5dfe723059c8.jpg","Suncheon Bay reed beds in winter"],
-   [/grand sale|shopping|discount/i,"assets/img-408b78b5a6ae.jpg","Hongdae street in Seoul at night"],
-   [/delivery|taxi|bus/i,"assets/img-408b78b5a6ae.jpg","Busy Seoul street at night"],
-   [/visa|k-eta|arrival|immigration|permanent residence|e-7|top-tier/i,"assets/img-91213dbb7736.jpg","Songdo Central Park, Incheon"],
-   [/wage|payslip|pension|tax|insurance/i,"assets/img-408b78b5a6ae.jpg","Hongdae street in Seoul"],
-   [/festival|lights|christmas|market/i,"assets/img-e65be58b3ea3.jpg","Lanterns at Bulguksa Temple, Gyeongju"],
-   [/119|emergency|cold|pipe/i,"assets/img-651c999be4b5.jpg","Seoul skyline at night"]
+   [/daegu|suseong/i,[["assets/img-c0e8fa7627e6.jpg","Daegu market street at night"],["https://commons.wikimedia.org/wiki/Special:FilePath/Jinju_namgang_lantern_festival.jpg?width=800","Lantern festival lights on a river in Korea"]]],
+   [/hampyeong|winter light|light festival|christmas/i,[["https://commons.wikimedia.org/wiki/Special:FilePath/Christmas_ornaments_in_Seoul,_South_Korea_-_DSC00723.JPG?width=800","Christmas ornaments in Seoul"],["https://commons.wikimedia.org/wiki/Special:FilePath/Jinju_namgang_lantern_festival.jpg?width=800","Lantern festival lights on a river in Korea"],["assets/img-651c999be4b5.jpg","Seoul skyline lit up on a winter night"]]],
+   [/busan|oncheoncheon/i,[["assets/img-511caaec029c.jpg","Gamcheon Culture Village, Busan"],["assets/img-c7e31369b9ba.jpg","Gamcheon Culture Village hillside, Busan"]]],
+   [/gwangju|acc winter/i,[["assets/img-9da64e0e1346.jpg","Gwangju and the Asia Culture Center"]]],
+   [/jeju/i,[["assets/img-bf6598f67776.jpg","Seongsan Ilchulbong, Jeju"]]],
+   [/hangang|seoul plaza|seoul winter|seoul adds|seoul immigration|seoul sends|house-hunting/i,[["assets/img-651c999be4b5.jpg","Seoul and the Han River at night"],["assets/img-408b78b5a6ae.jpg","Busy Hongdae street in Seoul at night"]]],
+   [/gangwon|snow|cold|pipe/i,[["https://commons.wikimedia.org/wiki/Special:FilePath/Korea_Seoul_Snow_18.jpg?width=800","Heavy snow at Gyeongbokgung, Seoul"],["assets/img-5dfe723059c8.jpg","Suncheon Bay reed beds in winter"]]],
+   [/health insurance|hospital|medical/i,[["assets/img-cda832e7b45a.jpg","Seoul National University Hospital"],["https://commons.wikimedia.org/wiki/Special:FilePath/Emergency_department_seoul_national_university_hospital.jpg?width=800","Emergency department, Seoul National University Hospital"]]],
+   [/hanji|craft/i,[["assets/img-70b8a0e71ac6.jpg","Goryeo celadon bowl, Gangjin kilns"]]],
+   [/kiip|korean classes|students|elementary|school/i,[["assets/img-9da64e0e1346.jpg","Asia Culture Center, Gwangju"],["assets/img-e1eac71d6d30.jpg","Space Walk sculpture, Pohang"]]],
+   [/seasonal worker|farm|fishery/i,[["assets/img-2bc954e4be9e.jpg","Fishing port on the Yeonggwang coast"],["assets/img-5dfe723059c8.jpg","Suncheon Bay reed beds in winter"]]],
+   [/grand sale|shopping|discount/i,[["assets/img-408b78b5a6ae.jpg","Hongdae street in Seoul at night"],["assets/img-7fecbc0e5d77.jpg","Hongdae at night, Seoul"]]],
+   [/delivery|taxi|bus/i,[["assets/img-7fecbc0e5d77.jpg","Busy Seoul street at night"],["https://commons.wikimedia.org/wiki/Special:FilePath/Seoul-metro-426-Seoul-station-platform-20181122-173020.jpg?width=800","Seoul Station subway platform"]]],
+   [/visa|k-eta|arrival|immigration|permanent residence|e-7|top-tier/i,[["assets/img-91213dbb7736.jpg","Songdo Central Park, Incheon"],["assets/img-9ebd6198d40c.jpg","Songdo Central Park skyline, Incheon"]]],
+   [/wage|payslip|pension|tax|insurance/i,[["assets/img-651c999be4b5.jpg","Seoul skyline at night"],["assets/img-408b78b5a6ae.jpg","Hongdae street in Seoul"]]],
+   [/festival|lights|market/i,[["https://commons.wikimedia.org/wiki/Special:FilePath/Jinju_namgang_lantern_festival.jpg?width=800","Jinju Namgang Lantern Festival"],["assets/img-c0e8fa7627e6.jpg","Seomun Night Market, Daegu"]]],
+   [/119|emergency/i,[["https://commons.wikimedia.org/wiki/Special:FilePath/Ambulance_Daehakro_Seoul_Korea.jpg?width=800","Ambulance in Daehakro, Seoul"]]]
   ];
-  var DAILY_IMG_FALLBACK={policy:["assets/img-651c999be4b5.jpg","Seoul skyline and Lotte Tower"],deadline:["assets/img-651c999be4b5.jpg","Seoul skyline and Lotte Tower"],tip:["assets/img-408b78b5a6ae.jpg","Hongdae street in Seoul"],deal:["assets/img-e65be58b3ea3.jpg","Festival lanterns in Korea"]};
-  function dailyImg(x){var hay=x.t+" "+x.s;for(var i=0;i<DAILY_IMG_RULES.length;i++){if(DAILY_IMG_RULES[i][0].test(hay))return[DAILY_IMG_RULES[i][1],DAILY_IMG_RULES[i][2]];}return DAILY_IMG_FALLBACK[x.c]||DAILY_IMG_FALLBACK.policy;}
+  var DAILY_IMG_FALLBACK={policy:[["assets/img-651c999be4b5.jpg","Seoul skyline and Lotte Tower"],["assets/img-91213dbb7736.jpg","Songdo Central Park, Incheon"]],deadline:[["assets/img-91213dbb7736.jpg","Songdo Central Park, Incheon"],["assets/img-651c999be4b5.jpg","Seoul skyline and Lotte Tower"]],tip:[["assets/img-408b78b5a6ae.jpg","Hongdae street in Seoul"],["assets/img-7fecbc0e5d77.jpg","Hongdae at night, Seoul"]],deal:[["https://commons.wikimedia.org/wiki/Special:FilePath/Jinju_namgang_lantern_festival.jpg?width=800","Festival lanterns in Korea"],["assets/img-c0e8fa7627e6.jpg","Seomun Night Market, Daegu"]]};
+  var _dailyCycle={};
+  function dailyImg(x){var hay=x.t+" "+x.s;for(var i=0;i<DAILY_IMG_RULES.length;i++){if(DAILY_IMG_RULES[i][0].test(hay)){var pool=DAILY_IMG_RULES[i][1],n=_dailyCycle[i]||0;_dailyCycle[i]=n+1;return pool[n%pool.length];}}var fb=DAILY_IMG_FALLBACK[x.c]||DAILY_IMG_FALLBACK.policy,k="f"+x.c,n2=_dailyCycle[k]||0;_dailyCycle[k]=n2+1;return fb[n2%fb.length];}
   function openDaily(x){
-    var im=dailyImg(x),l="en";try{l=localStorage.getItem("annyeong-lang")||"en";}catch(e){}
+    var im=x._dailyImg||dailyImg(x),l="en";try{l=localStorage.getItem("annyeong-lang")||"en";}catch(e){}
     var tr=(x.i18n&&x.i18n[l])||null;
     document.getElementById("dailyModalImg").src=im[0];
     document.getElementById("dailyModalImg").alt=im[1];
@@ -3696,10 +3710,13 @@ var TIPS=[
     var list=DAILY.slice().sort(function(a,b){return a.d<b.d?1:(a.d>b.d?-1:0)})
                    .filter(function(x){return active==="all"||x.c===active});
     grid.innerHTML="";
+    var _prevDailyImg=null;
     list.forEach(function(x){
       var dt=new Date(x.d+"T00:00:00");
       var card=document.createElement("article"); card.className="dcard";
       var _im=dailyImg(x);
+      if(_im[0]===_prevDailyImg){ _im=dailyImg(x); }
+      _prevDailyImg=_im[0]; x._dailyImg=_im;
       card.innerHTML="<div class='dimg'><img src='"+_im[0]+"' alt='"+_im[1]+"' loading='lazy' decoding='async'/><div class='date'><b>"+dt.getDate()+"</b><span>"+dt.toLocaleDateString("en-US",{month:"short"}).toUpperCase()+"</span><em>"+dt.getFullYear()+"</em></div><span class='dbadgeRow'><span class='dbadge "+x.c+"'>"+DAILY_LABEL[x.c]+"</span>"+
         (DAILY.indexOf(x)===0?"<span class='dbadge latest'>LATEST · 최신</span>":"")+
         (x.d===todayISO?"<span class='dbadge latest'>TODAY · 오늘</span>":"")+"</span></div>"+
