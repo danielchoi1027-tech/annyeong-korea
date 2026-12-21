@@ -1039,6 +1039,16 @@ html[data-season="christmas"] .gsearch{background:linear-gradient(90deg,#FFF1F1,
 @media(max-width:640px){.gsearch{padding:14px 0 12px}.gsearchRow{padding-left:14px}#globalSearch{font-size:16px}#globalSearchBtn{padding:11px 16px}.gsItem{padding:12px 14px}}
 @media(prefers-color-scheme:dark){.gsearch{background:#10211A}.gsearchRow{background:#13241D}#globalSearch{color:#F2EFE6}.gsearchChips button{background:#13241D;color:#C9D2C9}#globalSearchResults{background:#13241D;color:#F2EFE6;border-color:#24443A}.gsItem{background:#13241D;border-top-color:#24443A}.gsItem:hover,.gsItem.active{background:#1C3A2E}.gsItem span{color:#A9B8AE}}
 </style>
+
+<style>
+.giveStrip{display:flex;gap:12px;align-items:center;margin:18px 0 0;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,#0A3D26,#0F5132 55%,#8E1B21);color:#FFF7EE;box-shadow:0 12px 28px rgba(10,61,38,.25);text-decoration:none}
+.giveStrip b{font-size:16px;line-height:1.35}
+.giveStrip span{font-size:13.5px;opacity:.92;line-height:1.45}
+.giveStrip .giveHeart{font-size:26px;flex:0 0 auto}
+.giveStrip:hover{filter:brightness(1.06)}
+#giving{background:linear-gradient(180deg,#FFF3F3,#FFFDF9 70%)}
+#giving .wrap{border:2px solid #E8B4B4;border-radius:24px;padding:36px 28px;background:#FFFDF9;box-shadow:0 16px 40px rgba(193,39,45,.10)}
+</style>
 </head>
 <body>
 
@@ -1088,6 +1098,7 @@ html[data-season="christmas"] .gsearch{background:linear-gradient(90deg,#FFF1F1,
       <a class="btn btn-line" href="#regions">🗺 Explore all of Korea</a>
       <a class="btn btn-line" href="#trending">▶ Watch what's trending</a>
     </div>
+    <a class="giveStrip" href="#giving"><span class="giveHeart">🎁</span><span><b>Year-end giving: travel that gives back</b><br/><span>Part of every consultation, tour and service supports children and neighbours in our local community.</span></span></a>
     <a class="heroPlannerLink" href="#planner">✦ New — get a day-by-day Korea itinerary in 30 seconds <span class="kr">일정 추천받기</span> →</a>
     <div class="heroStats">
       <div><b>104</b><span>Living guides with official sources</span></div>
@@ -2768,10 +2779,10 @@ html[data-season="christmas"] .gsearch{background:linear-gradient(90deg,#FFF1F1,
 
 <!-- GIVING BACK — part of service revenue supports the local community (no ratio stated, per owner decision 2026-12-17) -->
 <section id="giving"><div class="wrap">
-  <div class="kicker">Giving Back</div>
-  <h2>Travel that gives back</h2>
+  <div class="kicker">🎁 Giving Back · Year-End</div>
+  <h2>Travel that gives back — especially at year-end</h2>
   <p class="sub">When you book a consultation, tour, or service through Annyeong Korea, part of what you pay goes back to the local community here in Korea — supporting children and neighbours who need a hand.</p>
-  <p class="sub">You get help settling in, travelling, and understanding Korea. And your visit leaves something good behind, too.</p>
+  <p class="sub">At year-end, when many people think about neighbours who need a hand, your visit can leave something good behind, too. You get help settling in, travelling, and understanding Korea — and the community here shares in that warmth.</p>
   <p style="text-align:center;margin-top:18px"><a class="btn btn-pink" href="#request">✉ Ask the Request Desk →</a></p>
 </div></section>
 
@@ -5899,6 +5910,25 @@ if(sel)sel.addEventListener("change",function(){setTimeout(applyLang,30);});
 applyLang();
 window.__globalSearchCount=INDEX.length;
 })();
+</script>
+
+<script>
+(function(){try{
+ if(typeof T!=='undefined'){
+  T.ko["Year-end giving: travel that gives back"]="연말 나눔: 머무는 동안, 지역에도 보탬이 되도록";
+  T.ja["Year-end giving: travel that gives back"]="年末の分かち合い：旅が地域にも還元されるように";
+  T.zh["Year-end giving: travel that gives back"]="年末回馈：让旅行也温暖当地";
+  T.ko["Part of every consultation, tour and service supports children and neighbours in our local community."]="컨설팅·투어·서비스 이용 금액의 일부는 지역사회의 아이들과 이웃을 돕는 데 쓰입니다.";
+  T.ja["Part of every consultation, tour and service supports children and neighbours in our local community."]="相談・ツアー・サービスのお支払いの一部は、地域社会の子どもたちや隣人を支援するために使われます。";
+  T.zh["Part of every consultation, tour and service supports children and neighbours in our local community."]="咨询、旅行和服务费用的一部分将用于支持当地社区的孩子和邻居。";
+  T.ko["Travel that gives back — especially at year-end"]="머무는 동안, 지역에도 보탬이 되도록 — 특히 연말에";
+  T.ja["Travel that gives back — especially at year-end"]="旅が地域にも還元されるように — 特に年末に";
+  T.zh["Travel that gives back — especially at year-end"]="让旅行也回馈当地 — 尤其在年末";
+  T.ko["At year-end, when many people think about neighbours who need a hand, your visit can leave something good behind, too. You get help settling in, travelling, and understanding Korea — and the community here shares in that warmth."]="연말이면 도움이 필요한 이웃을 더 생각하게 됩니다. 한국 생활을 시작하고 여행하는 데 도움을 받으시는 동시에, 머무신 자리에 따뜻한 흔적도 남기실 수 있습니다.";
+  T.ja["At year-end, when many people think about neighbours who need a hand, your visit can leave something good behind, too. You get help settling in, travelling, and understanding Korea — and the community here shares in that warmth."]="年末は、助けを必要とする隣人をより思う季節です。韓国での暮らしや旅行の助けを受けながら、訪れた場所に温かい足跡も残せます。";
+  T.zh["At year-end, when many people think about neighbours who need a hand, your visit can leave something good behind, too. You get help settling in, travelling, and understanding Korea — and the community here shares in that warmth."]="年末时，人们更会想到需要帮助的邻居。您在获得安顿与旅行帮助的同时，也能为到访之地留下一份温暖。";
+ }
+}catch(e){}})();
 </script>
 </body>
 </html>
