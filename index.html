@@ -939,6 +939,31 @@ header .wrap{padding:0 18px}
   .langSelect{width:66px;max-width:66px}
   .navright{gap:6px}
 }
+
+/* HERO FIX 2026-12-21: balance, bigger daily photo, Christmas background (no flat beige) */
+.hero{padding:56px 0 72px}
+.hero .wrap{max-width:1320px}
+.heroGrid{grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center}
+.heroMedia{margin:0}
+.heroMedia .mainImg{aspect-ratio:4/3;width:100%;min-height:440px;object-position:center;border-radius:30px}
+.phone{width:150px;right:14px;bottom:-30px}
+.heroStats{gap:22px 30px}
+@media(max-width:1100px){.heroGrid{gap:36px}.heroMedia .mainImg{min-height:380px}}
+@media(max-width:900px){.hero{padding:40px 0 64px}.heroGrid{grid-template-columns:1fr;gap:34px}.heroMedia .mainImg{min-height:0;aspect-ratio:4/3}}
+@media(max-width:520px){.phone{width:118px;right:8px;bottom:-22px}.heroMedia .mainImg{border-radius:22px}}
+html[data-season="christmas"] body{background:linear-gradient(180deg,#FFF7F7 0,#FFFDF9 34%,#F3F8F3 72%,#FFF7F7 100%)}
+html[data-season="christmas"] .hero{background:
+ radial-gradient(820px 500px at 92% -10%,rgba(193,39,45,.28),transparent 62%),
+ radial-gradient(680px 460px at -10% 8%,rgba(15,81,50,.24),transparent 60%),
+ radial-gradient(520px 340px at 52% 112%,rgba(193,39,45,.14),transparent 64%),
+ radial-gradient(2px 2px at 12% 22%,rgba(255,255,255,.98) 50%,transparent 51%),
+ radial-gradient(1.6px 1.6px at 28% 64%,rgba(255,255,255,.95) 50%,transparent 51%),
+ radial-gradient(2.2px 2.2px at 44% 14%,rgba(255,255,255,.92) 50%,transparent 51%),
+ radial-gradient(1.8px 1.8px at 66% 40%,rgba(255,255,255,.94) 50%,transparent 51%),
+ radial-gradient(2px 2px at 82% 72%,rgba(255,255,255,.92) 50%,transparent 51%),
+ linear-gradient(135deg,#FDE3E3 0%,#FFFDF9 42%,#EAF4EC 78%,#FDECEC 100%)}
+html[data-season="christmas"] .alt{background:linear-gradient(180deg,#FDECEC,#FFFDF9 55%,#EAF4EC)}
+@media (prefers-color-scheme: dark){html[data-season="christmas"] body{background:#171210}html[data-season="christmas"] .hero{background:radial-gradient(820px 500px at 92% -10%,rgba(193,39,45,.34),transparent 62%),radial-gradient(680px 460px at -10% 8%,rgba(15,81,50,.38),transparent 60%),linear-gradient(135deg,#2A1518,#171210 48%,#10241B)}}
 </style>
 </head>
 <body>
@@ -985,8 +1010,48 @@ header .wrap{padding:0 18px}
     </div>
   </div>
   <figure class="heroMedia" style="margin:0">
-    <span class="badgeFloat"><i></i> Gyeongbokgung · Seoul</span>
-    <img class="mainImg" src="assets/img-72699371d7bd.jpg" alt="Visitors wearing colorful hanbok at Gyeongbokgung Palace in Seoul"/>
+    <span class="badgeFloat" id="heroBadge"><i></i><span id="heroCaption">Gyeongbokgung · Seoul</span></span>
+    <img class="mainImg" id="heroPhoto" src="assets/img-72699371d7bd.jpg" alt="Visitors wearing colorful hanbok at Gyeongbokgung Palace in Seoul"/>
+<script>
+/* Daily hero photo 2026-12-21: same photo all day (Asia/Seoul date), changes next day.
+   Pool uses existing credited asset photos already on the page; caption matches photo. */
+(function(){
+ var pool=[
+  {src:"assets/img-72699371d7bd.jpg",alt:"Visitors wearing colorful hanbok at Gyeongbokgung Palace in Seoul",cap:{en:"Gyeongbokgung · Seoul",ko:"경복궁 · 서울",ja:"景福宮 · ソウル",zh:"景福宫 · 首尔"}},
+  {src:"assets/img-511caaec029c.jpg",alt:"Colorful hillside houses of Gamcheon Culture Village in Busan",cap:{en:"Gamcheon Culture Village · Busan",ko:"감천문화마을 · 부산",ja:"甘川文化村 · 釜山",zh:"甘川文化村 · 釜山"}},
+  {src:"assets/img-bf6598f67776.jpg",alt:"Seongsan Ilchulbong sunrise peak rising from the sea on Jeju Island",cap:{en:"Seongsan Ilchulbong · Jeju",ko:"성산일출봉 · 제주",ja:"城山日出峰 · 済州",zh:"城山日出峰 · 济州"}},
+  {src:"assets/img-42bc66d3b005.jpg",alt:"Traditional hanok rooftops of Jeonju Hanok Village",cap:{en:"Jeonju Hanok Village",ko:"전주 한옥마을",ja:"全州韓屋村",zh:"全州韩屋村"}},
+  {src:"assets/img-279b46db9fa5.jpg",alt:"Terraced green tea fields of Boseong in Jeollanam-do",cap:{en:"Boseong tea fields · Jeonnam",ko:"보성 차밭 · 전남",ja:"宝城の茶畑 · 全羅南道",zh:"宝城茶田 · 全罗南道"}},
+  {src:"assets/img-5dfe723059c8.jpg",alt:"Reed beds and birds on the water at Suncheon Bay",cap:{en:"Suncheon Bay · Jeonnam",ko:"순천만 · 전남",ja:"順天湾 · 全羅南道",zh:"顺天湾 · 全罗南道"}},
+  {src:"assets/img-e65be58b3ea3.jpg",alt:"Colorful lanterns in the courtyard of Bulguksa Temple in Gyeongju",cap:{en:"Bulguksa Temple · Gyeongju",ko:"불국사 · 경주",ja:"仏国寺 · 慶州",zh:"佛国寺 · 庆州"}},
+  {src:"assets/img-651c999be4b5.jpg",alt:"Seoul skyline and Lotte Tower over the Han River at night",cap:{en:"Han River · Seoul",ko:"한강 · 서울",ja:"漢江 · ソウル",zh:"汉江 · 首尔"}},
+  {src:"assets/img-81f96f861eee.jpg",alt:"Yeosu harbour and bay beneath green hills",cap:{en:"Yeosu harbour · Jeonnam",ko:"여수항 · 전남",ja:"麗水港 · 全羅南道",zh:"丽水港 · 全罗南道"}},
+  {src:"assets/img-21854ef2ece3.jpg",alt:"Tall bamboo stalks and a pavilion inside Damyang's Juknokwon bamboo forest",cap:{en:"Juknokwon bamboo forest · Damyang",ko:"죽녹원 · 담양",ja:"竹緑苑 · 潭陽",zh:"竹绿苑 · 潭阳"}},
+  {src:"assets/img-757734c0ca32.jpg",alt:"The coffee-cup sculpture on Anmok Beach in Gangneung",cap:{en:"Anmok Beach · Gangneung",ko:"안목해변 · 강릉",ja:"安木海辺 · 江陵",zh:"安木海滩 · 江陵"}},
+  {src:"assets/img-9da64e0e1346.jpg",alt:"Gwangju cityscape around the Asia Culture Center",cap:{en:"Asia Culture Center · Gwangju",ko:"국립아시아문화전당 · 광주",ja:"国立アジア文化殿堂 · 光州",zh:"国立亚洲文化殿堂 · 光州"}},
+  {src:"assets/img-408b78b5a6ae.jpg",alt:"Busy Hongdae street in Seoul at night",cap:{en:"Hongdae · Seoul",ko:"홍대 · 서울",ja:"弘大 · ソウル",zh:"弘大 · 首尔"}},
+  {src:"assets/img-570291d44525.jpg",alt:"Seoraksan mountain valley in autumn foliage near Sokcho",cap:{en:"Seoraksan · Sokcho",ko:"설악산 · 속초",ja:"雪岳山 · 束草",zh:"雪岳山 · 束草"}}
+ ];
+ function seoulDayNumber(){
+   try{
+     var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-");
+     return Math.floor(Date.UTC(+parts[0],+parts[1]-1,+parts[2])/86400000);
+   }catch(e){var n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000);}
+ }
+ var item=pool[((seoulDayNumber()%pool.length)+pool.length)%pool.length];
+ function lang(){try{return localStorage.getItem("annyeong-lang")||"en";}catch(e){return "en";}}
+ function apply(){
+   var img=document.getElementById("heroPhoto"),cap=document.getElementById("heroCaption");
+   if(img){img.src=item.src;img.alt=item.alt;}
+   if(cap)cap.textContent=item.cap[lang()]||item.cap.en;
+ }
+ apply();
+ var sel=document.getElementById("langSelect");
+ if(sel)sel.addEventListener("change",function(){setTimeout(apply,0);});
+ window.__heroDailyPhoto=item;
+})();
+</script>
+
     <figure class="phone" style="margin:0">
       <img src="assets/img-b165a6161b99.jpg" alt="K-pop fans holding purple light sticks at a concert"/>
       <figcaption>💜 K-pop light-stick ocean<br/>Shorts &amp; Reels every week</figcaption>
@@ -5330,5 +5395,6 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   document.body.appendChild(layer);
 })();
 </script>
+
 </body>
 </html>
