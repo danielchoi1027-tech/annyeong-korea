@@ -924,7 +924,10 @@ header .wrap{padding:0 18px}
 @media(max-width:1180px){
   .nav{flex-wrap:nowrap;height:74px;padding:0}
   .navlinks{display:none}
-  .navlinks.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:10px 22px 16px;border-bottom:2px solid var(--gold);gap:2px;max-height:calc(100dvh - 74px);overflow-y:auto}
+  /* MENU FIX 2026-12-22: first item (Culture) was partly hidden under the
+     sticky header at mobile widths. Pin the open panel just below the
+     74px nav + 3px header border with a clear top gap. */
+  .navlinks.open{display:flex;position:fixed;top:77px;left:0;right:0;z-index:60;flex-direction:column;align-items:stretch;background:var(--bg);padding:16px 22px 16px;border-bottom:2px solid var(--gold);gap:2px;max-height:calc(100dvh - 77px);overflow-y:auto}
   .navlinks.open a{padding:13px 4px;font-size:16px}
   .langSelect{width:78px;max-width:78px}
 }
