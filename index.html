@@ -924,10 +924,15 @@ header .wrap{padding:0 18px}
 @media(max-width:1180px){
   .nav{flex-wrap:nowrap;height:74px;padding:0}
   .navlinks{display:none}
-  /* MENU FIX 2026-12-22: first item (Culture) was partly hidden under the
-     sticky header at mobile widths. Pin the open panel just below the
-     74px nav + 3px header border with a clear top gap. */
-  .navlinks.open{display:flex;position:fixed;top:77px;left:0;right:0;z-index:60;flex-direction:column;align-items:stretch;background:var(--bg);padding:16px 22px 16px;border-bottom:2px solid var(--gold);gap:2px;max-height:calc(100dvh - 77px);overflow-y:auto}
+  /* MENU FIX2 2026-12-22: fixed top:77px still let the first item
+     (Culture) slide under the header on the live page. The panel lives
+     inside the sticky header (which also has backdrop-filter, making it
+     the containing block for fixed descendants), so any hard-coded pixel
+     top breaks whenever the real header height differs from the assumed
+     74px nav + 3px border. Anchor the panel to the header itself with
+     top:100% so it always starts exactly at the header's bottom edge,
+     whatever the header height is, plus a generous top padding. */
+  .navlinks.open{display:flex;position:absolute;top:100%;left:0;right:0;z-index:60;flex-direction:column;align-items:stretch;background:var(--bg);padding:20px 22px 16px;border-bottom:2px solid var(--gold);gap:2px;max-height:calc(100dvh - 84px);overflow-y:auto}
   .navlinks.open a{padding:13px 4px;font-size:16px}
   .langSelect{width:78px;max-width:78px}
 }
@@ -1144,9 +1149,9 @@ html[data-season="christmas"] .snowLayer{display:none}
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top">annyeong<b>·</b>korea<small>K-LIFE PLATFORM</small></a>
+    <a class="logo" href="#top">annyeong<b>·</b>korea<small>HELP DESK FOR FOREIGNERS</small></a>
     <nav class="navlinks" id="navlinks">
-      <a href="#culture">Culture</a><a href="#daily" title="Daily Updates" style="color:var(--gold-d);font-weight:800">🗓 Daily</a><a href="#puzzle" title="Daily Korean word puzzle — 오늘의 한국어 낱말퍼즐" style="color:var(--gold-d);font-weight:800">🧩 Puzzle</a><a href="#regions" title="Explore Korea">Explore</a><a href="#planner" title="Itinerary planner — 일정 추천" style="color:var(--gold-d);font-weight:800">🧳 Planner</a><a href="#living" title="Living in Korea">Living</a><a href="#infodesk" title="Life Info Desk">Info Desk</a><a href="#trending">Trending</a><a href="#shop">K-Shop</a><a href="#services">Services</a><a href="#campus" title="University culture programs & Jeonnam experiences" style="color:var(--gold-d);font-weight:800">🎓 Campus·Jeonnam</a><a href="#experiences" title="Experience tours — day, 1-night & 2-night courses" style="color:var(--gold-d);font-weight:800">🧭 Experiences</a><a href="#tours" title="Tour products — festival group tours, sponsored, private & custom" style="color:var(--gold-d);font-weight:800">🎟 Tours</a><a href="#event-promo" title="Event promotion for organizers">📣 Event Promo</a><a href="#request" title="Request Desk" style="color:var(--gold-d);font-weight:800">✉ Request</a><a href="#business" title="For Business">Business</a>
+      <a href="#daily" data-en="Life in Korea" data-ko="한국 생활" data-ja="韓国生活" data-zh="韩国生活">Life in Korea</a><a href="#request" data-en="Help Desk" data-ko="도움 창구" data-ja="ヘルプデスク" data-zh="帮助台">Help Desk</a><a href="#tours" data-en="Travel Korea" data-ko="한국 여행" data-ja="韓国旅行" data-zh="韩国旅行">Travel Korea</a><a href="#shop">🎁 BOJAGI</a>
     </nav>
     <div class="navright">
       <select class="langSelect" id="langSelect" aria-label="Language / 언어 / 言語 / 语言">
@@ -1180,23 +1185,16 @@ html[data-season="christmas"] .snowLayer{display:none}
 <div class="wrap heroGrid">
   <div>
     <div><span class="seasonBadge" id="seasonBadge">🎄 Christmas in Korea · Dec 18–27 <span class="kr">크리스마스 주간</span></span></div>
-    <div class="eyebrow">✦ Korea, explained by people who live it</div>
-    <h1 data-en="Fall in love with Korea. Live here like a local." data-ko="한국을 사랑하게 되는 곳. 현지인처럼 살아보세요." data-ja="韓国が好きになる場所。地元の人のように暮らしてみましょう。" data-zh="爱上韩国，像当地人一样生活。">Fall in love with Korea. <span class="hl">Live here</span> like a local.</h1>
-    <p class="lead" data-en="From K-culture deep-dives and honest living guides to the products all over your Reels feed — plus 1:1 consulting for travelers, expats, creators and brands entering Korea." data-ko="K-컬처 심층 가이드부터 솔직한 한국 생활 정보, 릴스에서 보던 바로 그 인기 상품, 그리고 여행자·외국인 거주자·크리에이터·브랜드를 위한 1:1 컨설팅까지 한곳에 담았습니다." data-ja="Kカルチャーの深掘りガイドから正直な韓国生活情報、リールで見たあの人気商品、そして旅行者・在住外国人・クリエイター・ブランドのための1:1コンサルティングまで、ひとつの場所にまとめました。" data-zh="从K文化深度指南、真实的韩国生活信息，到你在短视频里刷到的热门商品，再到为旅行者、在韩外国人、创作者和品牌提供的一对一咨询——全部汇聚于此。">From K-culture deep-dives and honest living guides to the products all over your Reels feed — plus 1:1 consulting for travelers, expats, creators and brands entering Korea.</p>
+    <div class="eyebrow" data-en="✦ For foreigners living in or visiting Korea" data-ko="✦ 한국에 살거나 여행하는 외국인을 위해" data-ja="✦ 韓国に住む・旅する外国人のために" data-zh="✦ 为在韩生活或旅行的外国人">✦ For foreigners living in or visiting Korea</div>
+    <h1 data-en="Korea's help desk for foreigners — run by a local who has guided them for 20 years." data-ko="한국에 사는 외국인을 20년간 도와온 사람이 만든, 한국 생활의 안내 데스크." data-ja="韓国に住む外国人を20年支えてきた人が作った、韓国生活の案内デスク。" data-zh="由20年来帮助在韩外国人的本地人打造的韩国生活服务台。">Korea's help desk for foreigners — <span class="hl">run by a local</span> who has guided them for 20 years.</h1>
+    <p class="lead" data-en="Visa · Housing · Jobs · Daily updates — free information, updated every morning, in English, Japanese, Chinese and Korean. When a guide is not enough, ask a person." data-ko="비자·주거·일자리·매일 소식 — 매일 아침 업데이트되는 무료 정보를 영어·일본어·중국어·한국어로. 가이드로 안 풀리면 사람에게 물어보세요." data-ja="ビザ・住まい・仕事・毎日のニュース — 毎朝更新される無料情報を英語・日本語・中国語・韓国語で。ガイドで足りなければ、人に聞いてください。" data-zh="签证·住房·工作·每日资讯 — 每天早上更新的免费信息，提供英文、日文、中文和韩文。指南不够时，就问真人。">Visa · Housing · Jobs · Daily updates — free information, updated every morning, in English, Japanese, Chinese and Korean. When a guide is not enough, ask a person.</p>
     <div class="heroBtns">
-      <a class="btn btn-pink" href="#living">Start your Korea life ↗</a>
-      <a class="btn btn-line" href="#regions">🗺 Explore all of Korea</a>
-      <a class="btn btn-line" href="#trending">▶ Watch what's trending</a>
+      <a class="btn btn-pink" href="#daily" data-en="Start with today's updates ↗" data-ko="오늘의 소식부터 보기 ↗" data-ja="今日のニュースから ↗" data-zh="先看今日资讯 ↗">Start with today's updates ↗</a>
+      <a class="btn btn-line" href="#request" data-en="Ask Daniel for help" data-ko="Daniel에게 도움 요청" data-ja="Danielに相談する" data-zh="向 Daniel 求助">Ask Daniel for help</a>
     </div>
+    <p class="heroTrust" data-en="20 years helping foreigners in Korea · Daniel Choi, Genie Culture, Gwangju" data-ko="외국인을 도와온 20년 · Daniel Choi, Genie Culture, 광주" data-ja="外国人を支えて20年 · Daniel Choi, Genie Culture, 光州" data-zh="帮助外国人20年 · Daniel Choi, Genie Culture, 光州">20 years helping foreigners in Korea · Daniel Choi, Genie Culture, Gwangju</p>
     <a class="giveStrip" href="#giving"><span class="giveHeart">🎁</span><span><b>Year-end giving: travel that gives back</b><br/><span>Part of every consultation, tour and service supports children and neighbours in our local community.</span></span></a>
-    <a class="heroPlannerLink" href="#planner">✦ New — get a day-by-day Korea itinerary in 30 seconds <span class="kr">일정 추천받기</span> →</a>
-    <div class="heroStats">
-      <div><b>104</b><span>Living guides with official sources</span></div>
-      <div><b>43</b><span>Daily updates with official sources</span></div>
-      <div><b>21</b><span>Cities in Explore Korea</span></div>
-      <div><b>Free</b><span>Itinerary planner &amp; living guides</span></div>
-      <div><b>EN·KR·JP·ZH</b><span>4-language request replies</span></div>
-    </div>
+        </div>
   </div>
   <figure class="heroMedia" style="margin:0">
     <a class="heroLink" id="heroLink" href="#regions" aria-label="Today's top issue — see details">
@@ -1325,11 +1323,25 @@ html[data-season="christmas"] .snowLayer{display:none}
   </figure>
 </div></div>
 
-<!-- PARTNER STRIP -->
-<div class="strip"><div class="wrap">
-  <p>BUILT FOR COLLABORATION WITH BRANDS, INSTITUTIONS &amp; CREATORS</p>
-  <div class="logos"><span>K-BEAUTY BRANDS</span><span>SEOUL TOURISM</span><span>GLOBAL CENTERS</span><span>UNIVERSITIES</span><span>K-FOOD LABELS</span><span>CREATOR STUDIOS</span><span style="color:var(--pink)">+ your brand</span></div>
-</div></div>
+<!-- START HERE — main 3 (Alex feedback restructure 2026-12-22) -->
+<section id="start" style="padding:44px 0 8px"><div class="wrap">
+  <div class="kicker" data-en="Start here" data-ko="여기서 시작하세요" data-ja="ここから始める" data-zh="从这里开始">Start here</div>
+  <h2 data-en="Three things. That's it." data-ko="세 가지만 보시면 됩니다." data-ja="見るのは3つだけ。" data-zh="只需看三件事。">Three things. That's it.</h2>
+  <div class="startGrid">
+    <a class="startCard" href="#daily"><b>1 · Life in Korea</b><span data-en="Free daily updates and living guides — visa, housing, jobs, health. Updated every morning." data-ko="무료 매일 소식과 생활 가이드 — 비자·주거·일자리·건강. 매일 아침 업데이트." data-ja="無料の毎日ニュースと生活ガイド — ビザ・住まい・仕事・健康。毎朝更新。" data-zh="免费每日资讯与生活指南 — 签证、住房、工作、健康。每天早上更新。">Free daily updates and living guides — visa, housing, jobs, health. Updated every morning.</span><em data-en="Read today's updates →" data-ko="오늘 소식 보기 →" data-ja="今日のニュースへ →" data-zh="查看今日资讯 →">Read today's updates →</em></a>
+    <a class="startCard" href="#request"><b>2 · Help Desk</b><span data-en="Consulting, special requests, vehicle & guide, buying help. Quote first, pay only after you approve." data-ko="컨설팅·특별 요청·차량/가이드·구매 도움. 견적 먼저, 승인 후 결제." data-ja="相談・特別リクエスト・車両/ガイド・買い物サポート。見積もり先、承認後に支払い。" data-zh="咨询、特别请求、车辆/导游、代购帮助。先报价，批准后再付款。">Consulting, special requests, vehicle &amp; guide, buying help. Quote first, pay only after you approve.</span><em data-en="Ask for help →" data-ko="도움 요청하기 →" data-ja="相談する →" data-zh="请求帮助 →">Ask for help →</em></a>
+    <a class="startCard" href="#tours"><b>3 · Travel Korea</b><span data-en="Free itinerary planner, tours and festivals across Korea — with prices and what's included." data-ko="무료 일정 플래너, 전국 투어와 축제 — 가격과 포함 사항까지." data-ja="無料旅程プランナー、全国ツアーと祭り — 料金と含まれるものまで。" data-zh="免费行程规划、全国旅游与节日 — 含价格与包含项目。">Free itinerary planner, tours and festivals across Korea — with prices and what's included.</span><em data-en="Plan a trip →" data-ko="여행 계획하기 →" data-ja="旅を計画する →" data-zh="规划旅行 →">Plan a trip →</em></a>
+  </div>
+  <p class="startStats">104 living guides · 43 daily updates · 21 cities · EN·JA·ZH·KR</p>
+</div></section>
+<style>
+.heroTrust{font-weight:700;color:var(--ink2);margin:14px 0 0}
+.startGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.startCard{display:flex;flex-direction:column;gap:10px;background:var(--card,#fff);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px;text-decoration:none}
+.startCard b{font-size:20px}.startCard span{line-height:1.55;color:var(--ink2)}.startCard em{font-style:normal;font-weight:800;color:var(--pink)}
+.startStats{text-align:center;color:var(--ink2);font-weight:700;margin:20px 0 0}
+@media(max-width:820px){.startGrid{grid-template-columns:1fr}}
+</style>
 
 <!-- DAILY UPDATES — TRACK 1: fresh, dated news. Newest first.
      This track changes every day; the step-by-step how-tos live
@@ -3321,12 +3333,18 @@ document.querySelectorAll("img:not(.mainImg)").forEach(function(img){
 /* Mobile menu */
 var navlinks=document.getElementById("navlinks");
 var menuBtn=document.getElementById("menuBtn");
+function sizeMenu(){
+  var h=document.querySelector("header");
+  if(h){navlinks.style.maxHeight="calc(100dvh - "+Math.ceil(h.getBoundingClientRect().height)+"px)";}
+}
 function setMenu(open){
+  if(open){sizeMenu();}
   navlinks.classList.toggle("open",open);
   menuBtn.setAttribute("aria-expanded",open?"true":"false");
   menuBtn.textContent=open?"✕":"☰";
 }
 menuBtn.addEventListener("click",function(){setMenu(!navlinks.classList.contains("open"))});
+window.addEventListener("resize",function(){if(navlinks.classList.contains("open")){sizeMenu();}});
 navlinks.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setMenu(false)})});
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&navlinks.classList.contains("open")){setMenu(false);menuBtn.focus();}
