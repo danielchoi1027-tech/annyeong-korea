@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
-<meta name="theme-color" content="#C1272D"/>
+<meta name="theme-color" content="#1B4D3E"/>
 <!-- PWA / Add to Home Screen: manifest + icons live in assets/ (the only
      folder this static page can serve besides index.html). On the site's
      own HTTPS domain this enables Chrome's install prompt; iOS Safari
@@ -1186,6 +1186,73 @@ html[data-season="christmas"] .snowLayer{display:none}
 .v4all{display:inline-block;margin-top:22px;font-weight:800;color:var(--green-d,#0B3D26);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:640px){.hero{padding:44px 0 40px}.homebase{padding:48px 0 56px}}
 </style>
+
+<style id="homebase-v5">
+/* ===== Home base v5 — benchmarked restraint (2026-12-22) =====
+   GOV.UK: one job per screen, colour with one role, plain hierarchy.
+   Airbnb: white canvas, photo carries weight, single accent, hairlines.
+   InterNations/Expatica: situation-first entry, detail behind the click.
+   VisitKorea: seasonal real photo, clear title/secondary ink split. */
+:root{--v5-ink:#17211C;--v5-sub:#55645B;--v5-line:#E4E0D4;--v5-accent:#1B4D3E;--v5-paper:#FCFBF7}
+body{background:var(--v5-paper);color:var(--v5-ink)}
+/* remove first-screen noise: event banner, tree, badges, strips */
+#top>div:first-child{display:none!important}
+.xmasTree,.seasonBadge,.giveStrip,.badgeFloat,.heroTopLabel,.heroPromo{display:none!important}
+.hero{background:var(--v5-paper)!important;padding:72px 0 64px}
+.heroGrid{gap:64px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--v5-accent)}
+.hero h1{font-size:clamp(38px,5vw,58px);line-height:1.08;letter-spacing:-.02em;font-weight:750;margin:18px 0 20px;color:var(--v5-ink)}
+.lead{font-size:17.5px;line-height:1.65;color:var(--v5-sub);max-width:520px}
+.heroBtns{margin-top:30px;gap:12px}
+.heroBtns .btn-pink{background:var(--v5-accent)!important;color:#fff!important;border-radius:999px;padding:14px 26px;box-shadow:none}
+.heroBtns .btn-line{background:transparent!important;color:var(--v5-ink)!important;border:1px solid var(--v5-line)!important;border-radius:999px;padding:14px 26px}
+.heroTrust{margin-top:26px;font-size:13px;color:var(--v5-sub);letter-spacing:.01em}
+.heroMedia .mainImg{border-radius:20px;border:1px solid var(--v5-line);box-shadow:none;aspect-ratio:4/3;object-fit:cover;width:100%}
+/* three doors only — lists live behind the click */
+.homebase{background:#fff!important;padding:72px 0 80px;border-top:1px solid var(--v5-line)}
+.homebase .hbKicker,.homebase .hbSub{display:none!important}
+.homebase h2{font-size:clamp(26px,3.2vw,36px);font-weight:720;letter-spacing:-.015em;color:var(--v5-ink);margin:0}
+.hbGrid{gap:28px;margin-top:40px}
+.hbCard{background:#fff!important;border:1px solid var(--v5-line)!important;border-radius:18px!important;padding:0 0 22px!important;box-shadow:none!important;transform:none!important;overflow:hidden}
+.hbCard:nth-child(2),.hbCard:nth-child(2):hover{transform:none!important}
+.hbCard:hover{transform:translateY(-3px)!important;box-shadow:0 14px 34px rgba(23,33,28,.08)!important}
+.hbCard img{border-radius:0!important;aspect-ratio:16/10}
+.hbCard .hbNo{margin:20px 22px 0;color:var(--v5-accent)!important;font-size:11px;letter-spacing:.16em}
+.hbCard b{margin:8px 22px 6px;font-size:23px;color:var(--v5-ink)!important;font-weight:720}
+.hbCard span{margin:0 22px;color:var(--v5-sub)!important;font-size:15px}
+/* today: one quiet line of updates, detail on life.html */
+.dailySec{background:var(--v5-paper)!important;padding:64px 0 72px!important;border-top:1px solid var(--v5-line)}
+.dailySec .kicker,.dailySec .sub,.dailySec .todayCard,.dailySec .tipBar,.dailySec .tabs,.dailySec .deskCount,.dailySec .note,.dailySec .miniGrid{display:none!important}
+.dailySec h2{font-size:clamp(24px,3vw,32px);text-align:left;color:var(--v5-ink);letter-spacing:-.015em}
+.dailySec .dgrid{grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.dailySec .dgrid>*:nth-child(n+4){display:none!important}
+.v4all{display:inline-block;margin-top:28px;color:var(--v5-accent);font-weight:700;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+/* giving + help: single restrained bands, no form on home */
+#giving{padding:56px 0;border-top:1px solid var(--v5-line);background:#fff}
+#giving .kicker,#giving .sub:nth-of-type(2),#giving .btn{display:none!important}
+#giving h2{font-size:24px;color:var(--v5-ink);letter-spacing:-.01em}
+#giving .sub{color:var(--v5-sub);max-width:640px;margin:12px auto 0;line-height:1.65}
+.cta{background:var(--v5-accent)!important;border-radius:20px;padding:48px;grid-template-columns:1fr;gap:0}
+.cta h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.015em}
+.cta p{max-width:560px;line-height:1.65}
+#consultForm,.cta p:nth-of-type(2){display:none!important}
+.v5help{display:inline-block;margin-top:26px;background:#fff;color:var(--v5-accent);font-weight:750;text-decoration:none;padding:13px 24px;border-radius:999px}
+@media (prefers-color-scheme:dark){
+ :root{--v5-ink:#F0EFE8;--v5-sub:#B9C4BB;--v5-line:#2A3B32;--v5-paper:#0E1712;--v5-accent:#7FC7A6}
+ .homebase,#giving{background:#101B15!important}
+ .hbCard{background:#132019!important}
+ .heroBtns .btn-pink{background:#2E7D5B!important}
+ .cta{background:#143528!important}
+ .v5help{background:#F0EFE8;color:#143528}
+}
+@media (max-width:820px){
+ .hero{padding:44px 0 48px}.heroGrid{gap:36px}
+ .homebase{padding:52px 0 60px}.hbGrid{grid-template-columns:1fr;gap:20px}
+ .hbCard img{aspect-ratio:16/9}.hbCard b{font-size:21px}
+ .dailySec .dgrid{grid-template-columns:1fr}
+ .cta{padding:34px 26px}
+}
+</style>
 </head>
 <body>
 
@@ -1229,7 +1296,7 @@ html[data-season="christmas"] .snowLayer{display:none}
     <div><span class="seasonBadge" id="seasonBadge">🎄 Christmas in Korea · Dec 18–27 <span class="kr">크리스마스 주간</span></span></div>
     <div class="eyebrow" data-en="✦ A local desk for newcomers, residents &amp; travellers" data-ko="✦ 처음 온 사람, 사는 사람, 여행자를 위한 현지 데스크" data-ja="✦ 初めての人・住む人・旅人のための現地デスク" data-zh="✦ 为新来者、居民与旅行者而设的本地服务台">✦ A local desk for newcomers, residents &amp; travellers</div>
     <h1 data-en="Korea, without the guesswork." data-ko="한국, 헤매지 않게." data-ja="韓国を、迷わずに。" data-zh="在韩国，不再靠猜。">Korea, without the guesswork.</h1>
-    <p class="lead" data-en="Free daily notes on visas, homes, jobs and places worth your time — checked every morning. And when the answer is not on a page, our team is one message away." data-ko="비자·집·일자리·갈 만한 곳을 매일 아침 확인한 무료 소식으로 전합니다. 페이지에 답이 없으면 저희 팀에게 바로 물어보세요." data-ja="ビザ・住まい・仕事・行く価値のある場所を、毎朝確認した無料ニュースで。ページに答えがなければ、私たちのチームに直接聞いてください。" data-zh="每天早上核查的免费资讯：签证、住房、工作与值得一去的地方。页面上找不到答案时，直接问我们的团队。">Free daily notes on visas, homes, jobs and places worth your time — checked every morning. And when the answer is not on a page, our team is one message away.</p>
+    <p class="lead" data-en="Daily notes on visas, homes, jobs and places worth your time — checked every morning." data-ko="비자·집·일자리·갈 만한 곳을 매일 아침 확인한 무료 소식으로 전합니다. 페이지에 답이 없으면 저희 팀에게 바로 물어보세요." data-ja="ビザ・住まい・仕事・行く価値のある場所を、毎朝確認した無料ニュースで。ページに答えがなければ、私たちのチームに直接聞いてください。" data-zh="每天早上核查的免费资讯：签证、住房、工作与值得一去的地方。页面上找不到答案时，直接问我们的团队。">Daily notes on visas, homes, jobs and places worth your time — checked every morning.</p>
     <div class="heroBtns">
       <a class="btn btn-pink" href="life.html#daily" data-en="See what changed today ↗" data-ko="오늘 달라진 것 보기 ↗" data-ja="今日の変化を見る ↗" data-zh="看看今天的变化 ↗">See what changed today ↗</a>
       <a class="btn btn-line" href="help.html#request" data-en="Get support" data-ko="도움 받기" data-ja="サポートを受ける" data-zh="获取帮助">Get support</a>
@@ -1379,7 +1446,7 @@ html[data-season="christmas"] .snowLayer{display:none}
   <div class="dailyHead">
     <div>
       <div class="kicker" style="text-align:left">Track 1 · Daily Updates</div>
-      <h2>Today in Korea —<br/>new policies &amp; useful news</h2>
+      <h2>Today in Korea</h2>
       <p class="sub">Fresh every morning: policy changes that affect foreign residents, deadlines you shouldn't miss, money-saving tips and free programs — each card stamped with its date and its official source. Newest on top. When a daily item settles into a permanent rule, it graduates into the <a href="#infodesk" style="color:var(--green);font-weight:800">Evergreen Library</a> below.</p>
     </div>
     <div class="todayCard">
@@ -1422,7 +1489,7 @@ html[data-season="christmas"] .snowLayer{display:none}
       <p>Tell us who you are and what you're planning — a trip, a move, a launch. We reply within 2 business days with next steps and, if it fits, a booking link for a 1:1 session.</p>
       <p style="margin-top:20px;font-weight:700">✉ Prefer email? Write to us directly — the button in the form opens your mail app with everything pre-filled.</p>
     </div>
-    <form id="consultForm">
+    <p><a class="v5help" href="help.html#request" data-en="Get support →" data-ko="도움 받기 →" data-ja="サポートを受ける →" data-zh="获取帮助 →">Get support →</a></p><form id="consultForm">
       <div><label for="fName">Your name</label><input id="fName" required placeholder="e.g. Alex Rivera"/></div>
       <div><label for="fEmail">Email</label><input id="fEmail" type="email" required placeholder="you@example.com"/></div>
       <div><label for="fType">I am a…</label>
