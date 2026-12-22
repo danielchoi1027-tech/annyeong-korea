@@ -1052,6 +1052,93 @@ html[data-season="christmas"] .gsearch{background:linear-gradient(90deg,#FFF1F1,
 #giving{background:linear-gradient(180deg,#FFF3F3,#FFFDF9 70%)}
 #giving .wrap{border:2px solid #E8B4B4;border-radius:24px;padding:36px 28px;background:#FFFDF9;box-shadow:0 16px 40px rgba(193,39,45,.10)}
 </style>
+
+<style>
+/* CONTRAST FIX 2026-12-22 (Choi report: Christmas background was applied
+   to the whole page, so body text on sub-sections became unreadable).
+   Root causes found:
+   1) Dark mode: ink turned near-white, but .alt/.dailySec/.plannerSec/
+      #giving/.gsearch kept light Christmas gradients -> white text on
+      pale pink, effectively invisible.
+   2) Christmas remapped --gold to red, so every badge/button designed
+      as "gold bg + dark text" became dark text on red.
+   3) Fixed snow layer sat over all reading areas.
+   Fix principle: Christmas stays on the first screen only (header,
+   hero gradient/tree, season badge, red CTA buttons). Every reading
+   area returns to the original palette with full contrast, in both
+   light and dark mode. */
+html[data-season="christmas"]{
+  --bg:#FAF8F4; --bg2:#F3EFE4; --bg3:#EAE3D2;
+  --ink:#152620; --ink2:#3E4A44; --muted:#5F6B63; --line:#E2DAC6;
+  --green:#1B4D3E; --green-d:#123528; --green-soft:#E6EFE9;
+  --gold:#F59E0B; --gold-d:#8A5606; --gold-soft:#FBEED3;
+  --pink:#C1272D; --pink-d:#9E1B21; --pink-soft:#FDECEC;
+  --coral:#B3541E; --mint:#1E7A4C; --yellow:#F59E0B; --violet:#3E6B57; --navy:#123528;
+  --card:#FFFFFF; --season:#C1272D; --season-soft:#FDE3E3;
+  --shadow:0 10px 34px rgba(27,77,62,.10);
+}
+html[data-season="christmas"] body{background:var(--bg);color:var(--ink)}
+/* Reading sections: neutral original backgrounds, no Christmas wash */
+html[data-season="christmas"] .alt{background:var(--bg2)}
+html[data-season="christmas"] .dailySec{background:linear-gradient(180deg,var(--gold-soft),var(--bg) 82%)}
+html[data-season="christmas"] .plannerSec{background:linear-gradient(180deg,var(--bg),var(--green-soft) 55%,var(--bg))}
+html[data-season="christmas"] .puzzleSec{background:linear-gradient(180deg,var(--gold-soft),var(--bg) 85%)}
+html[data-season="christmas"] #giving{background:var(--bg)}
+html[data-season="christmas"] #giving .wrap{background:var(--card);border-color:var(--line);box-shadow:var(--shadow)}
+html[data-season="christmas"] .gsearch{background:var(--bg2)}
+/* Cards and panels that carry text: explicit surface + ink */
+html[data-season="christmas"] .dcard,html[data-season="christmas"] .gcard,
+html[data-season="christmas"] .ccard,html[data-season="christmas"] .rcard,
+html[data-season="christmas"] .tourCard,html[data-season="christmas"] .miniCard,
+html[data-season="christmas"] .panel,html[data-season="christmas"] .desk,
+html[data-season="christmas"] .reqCard,html[data-season="christmas"] .qaCard,
+html[data-season="christmas"] .plan,html[data-season="christmas"] .bcard,
+html[data-season="christmas"] .modCard,html[data-season="christmas"] .insCard,
+html[data-season="christmas"] .plannerForm,html[data-season="christmas"] .planOut,
+html[data-season="christmas"] .puzzleCard,html[data-season="christmas"] .tipBar,
+html[data-season="christmas"] .modalBox,html[data-season="christmas"] details,
+html[data-season="christmas"] .trackCard:not(.dark),
+html[data-season="christmas"] .roleCard:not(.dark),
+html[data-season="christmas"] .season,html[data-season="christmas"] .handoff{
+  background:var(--card);color:var(--ink)}
+html[data-season="christmas"] .gcard .gin,html[data-season="christmas"] .dcard .body{color:var(--ink)}
+/* Snow no longer floats over reading areas (hero tree/gradient remain) */
+html[data-season="christmas"] .snowLayer{display:none}
+@media (prefers-color-scheme: dark){
+  html[data-season="christmas"]{
+    --bg:#0B1712; --bg2:#10211A; --bg3:#173025;
+    --ink:#F2EFE6; --ink2:#C9D2C9; --muted:#A9B8AE; --line:#24443A;
+    --green:#57B28E; --green-d:#8FD0B4; --green-soft:#1C3A2E;
+    --gold:#F2C063; --gold-d:#F2C063; --gold-soft:#3A2C10;
+    --pink:#E05252; --pink-d:#FF9A94; --pink-soft:#3A1E1E;
+    --coral:#E8A56B; --mint:#57B28E; --yellow:#F2C063; --violet:#8FD0B4; --navy:#123528;
+    --card:#13241D; --season:#FF7A72; --season-soft:#3A1E1E;
+    --shadow:0 10px 34px rgba(0,0,0,.4);
+  }
+  html[data-season="christmas"] body{background:var(--bg);color:var(--ink)}
+  html[data-season="christmas"] .alt{background:var(--bg2)}
+  html[data-season="christmas"] .dailySec{background:linear-gradient(180deg,#2A2110,var(--bg) 82%)}
+  html[data-season="christmas"] .plannerSec{background:linear-gradient(180deg,var(--bg),#14301F 55%,var(--bg))}
+  html[data-season="christmas"] .puzzleSec{background:linear-gradient(180deg,#2A2110,var(--bg) 85%)}
+  html[data-season="christmas"] #giving{background:var(--bg)}
+  html[data-season="christmas"] #giving .wrap{background:var(--card);border-color:var(--line)}
+  html[data-season="christmas"] .gsearch{background:var(--bg2)}
+  html[data-season="christmas"] .gsearchRow{background:var(--card);border-color:var(--green)}
+  html[data-season="christmas"] #globalSearch{color:var(--ink)}
+  html[data-season="christmas"] .gsearchChips button{background:var(--card);color:var(--ink2)}
+  html[data-season="christmas"] #globalSearchResults{background:var(--card);color:var(--ink);border-color:var(--line)}
+  html[data-season="christmas"] .gsItem{background:var(--card);border-top-color:var(--line)}
+  html[data-season="christmas"] .gsItem:hover,html[data-season="christmas"] .gsItem.active{background:var(--green-soft)}
+  html[data-season="christmas"] .gsItem span{color:var(--muted)}
+  html[data-season="christmas"] .logo{color:#8FD0B4}
+  html[data-season="christmas"] .logo b{color:#FF7A72}
+  html[data-season="christmas"] .logo small{color:#FF9A94}
+  html[data-season="christmas"] .navlinks a{color:var(--ink2)}
+  html[data-season="christmas"] .hero .lead,html[data-season="christmas"] .heroStats div span{color:var(--ink2)}
+  /* Article/guide modals stay white with dark text in both modes */
+  html[data-season="christmas"] .dailyModalCard,html[data-season="christmas"] .heroModalCard{background:#FFFFFF;color:#17211C}
+}
+</style>
 </head>
 <body>
 
