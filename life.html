@@ -1420,6 +1420,8 @@ html[data-season="christmas"] .snowLayer{display:none}
   <div class="kicker">K-Food · Regional Tables · K-Culture</div>
   <h2 id="fcTitle"></h2>
   <p class="sub" id="fcSub"></p>
+  <div id="k-food" style="scroll-margin-top:90px"></div><div id="tradition-markets" style="scroll-margin-top:90px"></div><div id="heritage-etiquette" style="scroll-margin-top:90px"></div>
+  <div id="cultureTopicBanner" hidden style="background:#0F5132;color:#fff;border-radius:16px;padding:16px 20px;margin:14px 0 4px"><b id="cultureTopicTitle" style="font-size:20px"></b><p id="cultureTopicSub" style="margin:4px 0 0;opacity:.92"></p></div>
   <div class="fcTabs" id="fcTabs" role="tablist"></div>
   <div class="fcGrid" id="fcGrid"></div>
   <div class="fcRec" id="fcRec">
@@ -1429,6 +1431,17 @@ html[data-season="christmas"] .snowLayer{display:none}
     <button type="button" class="fcGo" id="fcGo"></button>
     <div class="fcGrid" id="fcRecOut" aria-live="polite"></div>
     <p id="fcRecNote" style="font-size:12.5px;color:#777;margin:14px 0 0"></p>
+  </div>
+</div></section>
+<section id="k-beauty" style="scroll-margin-top:90px"><div class="wrap">
+  <div class="kicker">K-Beauty · Skincare · Olive Young</div>
+  <h2>The skincare science everyone copies</h2>
+  <p class="sub">Ingredient-first routines, Olive Young best-sellers decoded, and how to shop K-beauty in Korea without buying the hype.</p>
+  <div class="miniGrid">
+    <div class="miniCard"><img class="miniImg" src="assets/img-b3c36d93b6e0.jpg" alt="Korean skincare products on a shelf" loading="lazy" decoding="async"/><span class="season">Start here</span><h3>The simple Korean routine</h3><p>Cleanser, toner, moisturizer, sunscreen — the four steps that do most of the work. Add serums only for a specific concern, one at a time.</p><p class="fcCredit">📷 Korean skincare products — Teemeah, CC BY-SA 4.0, via Wikimedia Commons</p></div>
+    <div class="miniCard"><span class="season">Shopping</span><h3>Olive Young, decoded</h3><p>Test shades in store, note exact product names, check expiry dates on sale items, and use tax-free counters with your passport where offered.</p></div>
+    <div class="miniCard"><span class="season">Ingredients</span><h3>Read the label, not the ad</h3><p>Niacinamide for tone, centella for calming, SPF for every morning. Patch-test new actives and never stack strong acids on day one.</p></div>
+    <div class="miniCard"><span class="season">Before you buy</span><h3>Compare duty-free &amp; official stores</h3><p>For big purchases, compare Olive Young sale prices with duty-free and official brand stores — and keep receipts for tax refunds.</p></div>
   </div>
 </div></section>
 <section id="insurance"><div class="wrap">
@@ -1529,6 +1542,7 @@ html[data-season="christmas"] .snowLayer{display:none}
   </div>
   <p class="note">Cards are thumbnail links, so they always display — no embedded player to be blocked. Tapping opens our YouTube channels (Genie Culture · east_explained) in a new tab.</p>
 
+  <div id="k-pop" style="scroll-margin-top:90px"></div>
   <div class="kicker" style="margin-top:44px">K-Pop · Concerts · K-Culture · K-Food</div>
   <h2 style="font-size:32px">The fan's Korea,<br/>without the rumours.</h2>
   <p class="sub">Concert dates and ticket sales are posted here only when the artist, label or venue has officially announced them — never from fan rumours. Until then, this is the evergreen map: where shows happen, where fans gather, and what to eat between.</p>
@@ -5795,5 +5809,29 @@ window.__akLivefix20261223=true;
 })();
 </script>
 
+<script>
+(function(){
+ var MAP={
+  "k-food":{tab:"food",t:{en:"K-Food — eat like a Korean, not a tourist",ko:"K-푸드 — 관광객이 아닌 한국인처럼 먹기",ja:"K-FOOD — 観光客ではなく韓国人のように食べる",zh:"K-FOOD — 像韩国人一样吃，而不是游客"},s:{en:"Dishes, spice levels, ingredients and what to watch for — plus the regional table finder below.",ko:"음식별 맵기·주재료·주의점과 아래 지역 맛집 추천까지.",ja:"料理ごとの辛さ・主な材料・注意点と、下の地域グルメ案内。",zh:"每道菜的辣度、主要食材与注意事项，以及下方地区美食推荐。"}},
+  "tradition-markets":{tab:"culture",t:{en:"Tradition & markets — Gwangjang to hanok villages",ko:"전통·시장 — 광장시장부터 한옥마을까지",ja:"伝統と市場 — 広蔵市場から韓屋村まで",zh:"传统与市场 — 从广藏市场到韩屋村"},s:{en:"Hanbok, palaces, temples, markets and the etiquette that makes you welcome.",ko:"한복·궁궐·사찰·시장과 환영받는 예절.",ja:"韓服・宮殿・寺院・市場と、歓迎される作法。",zh:"韩服、宫殿、寺庙、市场，以及受欢迎的礼仪。"}},
+  "heritage-etiquette":{tab:"culture",t:{en:"Heritage etiquette — palaces, temples & hanok, respectfully",ko:"헤리티지 예절 — 궁궐·사찰·한옥을 정중하게",ja:"ヘリテージの作法 — 宮殿・寺院・韓屋を丁寧に",zh:"文化遗产礼仪 — 恭敬地参观宫殿、寺庙与韩屋"},s:{en:"Rental etiquette, temple manners, photo rules and small courtesies.",ko:"대여 예절, 사찰 매너, 사진 규칙과 작은 배려.",ja:"レンタルの作法、寺院のマナー、写真のルール。",zh:"租赁礼仪、寺庙礼仪、拍照规则与小小体贴。"}}
+ };
+ function lang(){var l=(document.documentElement.lang||"en").slice(0,2);return ["en","ko","ja","zh"].indexOf(l)>=0?l:"en";}
+ function apply(){
+  var h=location.hash.slice(1),m=MAP[h];
+  if(h==="k-beauty"||h==="k-pop"){setTimeout(function(){var e=document.getElementById(h);if(e)e.scrollIntoView({behavior:"smooth"});},120);return;}
+  if(!m)return;
+  var tabs=document.querySelectorAll("#fcTabs .fcTab");
+  var order=["all","food","region","culture"],idx=order.indexOf(m.tab);
+  if(tabs[idx])tabs[idx].click();
+  var b=document.getElementById("cultureTopicBanner");
+  if(b){b.hidden=false;document.getElementById("cultureTopicTitle").textContent=m.t[lang()]||m.t.en;document.getElementById("cultureTopicSub").textContent=m.s[lang()]||m.s.en;}
+  setTimeout(function(){var el=document.getElementById("food-culture");if(el)el.scrollIntoView({behavior:"smooth"});},80);
+ }
+ window.addEventListener("hashchange",apply);
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(apply,60);});
+ else setTimeout(apply,60);
+})();
+</script>
 </body>
 </html>
