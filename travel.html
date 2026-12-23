@@ -3366,9 +3366,9 @@ function presetRequest(type,region,msg){
     try{sessionStorage.setItem("ak-preset",JSON.stringify({type:type||"",region:region||"",msg:msg||""}));}catch(e){}
     location.href="help.html#request";return;
   }
-  if(type){ for(var i=0;i<sel.options.length;i++){ if(sel.options[i].text.replace(/\s+/g," ").trim()===type){ sel.selectedIndex=i; break; } } }
-  var reg=document.getElementById("rRegion");
-  if(region){ for(var j=0;j<reg.options.length;j++){ if(reg.options[j].text===region){ reg.selectedIndex=j; break; } } }
+  if(type){ for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===type||sel.options[i].text.replace(/\s+/g," ").trim()===type){ sel.selectedIndex=i; sel.dispatchEvent(new Event("change",{bubbles:true})); break; } } }
+  var _ft=document.getElementById("fType");if(_ft){var _want=(typeof type!=="undefined"&&type)||(typeof p!=="undefined"&&p&&p.type)||"";for(var _k=0;_k<_ft.options.length;_k++){if(_ft.options[_k].value===_want||_ft.options[_k].text.replace(/\s+/g," ").trim()===_want){_ft.selectedIndex=_k;_ft.dispatchEvent(new Event("change",{bubbles:true}));break;}}}var reg=document.getElementById("rRegion");
+  if(region){ for(var j=0;j<reg.options.length;j++){ if(reg.options[j].value===region||reg.options[j].text===region){ reg.selectedIndex=j; reg.dispatchEvent(new Event("change",{bubbles:true})); break; } } }
   if(msg){ document.getElementById("rMsg").value=msg; }
   document.getElementById("request").scrollIntoView({behavior:"smooth"});
   setTimeout(function(){document.getElementById("rName").focus({preventScroll:true})},600);
@@ -3613,7 +3613,7 @@ document.getElementById("campusCopy").addEventListener("click",function(){
 document.querySelectorAll("[data-campus]").forEach(function(b){
   b.addEventListener("click",function(){
     var sel=document.getElementById("cProgram"), want=b.getAttribute("data-campus");
-    for(var i=0;i<sel.options.length;i++){ if(sel.options[i].text.replace(/\s+/g," ").trim()===want){ sel.selectedIndex=i; break; } }
+    for(var i=0;i<sel.options.length;i++){ if(sel.options[i].text.replace(/\s+/g," ").trim()===want){ sel.selectedIndex=i; sel.dispatchEvent(new Event("change",{bubbles:true})); break; } }
     if(b.getAttribute("data-campusmsg")) document.getElementById("cMsg").value=b.getAttribute("data-campusmsg");
     document.getElementById("campusApply").scrollIntoView({behavior:"smooth"});
     setTimeout(function(){document.getElementById("cOrg").focus({preventScroll:true})},600);
@@ -4186,13 +4186,13 @@ function addPlace(raw){
   var p=found?{name:found.name,kr:found.kr,region:found.region,img:found.img,alt:found.alt,desc:found.desc,interests:found.interests}
              :{name:name,kr:"",region:"nationwide",img:"",alt:"",desc:name+" — your own pick. We draft the day around your interests and confirm transport, opening days and local bookings in the written quote.",interests:[],custom:true};
   if(isPlaceSelected(p)) return false;
-  state.places.push(p);
+  state.places.push(p); if(p.region&&REGIONS[p.region])state.region=p.region;
   if(p.interests&&p.interests.length&&state.places.length===1) state.interests=p.interests.slice();
   syncControls();render();
   return true;
 }
 function removePlace(key){
-  state.places=state.places.filter(function(x){return placeKey(x)!==key;});
+  state.places=state.places.filter(function(x){return placeKey(x)!==key;}); if(state.places.length&&state.places[0].region&&REGIONS[state.places[0].region])state.region=state.places[0].region;
   syncControls();render();
 }
 function renderPlaceChips(){
@@ -5852,9 +5852,9 @@ window.__akImgByKeyword=function(text,exclude){
   [/buldak|ramen|noodle/,"https://commons.wikimedia.org/wiki/Special:FilePath/Korean_cold_buckwheat_noodle_soup-Mul_naengmyeon-01.jpg?width=800","Mul naengmyeon cold noodles — via Wikimedia Commons (full credits in footer)"],
   [/almond|honey butter|snack/,C+"Korean_street_food-01.jpg?width=800","Korean street food — Ian Armstrong, CC BY-SA 2.0 · Wikimedia Commons"],
   [/diffuser|hetras|home fragrance/,C+"Korean_paper-Hanji-05.jpg?width=800","Korean hanji paper — Isaac Crumm, Public domain · Wikimedia Commons"],
-  [/jeonse|wolse|전세|월세|housing|rent/,C+"East%20facade%20of%20Hyundai%20Apartments%2031-dong%20in%20Seoul%2C%20Korea.jpg?width=800","Hyundai Apartments in Seoul — via Wikimedia Commons (full credits in footer)"],
-  [/jeonse|wolse|전세|월세|housing|rent/,C+"Korea-Seoul-Wangsimni.jpg?width=800","Apartment clusters in Wangsimni, Seoul — taylorandayumi, CC BY 2.0 · Wikimedia Commons"],
-  [/jeonse|wolse|전세|월세|housing|rent/,C+"Ttukseom%20apartment%20buildings%20seoul.jpg?width=800","Ttukseom apartment buildings, Seoul — Sgroey, CC BY-SA 4.0 · Wikimedia Commons"],
+  [/jeonse|wolse|전세|월세|housing|\brent\b|rental/,C+"East%20facade%20of%20Hyundai%20Apartments%2031-dong%20in%20Seoul%2C%20Korea.jpg?width=800","Hyundai Apartments in Seoul — via Wikimedia Commons (full credits in footer)"],
+  [/jeonse|wolse|전세|월세|housing|\brent\b|rental/,C+"Korea-Seoul-Wangsimni.jpg?width=800","Apartment clusters in Wangsimni, Seoul — taylorandayumi, CC BY 2.0 · Wikimedia Commons"],
+  [/jeonse|wolse|전세|월세|housing|\brent\b|rental/,C+"Ttukseom%20apartment%20buildings%20seoul.jpg?width=800","Ttukseom apartment buildings, Seoul — Sgroey, CC BY-SA 4.0 · Wikimedia Commons"],
   [/kimchi|김치/,C+"Gimchi.jpg?width=800","Kimchi — Nagyman (Flickr), via Wikimedia Commons"],
   [/bibimbap|비빔밥/,"assets/img-5af82cd2f79f.jpg","Bibimbap and banchan — Chloe Lim, CC BY 2.0 · Wikimedia Commons"],
   [/tteokbokki|떡볶이/,C+"Tteokbokki.JPG?width=800","Tteokbokki — via Wikimedia Commons (full credits in footer)"],
@@ -5864,8 +5864,6 @@ window.__akImgByKeyword=function(text,exclude){
   [/corporate gift|corporate gifting|기업 선물/,C+"%EC%A1%B0%EA%B0%81%EB%B3%B4-Patchwork_wrapping_cloth_%28jogakbo%29_MET_DP148409.jpg?width=800","Patchwork wrapping cloth (jogakbo) — Metropolitan Museum of Art, CC0 · Wikimedia Commons"],
   [/gift|선물|souvenir|기념품|bojagi|wrapping/,C+"Korean_paper-Hanji-05.jpg?width=800","Korean hanji paper — Isaac Crumm, Public domain · Wikimedia Commons"],
   [/gift|선물|souvenir|기념품|bojagi|wrapping/,C+"Korea%2C_Joseon_dynasty_-_Scroll_Box_with_Dragon_and_Phoenix_Design_-_1990.15_-_Cleveland_Museum_of_Art.tif?width=800","Mother-of-pearl inlaid scroll box, Joseon dynasty — Cleveland Museum of Art, CC0 · Wikimedia Commons"],
-  [/gift|선물|souvenir|기념품|bojagi|wrapping/,C+"Boseong_Green_Tea_Field_in_summer_2017.jpg?width=800","Boseong tea fields — S Shamima Nasrin, CC BY-SA 4.0 · Wikimedia Commons"],
-  [/gift|선물|souvenir|기념품|bojagi|wrapping/,"assets/img-b3c36d93b6e0.jpg","Korean skincare products — Teemeah, CC BY-SA 4.0 · Wikimedia Commons"],
   [/busan.*(food|market|eat)|부산.*(맛집|시장)/,"assets/img-511caaec029c.jpg","Gamcheon Culture Village, Busan — Basile Morin, CC BY-SA 4.0 · Wikimedia Commons"],
   [/busan.*(festival|event)|부산.*축제/,C+"Haeundae_Beach_in_Busan.jpg?width=800","Haeundae Beach in Busan — StephNurnberg, CC BY 2.0 · Wikimedia Commons"],
   [/busan.*(getting|transport|around|station)|부산.*교통/,C+"Korea-Busan%20Station%2C%20taxi%20queue-07.JPG?width=800","Korea-Busan Station, taxi queue — Steve46814, CC BY-SA 3.0 · Wikimedia Commons"],
@@ -5956,9 +5954,9 @@ function goPreset(type,msg,region){
 function applyPreset(p){
  if(!p)return;
  var sel=document.getElementById("rType");
- if(sel&&p.type){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text.replace(/\s+/g," ").trim()===p.type){sel.selectedIndex=i;break;}}}
- var reg=document.getElementById("rRegion");
- if(reg&&p.region){for(var j=0;j<reg.options.length;j++){if(reg.options[j].text===p.region){reg.selectedIndex=j;break;}}}
+ if(sel&&p.type){for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===p.type||sel.options[i].text.replace(/\s+/g," ").trim()===p.type){sel.selectedIndex=i;sel.dispatchEvent(new Event("change",{bubbles:true}));break;}}}
+ var _ft=document.getElementById("fType");if(_ft){var _want=(typeof type!=="undefined"&&type)||(typeof p!=="undefined"&&p&&p.type)||"";for(var _k=0;_k<_ft.options.length;_k++){if(_ft.options[_k].value===_want||_ft.options[_k].text.replace(/\s+/g," ").trim()===_want){_ft.selectedIndex=_k;_ft.dispatchEvent(new Event("change",{bubbles:true}));break;}}}var reg=document.getElementById("rRegion");
+ if(reg&&p.region){for(var j=0;j<reg.options.length;j++){if(reg.options[j].value===p.region||reg.options[j].text===p.region){reg.selectedIndex=j;reg.dispatchEvent(new Event("change",{bubbles:true}));break;}}}
  var m=document.getElementById("rMsg");if(m&&p.msg)m.value=p.msg;
  var nm=document.getElementById("rName");if(nm)setTimeout(function(){nm.focus({preventScroll:true});},700);
 }
@@ -6532,27 +6530,28 @@ function ensure(it){
   if(it.__akBatch!==__thumbBatch){
     it.__akBatch=__thumbBatch;
     if(it.img&&__usedSrc[it.img]&&window.__akImgByKeyword){
-      var alt=null;try{alt=window.__akImgByKeyword((it.title||"")+" "+(it.snip||""),__usedSrc);}catch(e){}
-      if(alt&&alt.src&&alt.src!==it.img){it.img=alt.src;it.credit=alt.credit;}
+      var alt=null;try{alt=window.__akImgByKeyword(it.title||"",__usedSrc);}catch(e){}
+      if(alt&&alt.src&&alt.src!==it.img){var _t=(it.title||"").toLowerCase(),_c=(alt.credit||"").toLowerCase();var _bad=/apartment|skincare|tea field|hotel|building|office/.test(_c)&&!/apartment|skincare|tea|hotel|housing|rent|beauty/.test(_t);if(/gift|bojagi|heritage|souvenir|wrapping|hanji|celadon|pearl/.test(_t)&&!/jogakbo|hanji|mother-of-pearl|celadon|wrapping cloth|paper|pearl|bojagi|craft|ceramic|hanbok/.test(_c))_bad=true;if(!_bad){it.img=alt.src;it.credit=alt.credit;}}
     }
     if(it.img)__usedSrc[it.img]=1;
   }
   if(!it.img||!it.credit){
     var fb=null;
-    try{fb=window.__akImgByKeyword?window.__akImgByKeyword((it.title||"")+" "+(it.snip||"")):null;}catch(e){}
+    try{fb=window.__akImgByKeyword?window.__akImgByKeyword(it.title||""):null;}catch(e){}
     if(!fb||!fb.src)fb=fallbackFor(it);
-    if(fb){if(!it.img)it.img=fb.src;if(!it.credit)it.credit=fb.credit;}
+    if(fb){it.img=fb.src;it.credit=fb.credit;}
   }
   if(!it.credit)it.credit="Wikimedia Commons — full credits in footer";
   return it;
 }
+window.__akThumbErr=function(img){if(!img)return;if(img.__akErr){img.style.display="none";return;}img.__akErr=1;var craft=/gift|bojagi|hanji|celadon|heritage|wrapping|paper|pearl/i.test(img.alt||"");var fb=craft?{src:"https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A1%B0%EA%B0%81%EB%B3%B4-Patchwork_wrapping_cloth_%28jogakbo%29_MET_DP148409.jpg?width=800",credit:"Patchwork wrapping cloth (jogakbo) — Metropolitan Museum of Art, CC0 · Wikimedia Commons"}:null;if(!fb){try{fb=fallbackFor({title:img.alt||"Korea"});}catch(e){}}if(fb&&fb.src&&fb.src!==img.getAttribute("src")){img.src=fb.src;img.alt=fb.credit||"";var box=img.closest?img.closest("button,a,li"):null;var cr=box?box.querySelector(".akCredit"):null;if(cr)cr.textContent="📷 "+(fb.credit||"");}else{img.style.display="none";}};
 window.__akThumbHtml=function(it,escFn){
   ensure(it);
   if(!it||!it.img)return "";
   var e=typeof escFn==="function"?escFn:escHtml;
-  return "<img class='akThumb' src='"+e(it.img)+"' alt='' loading='lazy' decoding='async' "+
+  return "<img class='akThumb' src='"+e(it.img)+"' alt='"+e(it.credit||it.title||"")+"' loading='eager' decoding='async' "+
     "style='display:block;width:74px;height:56px;min-width:74px;object-fit:cover;border-radius:10px;flex:0 0 auto;background:#e8eee9' "+
-    "onerror=\"this.onerror=null;var p=window.__akThumbFallbackSrc;if(p)this.src=p;\"/>";
+    "onerror=\"window.__akThumbErr&&window.__akThumbErr(this)\"/>";
 };
 window.__akCreditHtml=function(it,escFn){
   ensure(it);
