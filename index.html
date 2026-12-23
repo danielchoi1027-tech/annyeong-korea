@@ -776,7 +776,7 @@ img{height:auto}
 /* Language selector (2026-12-16): always visible, incl. mobile */
 .langSelect{flex:0 0 auto;min-height:44px;max-width:118px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:800;font-size:13.5px;padding:0 8px;cursor:pointer}
 @media(max-width:1180px){.langSelect{max-width:104px}}
-@media(max-width:480px){.langSelect{max-width:88px;font-size:12.5px;padding:0 4px}.nav{gap:7px}.logo{font-size:16px}.navright{gap:6px}}
+@media(max-width:480px){.langSelect{max-width:88px;font-size:12.5px;padding:0 4px}.nav{gap:7px}.logo{font-size:15px}.navright{gap:6px}}
 @media(max-width:380px){.langSelect{max-width:76px}.logo{font-size:14px}.navright .btn{padding:9px 8px!important}}
 
 /* DAILY KOREAN WORD PUZZLE */
@@ -1322,6 +1322,31 @@ body{background:var(--v5-paper);color:var(--v5-ink)}
 .heroModalCard img{max-height:300px}
 @media(max-width:900px){.hero{padding:36px 0 36px!important}.heroGrid{grid-template-columns:1fr!important;gap:28px!important}.heroMedia{max-width:none;justify-self:stretch}.heroMedia .mainImg{aspect-ratio:16/10!important;max-height:260px}}
 @media(max-width:520px){.heroMedia .mainImg{max-height:220px;border-radius:16px}.heroCredit{text-align:left}}
+</style>
+
+<style id="ak-mobilefix-20261223">
+/* MOBILEFIX 2026-12-23: phone-width header + planner overflow (360/390px audit).
+   1) Later base rule .navright .btn{font-size:15px} overrode the <=1180px
+      font-size:0, so the button text AND its ::after short label both rendered
+      (btn 179px, hamburger pushed off-screen). Restore single-label rendering.
+   2) Even single-label, logo(176px w/ subtitle)+lang+btn+menu > 360px:
+      shrink logo/subtitle/lang spacing at phone widths only.
+   3) Planner grid items kept min-content width (366px at 360px viewport). */
+@media(max-width:1180px){
+  .navright .btn{font-size:0!important}
+}
+@media(max-width:640px){
+  header .wrap{padding:0 12px}
+  .nav{gap:5px}
+  .logo{font-size:16px}
+  .logo small{font-size:7px;letter-spacing:.04em;margin-top:3px}
+  .navright{gap:5px}
+  .langSelect{width:62px;max-width:62px;padding:0 2px;font-size:14px}
+  .navright .btn{padding:10px 8px!important;border-radius:12px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .navright .btn::after{font-size:12.5px}
+  .menuBtn{flex:0 0 40px;width:40px}
+  .plannerGrid>*{min-width:0}
+}
 </style>
 </head>
 <body>
