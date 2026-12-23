@@ -1144,6 +1144,63 @@ html[data-season="christmas"] .snowLayer{display:none}
   html[data-season="christmas"] .dailyModalCard,html[data-season="christmas"] .heroModalCard{background:#FFFFFF;color:#17211C}
 }
 </style>
+
+<style id="ak-catsearch-css">
+.catSearchPanel{max-width:1100px;margin:22px auto 6px;padding:0 20px}
+.catSearchInner{background:var(--card,#fff);border:1px solid var(--line,#e5e0d5);border-radius:22px;padding:22px 24px;box-shadow:0 10px 30px rgba(20,40,30,.06)}
+.catSearchInner h2{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}
+.catSearchInner p{margin:0 0 14px;color:var(--ink2,#555);font-size:14.5px}
+.catSearchRow{display:flex;gap:10px}
+.catSearchInput{flex:1;min-width:0;border:1.5px solid var(--line,#ddd);border-radius:999px;padding:13px 18px;font-size:16px;background:var(--bg,#fff);color:var(--ink,#111)}
+.catSearchInput:focus{outline:3px solid rgba(15,81,50,.25);border-color:var(--green,#0F5132)}
+.catSearchBtn{border:0;border-radius:999px;padding:0 24px;background:var(--green,#0F5132);color:#fff;font-weight:800;cursor:pointer}
+.catChips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.catChip{border:1px solid var(--line,#ddd);background:transparent;border-radius:999px;padding:6px 13px;cursor:pointer;font-size:13.5px;color:var(--ink,#111)}
+.catChip:hover{border-color:var(--green,#0F5132)}
+.catSearchAll{margin-top:12px;background:none;border:0;color:var(--green,#0F5132);font-weight:800;cursor:pointer;padding:0;font-size:14px;text-decoration:underline}
+.catSearchResults{display:none;margin-top:14px;border-top:1px solid var(--line,#eee)}
+.catSearchResults.open{display:block}
+.catItem{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line,#eee);padding:13px 4px;cursor:pointer;color:var(--ink,#111)}
+.catItem b{display:block;font-size:15.5px;margin:2px 0}
+.catItem span{font-size:13.5px;color:var(--ink2,#555)}
+.catItem .catLabel{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--green,#0F5132)}
+.catNone{padding:16px 4px;color:var(--ink2,#555);font-size:14.5px}
+.akHit{outline:3px solid rgba(245,158,11,.85)!important;outline-offset:3px}
+.dailyTools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.dailyTools select{border:1.5px solid var(--line,#ddd);border-radius:999px;padding:9px 14px;font-size:14.5px;background:var(--card,#fff);color:var(--ink,#111)}
+.dailyShown{margin-left:auto;font-size:13.5px;color:var(--ink2,#555);font-weight:700}
+.dailyMore{display:block;margin:22px auto 4px}
+.akConfirm{position:fixed;inset:0;background:rgba(10,20,15,.55);z-index:9999;display:grid;place-items:center;padding:18px}
+.akConfirmCard{background:#fff;color:#14201a;border-radius:24px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:28px}
+.akConfirmCard h3{margin:0 0 8px;font-size:22px}
+.akRef{font-size:15px}
+.akSummary{background:#F6F3EC;border-radius:14px;padding:14px 16px;margin:14px 0}
+.akSummary pre{white-space:pre-wrap;font:inherit;font-size:14px;margin:8px 0 0}
+.akConfirmBtns{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:640px){.catSearchRow{flex-direction:column}.catSearchBtn{padding:13px}.dailyShown{margin-left:0}}
+</style>
+
+<style id="essentials-nav-20261223">
+/* Essentials 5: top category menu readability (2026-12-23) */
+.navlinks{font-size:16.5px;font-weight:700;gap:26px;letter-spacing:.01em}
+.navlinks a{padding:12px 4px;color:var(--ink);text-underline-offset:5px}
+.navlinks a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.logo small{font-size:10.5px}
+.navright .btn{font-size:15px;font-weight:700}
+.langSelect{font-size:14.5px;font-weight:600}
+@media(max-width:1180px) and (min-width:641px){
+  .nav{flex-wrap:wrap;height:auto;min-height:74px;padding:8px 0 2px;row-gap:0}
+  .navlinks{order:3;flex:1 1 100%;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;font-size:15.5px;margin-left:0;padding:2px 0 8px;border-top:1px solid var(--line)}
+  .navlinks a{padding:9px 4px}
+  .navright{order:2;margin-left:auto}
+  .menuBtn{display:none}
+}
+@media(max-width:640px){
+  .navlinks.open a{font-size:18px;font-weight:700;padding:16px 6px;line-height:1.35}
+  .logo{font-size:18px}
+  .logo small{font-size:9.5px}
+}
+</style>
 </head>
 <body>
 
@@ -1177,7 +1234,13 @@ html[data-season="christmas"] .snowLayer{display:none}
 </div></div>
 
 
-<main id="top"><div style="max-width:1100px;margin:18px auto 0;padding:0 20px"><a href="index.html" data-en="← Back to home base" data-ko="← 홈으로 돌아가기" data-ja="← ホームに戻る" data-zh="← 返回首页">← Back to home base</a></div><section id="shop"><div class="wrap">
+<main id="top"><div style="max-width:1100px;margin:18px auto 0;padding:0 20px"><a href="index.html" data-en="← Back to home base" data-ko="← 홈으로 돌아가기" data-ja="← ホームに戻る" data-zh="← 返回首页">← Back to home base</a></div><div class="catSearchPanel" id="catSearchPanel" data-scope="bojagi"><div class="catSearchInner">
+<h2>Search BOJAGI & K-Shop</h2><p>Heritage gifts and trending Korean products.</p>
+<div class="catSearchRow"><input class="catSearchInput" type="search" autocomplete="off" placeholder="Try “celadon”, “gift”, “tea”, “beauty”…" aria-label="Search BOJAGI & K-Shop"/><button type="button" class="catSearchBtn">Search</button></div>
+<div class="catChips"><button type="button" class="catChip">celadon</button><button type="button" class="catChip">gift</button><button type="button" class="catChip">tea</button><button type="button" class="catChip">hanji</button><button type="button" class="catChip">beauty</button><button type="button" class="catChip">선물</button></div>
+<div class="catSearchResults" role="listbox" aria-label="Category search results"></div>
+<button type="button" class="catSearchAll">Search everything instead</button>
+</div></div><section id="shop"><div class="wrap">
   <div class="kicker">K-Shop</div>
   <h2>The products all over your feed —<br/>explained, priced, shippable.</h2>
   <p class="sub">We test what goes viral, translate the ingredient lists, and link you to official stores. Prices are guide prices in USD from Korean retail (Olive Young / official brand stores).</p>
@@ -4915,5 +4978,215 @@ if(PAGE==="life.html"){
 })();
 </script>
 
+<script>
+/* Category search + Daily paging + request confirmation (2026-12-23) */
+(function(){
+"use strict";
+var PAGE=(location.pathname.split("/").pop()||"index.html");
+function lang(){var s=document.getElementById("langSelect");return s?s.value:"en";}
+var STR={
+ en:{search:"Search",all:"Search everything instead",none:"No match in this category yet. Try one of these, or search everything.",more:"Show more updates",showing:"Showing",of:"of",latest:"Latest edition",week:"Last 7 days",month:"Last 30 days",allDates:"All dates",newest:"Newest first",ready:"Your request is ready — one last step",notSent:"Not sent yet. Press send in your email app and that email is your receipt route; we reply to the address you entered.",openMail:"Open email app to send",copy:"Copy request text",copied:"Copied",edit:"Back to edit",ref:"Reference",summary:"Summary"},
+ ko:{search:"검색",all:"전체에서 검색하기",none:"이 카테고리에서는 아직 결과가 없습니다. 아래 키워드나 전체 검색을 이용해 보세요.",more:"업데이트 더 보기",showing:"표시 중",of:"/",latest:"최신판",week:"최근 7일",month:"최근 30일",allDates:"전체 날짜",newest:"최신순",ready:"요청서가 준비됐습니다 — 마지막 한 단계",notSent:"아직 발송되지 않았습니다. 메일 앱에서 보내기를 눌러야 접수되며, 입력하신 이메일로 답장드립니다.",openMail:"메일 앱 열어 보내기",copy:"요청 내용 복사",copied:"복사됨",edit:"돌아가서 수정",ref:"접수 참조번호",summary:"요약"},
+ ja:{search:"検索",all:"全体から検索",none:"このカテゴリでは見つかりません。下のキーワードか全体検索をお試しください。",more:"もっと見る",showing:"表示中",of:"/",latest:"最新版",week:"過去7日",month:"過去30日",allDates:"すべての日付",newest:"新しい順",ready:"リクエストの準備ができました — 最後の一歩",notSent:"まだ送信されていません。メールアプリで送信すると受付され、入力したアドレスへ返信します。",openMail:"メールアプリで送信",copy:"内容をコピー",copied:"コピーしました",edit:"戻って編集",ref:"参照番号",summary:"概要"},
+ zh:{search:"搜索",all:"改为全站搜索",none:"本类别暂无结果。请试试下面的关键词或全站搜索。",more:"显示更多",showing:"正在显示",of:"/",latest:"最新一期",week:"最近7天",month:"最近30天",allDates:"全部日期",newest:"最新优先",ready:"您的请求已准备好 — 最后一步",notSent:"尚未发送。在邮件应用中点击发送即完成提交，我们会回复到您填写的邮箱。",openMail:"打开邮件应用发送",copy:"复制请求内容",copied:"已复制",edit:"返回修改",ref:"参考编号",summary:"摘要"}
+};
+function T(){return STR[lang()]||STR.en;}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function clean(el){return el?el.textContent.replace(/\s+/g," ").trim():"";}
+function titleOf(el){var h=el.querySelector("h3,h4,summary,b");return clean(h)||clean(el).slice(0,80);}
+function snipOf(el){var p=el.querySelector("p");return (clean(p)||clean(el)).slice(0,150);}
+function highlight(el){if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("akHit");setTimeout(function(){el.classList.remove("akHit");},1800);}
+var SYN=[["health insurance","건강보험 보험 nhis hospital 병원"],["jeonse","전세 월세 보증금 housing"],["arc","외국인등록 거주카드 residence card"],["visa","비자 체류 immigration"],["busan","부산 여행 축제 맛집"],["festival","축제 행사 event"],["guide","가이드 안내"],["job","일자리 취업 work"],["airport","공항 픽업 transfer"],["buying proxy","구매대행 쇼핑 shopping"],["ceramic","도자기 청자 celadon"],["gift","선물 보자기 bojagi"],["tour","투어 여행 experience"],["scholarship","장학금 학생 student"]];
+function expand(q){q=q.toLowerCase();var out=q;SYN.forEach(function(g){var words=(g[0]+" "+g[1]).split(/\s+/);if(words.some(function(w){return q.indexOf(w)>-1;}))out+=" "+g[0]+" "+g[1];});return out;}
+function score(item,q){
+ var terms=expand(q).split(/\s+/).filter(Boolean),hay=item.hay.toLowerCase(),sc=0;
+ terms.forEach(function(t){if(item.title.toLowerCase().indexOf(t)>-1)sc+=5;else if(hay.indexOf(t)>-1)sc+=2;});
+ if(hay.indexOf(q.toLowerCase())>-1)sc+=8;
+ return sc;
+}
+function domItems(selector,label){
+ var out=[];document.querySelectorAll(selector).forEach(function(el){
+  if(el.closest("#catSearchPanel"))return;
+  var t=titleOf(el);if(!t)return;
+  out.push({title:t,snip:snipOf(el),label:label,hay:t+" "+clean(el),go:function(){if(el.tagName==="DETAILS")el.open=true;highlight(el);}});
+ });return out;
+}
+function buildItems(scope){
+ var items=[];
+ if(scope==="life"){
+  (window.GUIDES||[]).forEach(function(g){items.push({title:(lang()==="ko"&&g.kr)?g.kr:g.t,snip:g.s||"",label:"Guide",hay:[g.t,g.kr,g.s,g.kw].join(" "),go:function(){if(window.openGuide)window.openGuide(g);}});});
+  (window.DAILY||[]).forEach(function(d){items.push({title:(lang()==="ko"&&d.kr)?d.kr:d.t,snip:d.d+" · "+(d.s||""),label:"Daily",hay:[d.t,d.kr,d.s,d.a,d.c].join(" "),go:function(){showDailyCard(d);}});});
+ }else if(scope==="help"){
+  items=items.concat(domItems("#services .bcard","Service"));
+  items=items.concat(domItems("details","FAQ"));
+  var sel=document.getElementById("rType");
+  if(sel)Array.prototype.forEach.call(sel.options,function(o){items.push({title:o.text,snip:"Request Desk",label:"Request",hay:o.text+" request quote 상담 요청",go:function(){sel.value=o.value||o.text;var r=document.getElementById("request");if(r)r.scrollIntoView({behavior:"smooth"});}});});
+ }else if(scope==="travel"){
+  items=items.concat(domItems("#regions .rcard","City"));
+  items=items.concat(domItems(".tourCard","Tour"));
+  items=items.concat(domItems("#experiences .fest, #experiences .itin, #culture .grid3 > *","Experience"));
+ }else if(scope==="bojagi"){
+  items=items.concat(domItems("#productGrid > *","Product"));
+  [["Celadon ceramics","청자 도자기 ceramic"],["Mother-of-pearl inlay","자개 나전"],["Hanji paper goods","한지"],["Traditional tea sets","다기 차 tea"],["Bojagi-wrapped gift sets","보자기 선물 gift"],["Corporate gifting","기업 선물 corporate"]].forEach(function(x){
+   items.push({title:x[0],snip:"BOJAGI · Korean Heritage Gifts — opening January",label:"BOJAGI",hay:x[0]+" "+x[1],go:function(){highlight(document.getElementById("heritage"));}});
+  });
+ }
+ return items;
+}
+function showDailyCard(d){
+ if(window.__akDailyReveal)window.__akDailyReveal(d);
+ var cards=document.querySelectorAll("#dailyGrid .dcard"),found=null;
+ cards.forEach(function(c){if(!found&&c.textContent.indexOf(d.t.slice(0,24))>-1)found=c;});
+ if(found){highlight(found);setTimeout(function(){found.click();},500);}
+}
+/* ---- category search panel ---- */
+var panel=document.getElementById("catSearchPanel");
+if(panel){
+ var scope=panel.getAttribute("data-scope"),input=panel.querySelector(".catSearchInput"),
+     btn=panel.querySelector(".catSearchBtn"),box=panel.querySelector(".catSearchResults"),
+     allBtn=panel.querySelector(".catSearchAll");
+ function render(){
+  var q=input.value.trim();btn.textContent=T().search;allBtn.textContent=T().all;
+  if(!q){box.innerHTML="";box.classList.remove("open");return;}
+  var res=buildItems(scope).map(function(it){return{it:it,sc:score(it,q)};})
+    .filter(function(r){return r.sc>0;}).sort(function(a,b){return b.sc-a.sc;}).slice(0,12);
+  if(!res.length){
+   box.innerHTML="<div class='catNone'>"+esc(T().none)+"</div>";
+  }else{
+   box.innerHTML=res.map(function(r,i){
+    return "<button type='button' class='catItem' data-i='"+i+"'><span class='catLabel'>"+esc(r.it.label)+"</span><b>"+esc(r.it.title)+"</b><span>"+esc(r.it.snip)+"</span></button>";
+   }).join("");
+   box.querySelectorAll(".catItem").forEach(function(el,i){
+    el.addEventListener("click",function(){box.classList.remove("open");res[i].it.go();});
+   });
+  }
+  box.classList.add("open");
+ }
+ input.addEventListener("input",render);
+ input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();render();var f=box.querySelector(".catItem");if(f)f.click();}});
+ btn.addEventListener("click",render);
+ panel.querySelectorAll(".catChip").forEach(function(c){c.addEventListener("click",function(){input.value=c.textContent.trim();render();input.focus();});});
+ allBtn.addEventListener("click",function(){
+  var g=document.getElementById("globalSearch");
+  if(g){g.value=input.value;g.dispatchEvent(new Event("input",{bubbles:true}));window.scrollTo({top:0,behavior:"smooth"});setTimeout(function(){g.focus();},450);}
+ });
+ var sel2=document.getElementById("langSelect");
+ if(sel2)sel2.addEventListener("change",function(){setTimeout(render,80);});
+ window.__akCatSearchCount=buildItems(scope).length;
+}
+/* ---- Daily date filter + paging (life only) ---- */
+if(PAGE==="life.html"){
+ var grid=document.getElementById("dailyGrid");
+ if(grid){
+  var limit=9,dateMode="all";
+  var bar=document.createElement("div");bar.className="dailyTools";
+  bar.innerHTML="<label class='dailyDateLbl'></label><select id='dailyDateFilter'>"+
+   "<option value='all'></option><option value='latest'></option><option value='week'></option><option value='month'></option></select>"+
+   "<span class='dailySort'></span><span class='dailyShown' role='status'></span>";
+  grid.parentNode.insertBefore(bar,grid);
+  var more=document.createElement("button");more.type="button";more.className="btn btn-line dailyMore";
+  grid.parentNode.insertBefore(more,grid.nextSibling);
+  function labelBar(){
+   var t=T(),sel=bar.querySelector("#dailyDateFilter");
+   bar.querySelector(".dailyDateLbl").textContent=t.allDates;
+   sel.options[0].text=t.allDates;sel.options[1].text=t.latest;sel.options[2].text=t.week;sel.options[3].text=t.month;
+   bar.querySelector(".dailySort").textContent="· "+t.newest;more.textContent=t.more;
+  }
+  function cardDate(card){
+   var txt=card.textContent,found=null;
+   (window.DAILY||[]).forEach(function(d){if(!found&&txt.indexOf(d.t.slice(0,24))>-1)found=d.d;});
+   return found;
+  }
+  function apply(){
+   labelBar();
+   var latest=(window.DAILY&&window.DAILY[0])?window.DAILY[0].d:null;
+   var cards=Array.prototype.slice.call(grid.children),visible=0,matched=0;
+   cards.forEach(function(card){
+    var d=cardDate(card),ok=true;
+    if(dateMode==="latest")ok=(d===latest);
+    else if(dateMode==="week"&&d&&latest)ok=((new Date(latest)-new Date(d))/864e5<=7);
+    else if(dateMode==="month"&&d&&latest)ok=((new Date(latest)-new Date(d))/864e5<=30);
+    if(ok)matched++;
+    var show=ok&&visible<limit;
+    if(show)visible++;
+    card.style.display=show?"":"none";
+   });
+   bar.querySelector(".dailyShown").textContent=T().showing+" "+visible+" "+T().of+" "+matched;
+   more.style.display=(matched>visible)?"":"none";
+  }
+  bar.querySelector("#dailyDateFilter").addEventListener("change",function(e){dateMode=e.target.value;limit=9;apply();});
+  more.addEventListener("click",function(){limit+=9;apply();});
+  var tabs=document.getElementById("dailyTabs");
+  if(tabs)tabs.addEventListener("click",function(){limit=9;setTimeout(apply,60);});
+  var sel3=document.getElementById("langSelect");
+  if(sel3)sel3.addEventListener("change",function(){setTimeout(apply,150);});
+  window.__akDailyReveal=function(){dateMode="all";limit=9999;var s=bar.querySelector("#dailyDateFilter");if(s)s.value="all";apply();};
+  new MutationObserver(function(){apply();}).observe(grid,{childList:true});
+  apply();
+ }
+}
+/* ---- request confirmation (all forms) ---- */
+function formSummary(form){
+ var lines=[];
+ form.querySelectorAll("input,select,textarea").forEach(function(f){
+  if(!f.value||f.type==="submit")return;
+  var lab=form.querySelector("label[for='"+f.id+"']");
+  lines.push((lab?clean(lab):f.id)+": "+f.value);
+ });
+ return lines.join("\n");
+}
+document.addEventListener("submit",function(e){
+ var form=e.target;
+ if(!form||!form.id||["reqForm","qaForm","consultForm","campusForm"].indexOf(form.id)<0)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ var now=new Date(),ref="AK-"+now.getFullYear()+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+ var summary=formSummary(form),t=T();
+ try{localStorage.setItem("ak-request-"+ref,JSON.stringify({ref:ref,at:now.toISOString(),form:form.id,summary:summary}));}catch(err){}
+ var old=document.getElementById("akConfirm");if(old)old.remove();
+ var wrap=document.createElement("div");wrap.id="akConfirm";wrap.className="akConfirm";
+ wrap.innerHTML="<div class='akConfirmCard' role='dialog' aria-modal='true'>"+
+  "<h3>"+esc(t.ready)+"</h3>"+
+  "<p class='akRef'>"+esc(t.ref)+": <b>"+esc(ref)+"</b></p>"+
+  "<p>"+esc(t.notSent)+"</p>"+
+  "<div class='akSummary'><b>"+esc(t.summary)+"</b><pre>"+esc(summary)+"</pre></div>"+
+  "<div class='akConfirmBtns'><a class='btn btn-pink' id='akMailBtn' href='#'>"+esc(t.openMail)+"</a>"+
+  "<button type='button' class='btn btn-line' id='akCopyBtn'>"+esc(t.copy)+"</button>"+
+  "<button type='button' class='btn btn-line' id='akEditBtn'>"+esc(t.edit)+"</button></div></div>";
+ document.body.appendChild(wrap);
+ var subject="[Annyeong Korea] Request "+ref;
+ wrap.querySelector("#akMailBtn").href="mailto:genieculture22@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent("Reference: "+ref+"\n\n"+summary);
+ wrap.querySelector("#akCopyBtn").addEventListener("click",function(){
+  var btn=this,text="Reference: "+ref+"\n"+summary;
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){btn.textContent=t.copied;});
+ });
+ wrap.querySelector("#akEditBtn").addEventListener("click",function(){wrap.remove();});
+ wrap.addEventListener("click",function(ev){if(ev.target===wrap)wrap.remove();});
+},true);
+})();
+
+</script>
+
+<script id="essentials-navlang-20261223">
+(function(){
+  function applyNavLang(lang){
+    document.querySelectorAll('#navlinks a').forEach(function(a){
+      var t=a.getAttribute('data-'+lang);
+      if(t && a.textContent!==t) a.textContent=t;
+    });
+  }
+  var sel=document.getElementById('langSelect');
+  if(!sel) return;
+  sel.addEventListener('change',function(){
+    [50,300,800,1500].forEach(function(ms){ setTimeout(function(){applyNavLang(sel.value);},ms); });
+  });
+  var nav=document.getElementById('navlinks');
+  if(nav && window.MutationObserver){
+    new MutationObserver(function(){
+      if(sel.value && sel.value!=='en') applyNavLang(sel.value);
+    }).observe(nav,{childList:true,characterData:true,subtree:true});
+  }
+  applyNavLang(sel.value||'en');
+})();
+</script>
 </body>
 </html>
