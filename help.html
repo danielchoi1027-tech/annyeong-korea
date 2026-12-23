@@ -1226,6 +1226,112 @@ html[data-season="christmas"] .snowLayer{display:none}
   .plannerGrid>*{min-width:0}
 }
 </style>
+
+<style id="ak-mobile-simple-css">
+/* ===== Mobile-simple layer 2026-12-23 (proposal v2) — phone width only ===== */
+.akTopbar,.akTabbar,.akHomeIcons,.akTopicChips,.akModalBar,.akMoreBtn,.akSeeAll{display:none}
+@media(max-width:640px){
+ html{font-size:16px}
+ html,body{overflow-x:hidden}
+ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ body::before{content:"";display:block;height:56px}
+ header{display:none!important}
+ img,video,iframe,table{max-width:100%}
+ .wrap{padding-left:16px;padding-right:16px}
+ /* top bar: back + page name + search + language */
+ .akTopbar{display:flex;align-items:center;gap:8px;position:fixed;top:0;left:0;right:0;height:56px;
+  padding:0 10px;background:var(--card,#fff);border-bottom:1px solid var(--line,#e5e0d5);z-index:1200}
+ .akBack{flex:0 0 auto;width:44px;height:44px;border:0;border-radius:12px;background:transparent;
+  font-size:24px;line-height:1;color:var(--ink,#17211C);cursor:pointer}
+ .akTopTitle{flex:1;min-width:0;font-size:17px;font-weight:900;letter-spacing:-.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink,#17211C)}
+ .akTopSearch{flex:0 0 auto;width:44px;height:44px;border:0;border-radius:12px;background:transparent;
+  font-size:20px;cursor:pointer}
+ .akTopLang{flex:0 0 auto;height:44px;border:1px solid var(--line,#ddd);border-radius:12px;
+  background:var(--bg,#fff);color:var(--ink,#17211C);font-size:14px;font-weight:700;padding:0 4px;max-width:92px}
+ /* bottom tab bar */
+ .akTabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1200;
+  background:var(--card,#fff);border-top:1px solid var(--line,#e5e0d5);
+  padding-bottom:env(safe-area-inset-bottom)}
+ .akTabbar a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;height:62px;text-decoration:none;color:var(--ink2,#5a6a61);font-size:12px;font-weight:800}
+ .akTabbar a .akTabIcon{font-size:21px;line-height:1}
+ .akTabbar a.akOn{color:var(--green,#0F5132)}
+ .akTabbar a.akOn .akTabIcon{transform:scale(1.12)}
+ /* search fixed under top bar; category pages use their own search only */
+ .gsearch{position:sticky;top:56px;z-index:1100;padding:10px 0}
+ body:not([data-akpage="index.html"]) .gsearch{display:none!important}
+ .gsearch .wrap{padding-left:16px;padding-right:16px}
+ .gsearchRow input{font-size:16px;min-height:48px}
+ .gsearchRow button{min-height:48px}
+ .gsearchChips,.gsearchPop{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+ .gsearchChips>* ,.gsearchPop>*{flex:0 0 auto}
+ .catSearchPanel{position:sticky;top:56px;z-index:1100;margin:0 auto;padding:10px 16px 4px;
+  background:var(--bg,#FAF8F4)}
+ .catSearchInner{padding:12px 14px;border-radius:18px}
+ .catSearchInner h2,.catSearchInner p{display:none}
+ .catSearchInput{min-height:48px;font-size:16px}
+ .catSearchBtn{min-height:48px}
+ .catChips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+ .catChip{flex:0 0 auto;min-height:44px}
+ /* home: search + icon entrances + Daily 3 only */
+ body[data-akpage="index.html"] main>div:first-child{display:none!important}
+ body[data-akpage="index.html"] .hero{display:none!important}
+ a[data-en="← Back to home base"]{display:none!important}
+ .catChips,.gsearchChips{scrollbar-width:none}
+ .catChips::-webkit-scrollbar,.gsearchChips::-webkit-scrollbar{display:none}
+ body[data-akpage="index.html"] .hero .lead,body[data-akpage="index.html"] .heroTrust,
+ body[data-akpage="index.html"] .giveStrip,body[data-akpage="index.html"] .seasonBadge,
+ body[data-akpage="index.html"] .hero .eyebrow,body[data-akpage="index.html"] #start{display:none!important}
+ body[data-akpage="index.html"] .hero h1{font-size:30px;margin:6px 0 10px}
+ body[data-akpage="index.html"] .heroMedia .mainImg{max-height:190px;object-fit:cover;width:100%}
+ body[data-akpage="index.html"] #dailyGrid>*:nth-child(n+4){display:none!important}
+ .akHomeIcons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 16px 4px}
+ .akHomeIcons a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  min-height:84px;border-radius:18px;background:var(--card,#fff);border:1px solid var(--line,#e5e0d5);
+  text-decoration:none;color:var(--ink,#17211C);font-size:14px;font-weight:900;text-align:center;padding:8px 4px}
+ .akHomeIcons a .akIcon{font-size:28px;line-height:1}
+ .akSeeAll{display:block;margin:12px 16px 0;text-align:center;padding:14px;border-radius:999px;
+  border:1.5px solid var(--green,#0F5132);color:var(--green,#0F5132);font-weight:900;text-decoration:none}
+ /* topic chips (category pages) */
+ .akTopicChips{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  padding:10px 16px 2px;scrollbar-width:none}
+ .akTopicChips::-webkit-scrollbar{display:none}
+ .akTopicChips a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;
+  border-radius:999px;background:var(--card,#fff);border:1px solid var(--line,#e5e0d5);
+  color:var(--ink,#17211C);font-size:15px;font-weight:800;text-decoration:none}
+ /* cards: one column, photo + title + one line */
+ [id$="Grid"],.grid3,.price3,.dgrid{grid-template-columns:1fr!important}
+ body #productGrid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ .ccard p,.rcard p,.tourCard p,.acard p,.plan ul{display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+ .plan ul{-webkit-line-clamp:3}
+ section{scroll-margin-top:124px}
+ h2{font-size:26px}
+ .sub{font-size:16px}
+ /* touch targets */
+ .btn,button,input,select,textarea{min-height:44px}
+ input,select,textarea{font-size:16px}
+ .akMoreBtn{display:block;width:calc(100% - 32px);margin:14px 16px 4px;padding:14px;border-radius:999px;
+  border:1.5px solid var(--green,#0F5132);background:var(--card,#fff);color:var(--green,#0F5132);
+  font-size:16px;font-weight:900;cursor:pointer}
+ .akHiddenCard{display:none!important}
+ /* detail modal: list button + fixed ask bar */
+ .modal{padding:0!important}
+ .modalBox,.dailyModalCard,.heroModalCard{max-height:calc(100dvh - 56px)!important;width:100%!important;
+  border-radius:20px 20px 0 0!important;padding-bottom:96px!important;overflow-y:auto}
+ .akModalBar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:1400;gap:10px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card,#fff);
+  border-top:1px solid var(--line,#e5e0d5)}
+ .akModalBar.akShow{display:flex}
+ .akModalBar button,.akModalBar a{flex:1;display:inline-flex;align-items:center;justify-content:center;
+  min-height:52px;border-radius:999px;font-size:16px;font-weight:900;text-decoration:none;cursor:pointer}
+ .akModalList{border:1.5px solid var(--line,#ddd);background:var(--bg,#fff);color:var(--ink,#17211C)}
+ .akModalAsk{border:0;background:var(--green,#0F5132);color:#fff}
+ footer{padding-bottom:20px}
+}
+</style>
+
 </head>
 <body>
 
@@ -5839,5 +5945,231 @@ new MutationObserver(function(muts){
 window.__akCoherence20261223=true;
 })();
 </script>
+
+<script id="ak-mobile-simple-js">
+/* Mobile-simple layer 2026-12-23 — phone width only; desktop untouched. */
+(function(){
+"use strict";
+var PAGE=(location.pathname.split("/").pop()||"index.html");
+if(PAGE==="")PAGE="index.html";
+document.body.setAttribute("data-akpage",PAGE);
+var STR={
+ en:{home:"Home",life:"Life",help:"Help",travel:"Travel",bojagi:"BOJAGI",back:"Back",search:"Search",
+  titles:{"index.html":"Annyeong Korea","life.html":"Life in Korea","help.html":"Help Desk","travel.html":"Travel Korea","bojagi.html":"BOJAGI"},
+  icons:[["✈️","GO · Travel","travel.html"],["🏠","SETTLE · Life","life.html"],["💬","ASK · Help","help.html"],
+         ["🎁","BOJAGI","bojagi.html"],["🍜","Food","life.html#k-food"],["🎉","Festivals","travel.html#festivals"]],
+  seeAll:"See all updates →",more:"Show more",list:"← Back to list",ask:"Ask us",
+  topics:{"life.html":[["Visa","#infodesk"],["Housing","#living"],["Insurance","#insurance"],["Food","#k-food"],["Culture","#food-culture"],["Daily","#daily"]],
+          "help.html":[["Consulting","#services"],["Request","#request"],["FAQ","#qna"],["Business","#business"]],
+          "travel.html":[["Cities","#regions"],["Planner","#planner"],["Festivals","#festivals"],["Culture","#culture"],["Tours","#tours"]],
+          "bojagi.html":[["Gifts","#shop"],["Heritage","#heritage"]]}},
+ ko:{home:"홈",life:"생활",help:"도움",travel:"여행",bojagi:"BOJAGI",back:"뒤로",search:"검색",
+  titles:{"index.html":"안녕 코리아","life.html":"한국 생활","help.html":"도움 창구","travel.html":"한국 여행","bojagi.html":"BOJAGI"},
+  icons:[["✈️","GO · 여행","travel.html"],["🏠","SETTLE · 생활","life.html"],["💬","ASK · 도움","help.html"],
+         ["🎁","BOJAGI","bojagi.html"],["🍜","맛집","life.html#k-food"],["🎉","축제","travel.html#festivals"]],
+  seeAll:"전체 업데이트 보기 →",more:"더 보기",list:"← 목록으로",ask:"문의하기",
+  topics:{"life.html":[["비자","#infodesk"],["집","#living"],["보험","#insurance"],["음식","#k-food"],["문화","#food-culture"],["Daily","#daily"]],
+          "help.html":[["상담","#services"],["요청","#request"],["자주 묻는 질문","#qna"],["비즈니스","#business"]],
+          "travel.html":[["도시","#regions"],["일정표","#planner"],["축제","#festivals"],["문화","#culture"],["투어","#tours"]],
+          "bojagi.html":[["선물","#shop"],["헤리티지","#heritage"]]}},
+ ja:{home:"ホーム",life:"生活",help:"ヘルプ",travel:"旅行",bojagi:"BOJAGI",back:"戻る",search:"検索",
+  titles:{"index.html":"Annyeong Korea","life.html":"韓国生活","help.html":"ヘルプデスク","travel.html":"韓国旅行","bojagi.html":"BOJAGI"},
+  icons:[["✈️","GO · 旅行","travel.html"],["🏠","SETTLE · 生活","life.html"],["💬","ASK · ヘルプ","help.html"],
+         ["🎁","BOJAGI","bojagi.html"],["🍜","グルメ","life.html#k-food"],["🎉","祭り","travel.html#festivals"]],
+  seeAll:"更新をすべて見る →",more:"もっと見る",list:"← 一覧へ",ask:"問い合わせ",
+  topics:{"life.html":[["ビザ","#infodesk"],["住まい","#living"],["保険","#insurance"],["グルメ","#k-food"],["文化","#food-culture"],["Daily","#daily"]],
+          "help.html":[["相談","#services"],["リクエスト","#request"],["FAQ","#qna"],["ビジネス","#business"]],
+          "travel.html":[["都市","#regions"],["プランナー","#planner"],["祭り","#festivals"],["文化","#culture"],["ツアー","#tours"]],
+          "bojagi.html":[["ギフト","#shop"],["ヘリテージ","#heritage"]]}},
+ zh:{home:"首页",life:"生活",help:"帮助",travel:"旅行",bojagi:"BOJAGI",back:"返回",search:"搜索",
+  titles:{"index.html":"Annyeong Korea","life.html":"韩国生活","help.html":"帮助台","travel.html":"韩国旅行","bojagi.html":"BOJAGI"},
+  icons:[["✈️","GO · 旅行","travel.html"],["🏠","SETTLE · 生活","life.html"],["💬","ASK · 帮助","help.html"],
+         ["🎁","BOJAGI","bojagi.html"],["🍜","美食","life.html#k-food"],["🎉","节日","travel.html#festivals"]],
+  seeAll:"查看全部更新 →",more:"查看更多",list:"← 返回列表",ask:"咨询我们",
+  topics:{"life.html":[["签证","#infodesk"],["住房","#living"],["保险","#insurance"],["美食","#k-food"],["文化","#food-culture"],["Daily","#daily"]],
+          "help.html":[["咨询","#services"],["请求","#request"],["常见问题","#qna"],["商务","#business"]],
+          "travel.html":[["城市","#regions"],["行程规划","#planner"],["节日","#festivals"],["文化","#culture"],["旅游团","#tours"]],
+          "bojagi.html":[["礼物","#shop"],["传统工艺","#heritage"]]}}
+};
+function lang(){var s=document.getElementById("langSelect");
+  return (s&&STR[s.value])?s.value:"en";}
+function t(){return STR[lang()];}
+function el(html){var d=document.createElement("div");d.innerHTML=html;return d.firstElementChild;}
+
+/* ---- top bar + bottom tabs ---- */
+var topbar=el('<div class="akTopbar"><button type="button" class="akBack" aria-label="Back">‹</button>'+
+ '<div class="akTopTitle"></div><button type="button" class="akTopSearch" aria-label="Search">🔎</button>'+
+ '<select class="akTopLang" aria-label="Language"><option value="en">EN</option><option value="ko">한국어</option>'+
+ '<option value="ja">日本語</option><option value="zh">中文</option></select></div>');
+document.body.appendChild(topbar);
+var TABS=[["index.html","🏠","home"],["life.html","🏠","life"],["help.html","💬","help"],
+          ["travel.html","✈️","travel"],["bojagi.html","🎁","bojagi"]];
+/* home/life share house icon visually in proposal; use distinct glyphs */
+TABS[0][1]="⌂";TABS[1][1]="🌱";
+var tabbar=el('<nav class="akTabbar" aria-label="Mobile"></nav>');
+TABS.forEach(function(tb){
+  var a=document.createElement("a");a.href=tb[0];a.setAttribute("data-akkey",tb[2]);
+  if(tb[0]===PAGE)a.className="akOn";
+  a.innerHTML='<span class="akTabIcon">'+tb[1]+'</span><span class="akTabLabel"></span>';
+  tabbar.appendChild(a);
+});
+document.body.appendChild(tabbar);
+topbar.querySelector(".akBack").addEventListener("click",function(){
+  if(history.length>1)history.back();else location.href="index.html";
+});
+topbar.querySelector(".akTopSearch").addEventListener("click",function(){
+  var inp=document.querySelector(".catSearchInput")||document.getElementById("globalSearch");
+  if(inp){inp.scrollIntoView({block:"center"});setTimeout(function(){inp.focus();},250);}
+});
+var topLang=topbar.querySelector(".akTopLang");
+topLang.addEventListener("change",function(){
+  var s=document.getElementById("langSelect");
+  if(s&&s.value!==topLang.value){s.value=topLang.value;s.dispatchEvent(new Event("change",{bubbles:true}));}
+  renderText();
+});
+
+/* ---- home icon entrances + see-all ---- */
+var iconBox=null,seeAll=null;
+if(PAGE==="index.html"){
+  iconBox=el('<div class="akHomeIcons"></div>');
+  var gs=document.getElementById("globalSearchWrap");
+  if(gs&&gs.parentNode)gs.parentNode.insertBefore(iconBox,gs.nextSibling);
+  seeAll=el('<a class="akSeeAll" href="life.html#daily"></a>');
+  var dg=document.getElementById("dailyGrid");
+  if(dg&&dg.parentNode)dg.parentNode.insertBefore(seeAll,dg.nextSibling);
+}
+/* ---- topic chips on category pages ---- */
+var chipBox=null;
+if(PAGE!=="index.html"){
+  chipBox=el('<div class="akTopicChips"></div>');
+  var panel=document.getElementById("catSearchPanel");
+  if(panel&&panel.parentNode)panel.parentNode.insertBefore(chipBox,panel.nextSibling);
+  else document.body.insertBefore(chipBox,document.body.firstChild);
+}
+function renderText(){
+  var s=t();
+  topbar.querySelector(".akTopTitle").textContent=s.titles[PAGE]||"Annyeong Korea";
+  topbar.querySelector(".akBack").setAttribute("aria-label",s.back);
+  topbar.querySelector(".akBack").style.visibility=(PAGE==="index.html")?"hidden":"visible";
+  topbar.querySelector(".akTopSearch").setAttribute("aria-label",s.search);
+  if(topLang.value!==lang())topLang.value=lang();
+  tabbar.querySelectorAll("a").forEach(function(a){
+    a.querySelector(".akTabLabel").textContent=s[a.getAttribute("data-akkey")];
+  });
+  if(iconBox){iconBox.innerHTML=s.icons.map(function(ic){
+    return '<a href="'+ic[2]+'"><span class="akIcon">'+ic[0]+'</span><span>'+ic[1]+'</span></a>';}).join("");}
+  if(seeAll)seeAll.textContent=s.seeAll;
+  if(chipBox){var tp=s.topics[PAGE]||[];
+    chipBox.innerHTML=tp.map(function(c){return '<a href="'+c[1]+'">'+c[0]+'</a>';}).join("");}
+  document.querySelectorAll(".akMoreBtn").forEach(function(b){b.textContent=s.more;});
+  var lb=document.querySelector(".akModalList");if(lb)lb.textContent=s.list;
+  var ab=document.querySelector(".akModalAsk");if(ab)ab.textContent=s.ask;
+}
+renderText();
+var langSel=document.getElementById("langSelect");
+if(langSel)langSel.addEventListener("change",function(){setTimeout(renderText,80);});
+
+/* ---- card lists: first 6-9 + more ---- */
+var LIMITS=[["#fcGrid",6],["#tourGrid",6],["#regionGrid",6],["#festivalTourGrid",6],
+            ["#productGrid",8],["#culture .grid3",6],["#services .price3",9]];
+LIMITS.forEach(function(cfg){
+  var grid=document.querySelector(cfg[0]);if(!grid)return;
+  var shown=cfg[1],btn=null,applying=false;
+  function apply(){
+    if(applying)return;applying=true;
+    var kids=Array.prototype.slice.call(grid.children).filter(function(k){
+      return k.nodeType===1&&k.offsetParent!==null||k.classList.contains("akHiddenCard");});
+    kids=Array.prototype.slice.call(grid.children);
+    kids.forEach(function(k,i){k.classList.toggle("akHiddenCard",i>=shown);});
+    if(kids.length>shown){
+      if(!btn){btn=el('<button type="button" class="akMoreBtn"></button>');
+        btn.textContent=t().more;
+        btn.addEventListener("click",function(){shown+=cfg[1];apply();});
+        grid.parentNode.insertBefore(btn,grid.nextSibling);}
+      btn.style.display="";
+    }else if(btn)btn.style.display="none";
+    applying=false;
+  }
+  new MutationObserver(function(){apply();}).observe(grid,{childList:true});
+  apply();setTimeout(apply,800);setTimeout(apply,2000);
+});
+
+/* ---- detail modal: list button + fixed ask + back closes modal first ---- */
+var modalBar=el('<div class="akModalBar"><button type="button" class="akModalList"></button>'+
+ '<a class="akModalAsk" href="help.html#request"></a></div>');
+document.body.appendChild(modalBar);
+var modalPushed=false,openModalEl=null;
+function modalOpen(m){
+  if(!m)return false;
+  if(m.classList.contains("open")||m.classList.contains("show"))return true;
+  var cs=getComputedStyle(m);
+  return cs.display!=="none"&&cs.visibility!=="hidden"&&m.getBoundingClientRect().height>0;
+}
+function findOpenModal(){
+  var ms=document.querySelectorAll(".modal,#dailyModal,#guideModal,#heroModal,#reelModal");
+  for(var i=0;i<ms.length;i++)if(modalOpen(ms[i]))return ms[i];
+  return null;
+}
+function closeModal(m){
+  if(!m)return;
+  var btn=m.querySelector(".dailyModalClose,.heroModalClose,#modalX,button");
+  m.classList.remove("open");m.classList.remove("show");
+  if(btn&&btn!==modalBar)try{btn.click();}catch(e){}
+  m.classList.remove("open");m.classList.remove("show");
+}
+function syncModal(){
+  var m=findOpenModal();
+  if(m&&!openModalEl){
+    openModalEl=m;modalBar.classList.add("akShow");
+    if(window.innerWidth<=640&&!modalPushed){
+      try{history.pushState({akModal:1},"");modalPushed=true;}catch(e){}
+    }
+  }else if(!m&&openModalEl){
+    openModalEl=null;modalBar.classList.remove("akShow");
+  }
+}
+new MutationObserver(syncModal).observe(document.body,
+  {subtree:true,attributes:true,attributeFilter:["class","style"]});
+setInterval(syncModal,600);
+window.addEventListener("popstate",function(){
+  if(openModalEl){var m=openModalEl;openModalEl=null;modalPushed=false;
+    modalBar.classList.remove("akShow");closeModal(m);}
+});
+modalBar.querySelector(".akModalList").addEventListener("click",function(){
+  if(modalPushed){history.back();}
+  else{var m=openModalEl;openModalEl=null;modalBar.classList.remove("akShow");closeModal(m);}
+});
+renderText();
+
+/* ---- scroll + search restore ---- */
+var KEY="ak-mob-"+PAGE;
+function saveState(){
+  try{
+    var g=document.getElementById("globalSearch");
+    var c=document.querySelector(".catSearchInput");
+    sessionStorage.setItem(KEY,JSON.stringify({y:window.scrollY,
+      g:g?g.value:"",c:c?c.value:""}));
+  }catch(e){}
+}
+window.addEventListener("pagehide",saveState);
+document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("a"))saveState();
+},true);
+try{
+  var saved=JSON.parse(sessionStorage.getItem(KEY)||"null");
+  if(saved){
+    var g=document.getElementById("globalSearch");
+    var c=document.querySelector(".catSearchInput");
+    if(g&&saved.g&&!g.value)g.value=saved.g;
+    if(c&&saved.c&&!c.value)c.value=saved.c;
+    var nav=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};
+    if(nav.type==="back_forward"&&saved.y){
+      setTimeout(function(){window.scrollTo(0,saved.y);},350);
+    }
+  }
+}catch(e){}
+})();
+</script>
+
 </body>
 </html>
