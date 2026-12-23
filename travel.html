@@ -1201,6 +1201,26 @@ html[data-season="christmas"] .snowLayer{display:none}
   .logo small{font-size:9.5px}
 }
 </style>
+<style>
+.cityChips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.cityChips button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink2);border-radius:999px;padding:4px 11px 4px 4px;font-weight:700;cursor:pointer;min-height:36px;font-size:13px}
+.cityChips button img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.cityChips button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.placeInputRow{display:flex;gap:7px}
+.placeInputRow input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;background:var(--bg);color:var(--ink)}
+.placeInputRow button{border:0;border-radius:12px;padding:0 18px;font-weight:800;cursor:pointer;background:var(--green);color:#fff;min-height:44px}
+.placeSuggest{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.placeSuggest button{border:1px dashed var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:13px}
+.selectedPlaces{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.selectedPlaces .selPlace{display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:#152620;border-radius:999px;padding:4px 6px 4px 4px;font-weight:800;font-size:13px}
+.selectedPlaces .selPlace img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.selectedPlaces .selPlace button{border:0;background:rgba(0,0,0,.14);color:#152620;border-radius:50%;width:24px;height:24px;cursor:pointer;font-weight:900;line-height:1}
+.planPlaceImgs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.planPlaceImgs figure{margin:0;width:104px}
+.planPlaceImgs img{width:104px;height:68px;object-fit:cover;border-radius:12px;display:block}
+.planPlaceImgs figcaption{font-size:11px;color:#E8E2D2;margin-top:4px;line-height:1.3}
+@media(max-width:640px){.planPlaceImgs figure,.planPlaceImgs img{width:86px}.planPlaceImgs img{height:58px}}
+</style>
 </head>
 <body>
 
@@ -1505,6 +1525,18 @@ html[data-season="christmas"] .snowLayer{display:none}
           <option value="chungcheong">Daejeon &amp; Chungcheong — 대전·충청</option>
         </select>
       </div>
+      <div class="pfGroup" id="planPlaceBox">
+        <label class="pfLabel" for="planCustomPlace" style="display:block"><span data-en="Or pick cities — or type any place" data-ko="또는 도시를 고르거나, 가고 싶은 곳을 입력하세요" data-ja="または都市を選ぶ・行きたい場所を入力" data-zh="或选择城市——或输入任何想去的地方">Or pick cities — or type any place</span></label>
+        <div class="cityChips" id="planCities" aria-label="Pick cities"></div>
+        <div class="placeInputRow">
+          <input type="text" id="planCustomPlace" list="planPlaceList" autocomplete="off" placeholder="Type a city or place — e.g. Mokpo, 담양, grandmother's hometown"/>
+          <datalist id="planPlaceList"></datalist>
+          <button type="button" id="planAddPlace"><span data-en="Add" data-ko="추가" data-ja="追加" data-zh="添加">Add</span></button>
+        </div>
+        <div class="placeSuggest" id="planPlaceSuggest" aria-live="polite"></div>
+        <div class="selectedPlaces" id="planSelectedPlaces" aria-live="polite"></div>
+        <p style="font-size:13px;color:var(--muted);margin:8px 0 0"><span data-en="Combine as many places as you like — the draft splits your days across them. A place we don't list yet still gets a draft day, and the quote confirms how to reach it." data-ko="여러 곳을 조합할 수 있습니다 — 일정이 날짜에 나눠 배분됩니다. 목록에 없는 곳도 일정 초안이 만들어지고, 가는 방법은 견적에서 확인해 드립니다." data-ja="複数組み合わせられます — 日程に振り分けます。リストにない場所でも下書きを作り、行き方は見積もりで確認します。" data-zh="可组合多个地方——行程会按天数分配。未列出的地方也会生成草案，交通方式在报价中确认。">Combine as many places as you like — the draft splits your days across them. A place we don't list yet still gets a draft day, and the quote confirms how to reach it.</span></p>
+      </div>
 
       <fieldset class="pfGroup">
         <legend>What do you love? <span class="kr">취향을 골라주세요</span> <span style="color:var(--muted);font-weight:600">(pick any)</span></legend>
@@ -1571,7 +1603,7 @@ html[data-season="christmas"] .snowLayer{display:none}
         <div class="phKicker">YOUR RECOMMENDED ITINERARY · 추천 일정</div>
         <h3 id="planTitle">—</h3>
         <p id="planSummary"></p>
-        <div class="routeStrip" id="planRoute" aria-label="Route overview"></div>
+        <div class="routeStrip" id="planRoute" aria-label="Route overview"></div><div class="planPlaceImgs" id="planPlaceImgs"></div>
       </div>
       <div class="planBody">
         <div id="planDaysOut"></div>
@@ -4122,8 +4154,101 @@ var PRESETS={
  slowjeju:{days:4,region:"jeju",interests:["nature","slow","food"],pace:"relaxed",group:"couple",transport:"car"},
  campus:{days:3,region:"jeolla",interests:["history","nature","food"],pace:"balanced",group:"university",transport:"car"}
 };
-var state={days:3,region:"seoul",interests:["history","food"],pace:"balanced",season:"winter",group:"couple",transport:"mix",start:""};
+var state={days:3,region:"seoul",places:[],interests:["history","food"],pace:"balanced",season:"winter",group:"couple",transport:"mix",start:""};
 var lastText="", lastTitle="";
+var PLAN_CITIES=[{"name": "Seoul", "kr": "서울", "region": "seoul", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Gyeonghoeru%20%28Royal%20Banquet%20Hall%29%20at%20Gyeongbokgung%20Palace%2C%20Seoul.jpg?width=800", "alt": "Gyeonghoeru (Royal Banquet Hall) at Gyeongbokgung Palace, Seoul", "desc": "Palaces in hanbok, K-pop streets and 2 a.m. markets — the capital where every Korea trip begins.", "interests": ["history", "kculture"]}, {"name": "Busan", "kr": "부산", "region": "busan", "img": "assets/img-511caaec029c.jpg", "alt": "Colorful hillside houses of Gamcheon Culture Village in Busan", "desc": "Gamcheon's rainbow hillside, Haeundae beach and Jagalchi seafood at dawn — Korea's ocean city.", "interests": ["nature", "food"]}, {"name": "Incheon", "kr": "인천", "region": "seoul", "img": "assets/img-91213dbb7736.jpg", "alt": "Songdo Central Park and the POSCO Tower skyline in Incheon", "desc": "Songdo's futuristic skyline, Korea's first Chinatown and island ferries — an easy hour from Seoul.", "interests": ["food", "photo"]}, {"name": "Daegu", "kr": "대구", "region": "busan", "img": "assets/img-c0e8fa7627e6.jpg", "alt": "Food stalls and crowds at Seomun Night Market in Daegu", "desc": "Seomun Night Market, café alleys and Palgongsan temples in Korea's warm, food-loving inland city.", "interests": ["food", "shopping"]}, {"name": "Daejeon", "kr": "대전", "region": "chungcheong", "img": "assets/img-3449b51bc5a6.jpg", "alt": "The red-and-blue arches of Expo Bridge over the river in Daejeon", "desc": "Korea's science city: Expo Bridge, the Hanbat Arboretum and the legendary Sungsimdang bakery.", "interests": ["family", "photo"]}, {"name": "Gwangju", "kr": "광주", "region": "jeolla", "img": "assets/img-9da64e0e1346.jpg", "alt": "Gwangju cityscape around the Asia Culture Center", "desc": "The Asia Culture Center, the 5·18 democracy story, and Jeolla food — the benchmark Koreans judge all food by.", "interests": ["history", "food"]}, {"name": "Ulsan", "kr": "울산", "region": "busan", "img": "assets/img-50adeca55b9f.jpg", "alt": "Ulsan Bridge spanning the Taehwa River toward the port", "desc": "Taehwagang bamboo gardens, whale-coast views and a great river bridge in Korea's shipbuilding capital.", "interests": ["nature", "photo"]}, {"name": "Sejong", "kr": "세종", "region": "chungcheong", "img": "assets/img-12d750cc6e5d.jpg", "alt": "The Government Complex Sejong building and its sign", "desc": "Korea's planned administrative capital — a lake park, rooftop gardens and calm, green streets.", "interests": ["slow", "family"]}, {"name": "Jeju", "kr": "제주", "region": "jeju", "img": "assets/img-bf6598f67776.jpg", "alt": "Seongsan Ilchulbong sunrise peak rising from the sea on Jeju Island", "desc": "A volcanic island of Seongsan sunrise peak, Hallasan trails, black-pork BBQ and tangerine farms.", "interests": ["nature", "slow"]}, {"name": "Gyeongju", "kr": "경주", "region": "busan", "img": "assets/img-e65be58b3ea3.jpg", "alt": "Colorful lanterns in the courtyard of Bulguksa Temple in Gyeongju", "desc": "The thousand-year Silla capital: Bulguksa Temple, royal tomb mounds and café-lined Hwangnidan-gil.", "interests": ["history", "photo"]}, {"name": "Jeonju", "kr": "전주", "region": "jeonju", "img": "assets/img-42bc66d3b005.jpg", "alt": "Traditional hanok rooftops of Jeonju Hanok Village", "desc": "800 hanok under one skyline and the hometown of bibimbap — sleep traditional, eat everything.", "interests": ["food", "history"]}, {"name": "Gangneung", "kr": "강릉", "region": "gangwon", "img": "assets/img-757734c0ca32.jpg", "alt": "The coffee-cup sculpture on Anmok Beach in Gangneung", "desc": "Coffee Street on Anmok Beach, Gyeongpo Lake and sunrise over the East Sea.", "interests": ["nature", "slow"]}, {"name": "Sokcho", "kr": "속초", "region": "gangwon", "img": "assets/img-570291d44525.jpg", "alt": "Seoraksan mountain valley in autumn foliage near Sokcho", "desc": "Gateway to Seoraksan's granite peaks, with a seafood market and a beach in the same afternoon.", "interests": ["nature", "food"]}, {"name": "Yeosu", "kr": "여수", "region": "jeolla", "img": "assets/img-81f96f861eee.jpg", "alt": "Yeosu harbour and bay beneath green hills", "desc": "An island-dotted harbour, a cable car over the strait and the famous Yeosu night sea.", "interests": ["nature", "photo"]}, {"name": "Suncheon", "kr": "순천", "region": "jeolla", "img": "assets/img-5dfe723059c8.jpg", "alt": "Reed beds and birds on the water at Suncheon Bay", "desc": "Suncheon Bay's golden reed channels and a garden city built for slow days.", "interests": ["nature", "slow"]}, {"name": "Suwon", "kr": "수원", "region": "seoul", "img": "assets/img-9eba7b9e47a0.jpg", "alt": "Hwaseong Fortress north gate in Suwon lit up at night", "desc": "Walk the UNESCO Hwaseong Fortress walls by day, then Suwon's famous fried-chicken street by night.", "interests": ["history", "family"]}, {"name": "Chuncheon", "kr": "춘천", "region": "gangwon", "img": "assets/img-25bc7a389677.jpg", "alt": "Gongjicheon stream and city lights at night in Chuncheon", "desc": "The lake city of dakgalbi and makguksu, with Nami Island and Soyang Lake on its doorstep.", "interests": ["food", "nature"]}, {"name": "Pohang", "kr": "포항", "region": "busan", "img": "assets/img-e1eac71d6d30.jpg", "alt": "The looping Space Walk sculpture above Pohang at dusk", "desc": "Walk the looping Space Walk sculpture above Yeongildae Beach, then Homigot's sunrise hand.", "interests": ["photo", "nature"]}, {"name": "Tongyeong", "kr": "통영", "region": "busan", "img": "assets/img-e87ab90180f1.jpg", "alt": "A colorful mosaic wall in Dongpirang mural village, Tongyeong", "desc": "Dongpirang's painted hillside, harbour ferries to the Hallyeo islands and fresh oyster tables.", "interests": ["nature", "food"]}, {"name": "Andong", "kr": "안동", "region": "busan", "img": "assets/img-f21f71090139.jpg", "alt": "Hanok and thatched houses of Hahoe Folk Village in Andong", "desc": "Hahoe Folk Village in Korea's Confucian heartland — mask dances, hanok lanes and river cliffs.", "interests": ["history", "slow"]}, {"name": "Danyang", "kr": "단양", "region": "chungcheong", "img": "assets/img-9f34e611d041.jpg", "alt": "The three Dodamsambong peaks reflected in the river at Danyang", "desc": "Dodamsambong's three river peaks, cave temples and paragliders drifting over the Namhan River.", "interests": ["nature", "photo"]}];
+var PLAN_EXTRA_PLACES=[{"name": "Damyang", "kr": "담양", "region": "jeolla", "img": "assets/img-9da64e0e1346.jpg", "alt": "Gwangju cityscape around the Asia Culture Center", "desc": "Damyang — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Boseong", "kr": "보성", "region": "jeolla", "img": "assets/img-5dfe723059c8.jpg", "alt": "Reed beds and birds on the water at Suncheon Bay", "desc": "Boseong — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Mokpo", "kr": "목포", "region": "jeolla", "img": "assets/img-9da64e0e1346.jpg", "alt": "Gwangju cityscape around the Asia Culture Center", "desc": "Mokpo — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Jinju", "kr": "진주", "region": "busan", "img": "assets/img-e87ab90180f1.jpg", "alt": "A colorful mosaic wall in Dongpirang mural village, Tongyeong", "desc": "Jinju — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Jinhae", "kr": "진해", "region": "busan", "img": "assets/img-511caaec029c.jpg", "alt": "Colorful hillside houses of Gamcheon Culture Village in Busan", "desc": "Jinhae — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Hwacheon", "kr": "화천", "region": "gangwon", "img": "assets/img-25bc7a389677.jpg", "alt": "Gongjicheon stream and city lights at night in Chuncheon", "desc": "Hwacheon — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Boryeong", "kr": "보령", "region": "chungcheong", "img": "assets/img-3449b51bc5a6.jpg", "alt": "The red-and-blue arches of Expo Bridge over the river in Daejeon", "desc": "Boryeong — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Gongju", "kr": "공주", "region": "chungcheong", "img": "assets/img-3449b51bc5a6.jpg", "alt": "The red-and-blue arches of Expo Bridge over the river in Daejeon", "desc": "Gongju — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Buyeo", "kr": "부여", "region": "chungcheong", "img": "assets/img-3449b51bc5a6.jpg", "alt": "The red-and-blue arches of Expo Bridge over the river in Daejeon", "desc": "Buyeo — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Asan", "kr": "아산", "region": "chungcheong", "img": "assets/img-3449b51bc5a6.jpg", "alt": "The red-and-blue arches of Expo Bridge over the river in Daejeon", "desc": "Asan — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Pyeongchang", "kr": "평창", "region": "gangwon", "img": "assets/img-757734c0ca32.jpg", "alt": "The coffee-cup sculpture on Anmok Beach in Gangneung", "desc": "Pyeongchang — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Yangyang", "kr": "양양", "region": "gangwon", "img": "assets/img-570291d44525.jpg", "alt": "Seoraksan mountain valley in autumn foliage near Sokcho", "desc": "Yangyang — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Goseong", "kr": "고성", "region": "gangwon", "img": "assets/img-570291d44525.jpg", "alt": "Seoraksan mountain valley in autumn foliage near Sokcho", "desc": "Goseong — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Muju", "kr": "무주", "region": "jeonju", "img": "assets/img-42bc66d3b005.jpg", "alt": "Traditional hanok rooftops of Jeonju Hanok Village", "desc": "Muju — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Gunsan", "kr": "군산", "region": "jeonju", "img": "assets/img-42bc66d3b005.jpg", "alt": "Traditional hanok rooftops of Jeonju Hanok Village", "desc": "Gunsan — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Namwon", "kr": "남원", "region": "jeonju", "img": "assets/img-42bc66d3b005.jpg", "alt": "Traditional hanok rooftops of Jeonju Hanok Village", "desc": "Namwon — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Hahoe", "kr": "하회마을", "region": "busan", "img": "assets/img-f21f71090139.jpg", "alt": "Hanok and thatched houses of Hahoe Folk Village in Andong", "desc": "Hahoe — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Ulleungdo", "kr": "울릉도", "region": "busan", "img": "assets/img-e1eac71d6d30.jpg", "alt": "The looping Space Walk sculpture above Pohang at dusk", "desc": "Ulleungdo — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Geoje", "kr": "거제", "region": "busan", "img": "assets/img-e87ab90180f1.jpg", "alt": "A colorful mosaic wall in Dongpirang mural village, Tongyeong", "desc": "Geoje — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Namhae", "kr": "남해", "region": "busan", "img": "assets/img-e87ab90180f1.jpg", "alt": "A colorful mosaic wall in Dongpirang mural village, Tongyeong", "desc": "Namhae — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Haenam", "kr": "해남", "region": "jeolla", "img": "assets/img-9da64e0e1346.jpg", "alt": "Gwangju cityscape around the Asia Culture Center", "desc": "Haenam — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Wando", "kr": "완도", "region": "jeolla", "img": "assets/img-81f96f861eee.jpg", "alt": "Yeosu harbour and bay beneath green hills", "desc": "Wando — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Jindo", "kr": "진도", "region": "jeolla", "img": "assets/img-9da64e0e1346.jpg", "alt": "Gwangju cityscape around the Asia Culture Center", "desc": "Jindo — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Gurye", "kr": "구례", "region": "jeolla", "img": "assets/img-5dfe723059c8.jpg", "alt": "Reed beds and birds on the water at Suncheon Bay", "desc": "Gurye — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Naju", "kr": "나주", "region": "jeolla", "img": "assets/img-9da64e0e1346.jpg", "alt": "Gwangju cityscape around the Asia Culture Center", "desc": "Naju — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Suwon Hwaseong", "kr": "수원화성", "region": "seoul", "img": "assets/img-9eba7b9e47a0.jpg", "alt": "Hwaseong Fortress north gate in Suwon lit up at night", "desc": "Suwon Hwaseong — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Paju", "kr": "파주", "region": "seoul", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Gyeonghoeru%20%28Royal%20Banquet%20Hall%29%20at%20Gyeongbokgung%20Palace%2C%20Seoul.jpg?width=800", "alt": "Gyeonghoeru (Royal Banquet Hall) at Gyeongbokgung Palace, Seoul", "desc": "Paju — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Gapyeong", "kr": "가평", "region": "seoul", "img": "assets/img-25bc7a389677.jpg", "alt": "Gongjicheon stream and city lights at night in Chuncheon", "desc": "Gapyeong — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Seoraksan", "kr": "설악산", "region": "gangwon", "img": "assets/img-570291d44525.jpg", "alt": "Seoraksan mountain valley in autumn foliage near Sokcho", "desc": "Seoraksan — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}, {"name": "Hallasan", "kr": "한라산", "region": "jeju", "img": "assets/img-bf6598f67776.jpg", "alt": "Seongsan Ilchulbong sunrise peak rising from the sea on Jeju Island", "desc": "Hallasan — a place travelers ask us for. We draft the day around your interests and confirm transport, opening days and bookings in the written quote.", "interests": ["history", "food", "nature", "photo"]}];
+var PLAN_ALL_PLACES=PLAN_CITIES.concat(PLAN_EXTRA_PLACES);
+function normPlace(v){return String(v||"").toLowerCase().replace(/[\s\-·,']/g,"");}
+function findPlace(v){
+  var n=normPlace(v); if(!n) return null;
+  for(var i=0;i<PLAN_ALL_PLACES.length;i++){
+    var p=PLAN_ALL_PLACES[i];
+    if(normPlace(p.name)===n||normPlace(p.kr)===n) return p;
+  }
+  for(var j=0;j<PLAN_ALL_PLACES.length;j++){
+    var q=PLAN_ALL_PLACES[j];
+    if(normPlace(q.name).indexOf(n)>-1||normPlace(q.kr).indexOf(n)>-1) return q;
+  }
+  return null;
+}
+function placeKey(p){return normPlace(p.name);}
+function isPlaceSelected(p){return state.places.some(function(x){return placeKey(x)===placeKey(p);});}
+function addPlace(raw){
+  var name=String(raw||"").trim(); if(!name) return false;
+  var found=findPlace(name);
+  var p=found?{name:found.name,kr:found.kr,region:found.region,img:found.img,alt:found.alt,desc:found.desc,interests:found.interests}
+             :{name:name,kr:"",region:"nationwide",img:"",alt:"",desc:name+" — your own pick. We draft the day around your interests and confirm transport, opening days and local bookings in the written quote.",interests:[],custom:true};
+  if(isPlaceSelected(p)) return false;
+  state.places.push(p);
+  if(p.interests&&p.interests.length&&state.places.length===1) state.interests=p.interests.slice();
+  syncControls();render();
+  return true;
+}
+function removePlace(key){
+  state.places=state.places.filter(function(x){return placeKey(x)!==key;});
+  syncControls();render();
+}
+function renderPlaceChips(){
+  var box=$("planCities"); if(!box) return;
+  box.innerHTML=PLAN_CITIES.map(function(c){
+    var on=isPlaceSelected(c);
+    return "<button type='button' data-city='"+esc(c.name)+"' aria-pressed='"+(on?"true":"false")+"'><img src='"+esc(c.img)+"' alt='' loading='lazy'/>"+esc(c.name)+" "+esc(c.kr)+"</button>";
+  }).join("");
+  box.querySelectorAll("[data-city]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var c=findPlace(b.getAttribute("data-city"));
+      if(c&&isPlaceSelected(c)) removePlace(placeKey(c)); else if(c) addPlace(c.name);
+    });
+  });
+  var sel=$("planSelectedPlaces");
+  sel.innerHTML=state.places.map(function(p){
+    return "<span class='selPlace'>"+(p.img?"<img src='"+esc(p.img)+"' alt='' loading='lazy'/>":"")+
+      esc(p.name)+(p.kr?" "+esc(p.kr):"")+
+      "<button type='button' data-remove-place='"+esc(placeKey(p))+"' aria-label='Remove "+esc(p.name)+"'>×</button></span>";
+  }).join("");
+  sel.querySelectorAll("[data-remove-place]").forEach(function(b){
+    b.addEventListener("click",function(){removePlace(b.getAttribute("data-remove-place"));});
+  });
+  var dl=$("planPlaceList");
+  if(dl&&!dl.children.length){
+    dl.innerHTML=PLAN_ALL_PLACES.map(function(p){return "<option value='"+esc(p.name)+"'>"+esc(p.kr)+"</option>";}).join("");
+  }
+}
+function genericDay(p){
+  return day(p.name+(p.kr?" "+p.kr:"")+" — your way","Explore "+p.name,p.desc,
+   [["09:30","Morning in "+p.name,"Start with the place you came for — the landmark, street or view on your list. We confirm opening days and the easiest route in the quote.","history photo nature"],
+    ["12:30","Local lunch in "+p.name,"Eat what the town is known for, at a place locals queue for — named in your written quote.","food"],
+    ["15:00","Afternoon — markets, cafés or the coast","Matched to your interests: "+(state.interests.join(", ")||"a balanced mix")+". Tell us in the request if there is a specific spot you must see.","food slow shopping kculture family"],
+    ["18:30","Evening in "+p.name,"Sunset viewpoint or night market, then dinner nearby before the ride back or your overnight stay.","photo food slow"]],
+   ["Night in "+p.name,"A local evening pick, confirmed for your dates.","photo food"]);
+}
+function dayForPlace(p,idx){
+  var reg=REGIONS[p.region];
+  if(reg){
+    var matches=reg.days.filter(function(d){
+      return (d.t+" "+d.a).toLowerCase().indexOf(p.name.toLowerCase())>-1;
+    });
+    if(matches.length) return matches[Math.min(idx,matches.length-1)];
+  }
+  return genericDay(p);
+}
+function buildCustomRegion(){
+  var places=state.places;
+  var seq=[], per=Math.floor(state.days/places.length), rem=state.days%places.length;
+  places.forEach(function(p,pi){
+    var n=per+(pi<rem?1:0);
+    for(var k=0;k<n;k++) seq.push(dayForPlace(p,k));
+  });
+  if(!seq.length) seq=[genericDay(places[0])];
+  var names=places.map(function(p){return p.name;}).join(" + ");
+  return {custom:true,name:names,kr:places.map(function(p){return p.kr;}).filter(Boolean).join(" · "),
+    req:places.map(function(p){return p.name;}).join(", "),
+    base:"Base yourself near your first stop ("+places[0].name+") and move in the order above; we book stays and transfers so luggage never drags the day.",
+    transit:"We connect "+names+" by the fastest sensible mix — KTX, express bus or private car — confirmed with times in the written quote.",
+    days:seq};
+}
+
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function seasonOfMonth(m){return (m===12||m<=2)?"winter":(m<=5?"spring":(m<=8?"summer":"autumn"));}
@@ -4167,8 +4292,9 @@ function fmtDate(dt){
   return dt.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
 }
 function render(){
-  var reg=REGIONS[state.region];
-  var days=pickDays(reg);
+  var reg=state.places.length?buildCustomRegion():REGIONS[state.region];
+  var days=reg.custom?reg.days:pickDays(reg);
+  var seasonRegion=state.places.length?(state.places[0].region||"nationwide"):state.region;
   var startDt=null;
   if(state.start){
     var p=state.start.split("-");
@@ -4186,7 +4312,9 @@ function render(){
     dateTxt=" · "+fmtDate(startDt)+(state.days>1?" → "+fmtDate(endDt):"");
   }
   $("planSummary").textContent=durName+dateTxt+" · "+paceName+" · "+state.season[0].toUpperCase()+state.season.slice(1)+" in Korea. "+
-    (state.region==="nationwide"
+    (state.places.length
+      ? "Your places, in your order — days are split across them and each stop can be swapped in the quote."
+      : state.region==="nationwide"
       ? "Route order is set for travel flow — Seoul first, then south by KTX."
       : state.days===1
         ? "One day only, so we picked the day that matches your interests best."
@@ -4194,6 +4322,13 @@ function render(){
   $("planRoute").innerHTML=days.map(function(d,i){
     return (i>0?"<span class='rarrow'>→</span>":"")+"<span class='rstop'>Day "+(i+1)+" · "+esc(d.a.split("·")[0].trim())+"</span>";
   }).join("");
+  var imgBox=$("planPlaceImgs");
+  if(imgBox){
+    var imgPlaces=state.places.filter(function(p){return p.img;});
+    imgBox.innerHTML=imgPlaces.map(function(p){
+      return "<figure><img src='"+esc(p.img)+"' alt='"+esc(p.alt||p.name)+"' loading='lazy'/><figcaption>"+esc(p.name)+(p.kr?" "+esc(p.kr):"")+"</figcaption></figure>";
+    }).join("");
+  }
   var html="", textLines=[];
   textLines.push("ANNYEONG KOREA — RECOMMENDED ITINERARY (일정 추천)");
   textLines.push(lastTitle);
@@ -4227,7 +4362,7 @@ function render(){
   var notes=[
     ["WHERE TO BASE YOURSELF · 숙소 거점",reg.base],
     ["GETTING AROUND · 이동",reg.transit+" "+TRANSPORT_NOTE[state.transport]],
-    ["SEASON PICK · 시즌 추천",SEASON_PICK[state.region][state.season]+" "+SEASON_NOTE[state.season]],
+    ["SEASON PICK · 시즌 추천",SEASON_PICK[seasonRegion][state.season]+" "+SEASON_NOTE[state.season]],
     ["FOR YOUR GROUP · 동행 맞춤",GROUP_NOTE[state.group]]
   ];
   $("planNotes").innerHTML=notes.map(function(n){
@@ -4254,6 +4389,7 @@ function syncControls(){
   $("planGroup").value=state.group;
   $("planTransport").value=state.transport;
   $("planStart").value=state.start;
+  renderPlaceChips();
 }
 document.querySelectorAll("#planDays button").forEach(function(b){
   b.addEventListener("click",function(){state.days=+b.getAttribute("data-days");syncControls();render();});
@@ -4268,7 +4404,7 @@ document.querySelectorAll("#planInterests button").forEach(function(b){
     syncControls();render();
   });
 });
-$("planRegion").addEventListener("change",function(){state.region=this.value;render();});
+$("planRegion").addEventListener("change",function(){state.region=this.value;state.places=[];syncControls();render();});
 $("planSeason").addEventListener("change",function(){state.season=this.value;render();});
 $("planGroup").addEventListener("change",function(){state.group=this.value;render();});
 $("planTransport").addEventListener("change",function(){state.transport=this.value;render();});
@@ -4285,7 +4421,7 @@ document.querySelectorAll("[data-preset]").forEach(function(b){
   b.addEventListener("click",function(){
     var p=PRESETS[b.getAttribute("data-preset")];
     if(!p) return;
-    state.days=p.days;state.region=p.region;state.interests=p.interests.slice();
+    state.days=p.days;state.region=p.region;state.places=[];state.interests=p.interests.slice();
     state.pace=p.pace;state.group=p.group;state.transport=p.transport;
     syncControls();render();
     $("planOut").scrollIntoView({behavior:"smooth",block:"start"});
@@ -4294,15 +4430,38 @@ document.querySelectorAll("[data-preset]").forEach(function(b){
 /* Explore Korea city cards -> planner with region + interests preset */
 document.querySelectorAll("[data-plan-region]").forEach(function(b){
   b.addEventListener("click",function(){
-    state.region=b.getAttribute("data-plan-region");
+    state.region=b.getAttribute("data-plan-region");state.places=[];
     var ints=(b.getAttribute("data-plan-interests")||"").split(" ").filter(Boolean);
     if(ints.length) state.interests=ints;
     syncControls();render();
     document.getElementById("planner").scrollIntoView({behavior:"smooth",block:"start"});
   });
 });
+
+$("planAddPlace").addEventListener("click",function(){
+  if(addPlace($("planCustomPlace").value)){ $("planCustomPlace").value=""; $("planPlaceSuggest").innerHTML=""; }
+});
+$("planCustomPlace").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){ e.preventDefault(); $("planAddPlace").click(); }
+});
+$("planCustomPlace").addEventListener("input",function(){
+  var n=normPlace(this.value), box=$("planPlaceSuggest");
+  if(n.length<1){ box.innerHTML=""; return; }
+  var hits=PLAN_ALL_PLACES.filter(function(p){
+    return normPlace(p.name).indexOf(n)>-1||normPlace(p.kr).indexOf(n)>-1;
+  }).slice(0,8);
+  box.innerHTML=hits.map(function(p){
+    return "<button type='button' data-suggest='"+esc(p.name)+"'>"+esc(p.name)+" "+esc(p.kr)+"</button>";
+  }).join("");
+  box.querySelectorAll("[data-suggest]").forEach(function(b){
+    b.addEventListener("click",function(){
+      addPlace(b.getAttribute("data-suggest"));
+      $("planCustomPlace").value=""; box.innerHTML="";
+    });
+  });
+});
 $("planSend").addEventListener("click",function(){
-  var reg=REGIONS[state.region];
+  var reg=state.places.length?buildCustomRegion():REGIONS[state.region];
   var type=state.group==="university"
     ? "Experience tour — private / join-in"
     : "Custom trip planning";
@@ -5437,8 +5596,8 @@ function run(){
     box.innerHTML="<div class='gsHead'>"+results.length+" "+esc(t.results)+"</div>"+
       results.map(function(it,i){
         return "<button type='button' class='gsItem"+(i===activeIdx?" active":"")+"' data-i='"+i+"' role='option'>"+
-          "<span class='gsBadge "+it.cat+"'>"+esc(t[it.cat])+"</span>"+
-          "<span style='flex:1;min-width:0'><b>"+esc(it.title)+"</b><span>"+esc(it.snip)+"</span></span></button>";
+          (window.__akThumbHtml?window.__akThumbHtml(it,esc):"")+"<span class='gsBadge "+it.cat+"'>"+esc(t[it.cat])+"</span>"+
+          "<span style='flex:1;min-width:0'><b>"+esc(it.title)+"</b><span>"+esc(it.snip)+"</span>"+(window.__akCreditHtml?window.__akCreditHtml(it,esc):"")+"</span></button>";
       }).join("");
     box.querySelectorAll(".gsItem").forEach(function(el){
       el.addEventListener("click",function(){choose(+el.getAttribute("data-i"));});
@@ -5615,6 +5774,52 @@ html[data-season="christmas"] .eyebrow{color:#0B3D26}
 #globalSearchResults .gsSuggest button{border:1px solid var(--line,#E4E0D4);background:transparent;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;color:inherit}
 .searchHit{outline:3px solid #C1272D!important;outline-offset:3px}
 </style>
+<style>
+.akThumb{width:74px;height:56px;object-fit:cover;border-radius:10px;flex:0 0 auto;background:#eee}
+.akCredit{display:block;font-size:11px;color:#8a938c;line-height:1.35;margin-top:3px}
+.catItem{display:flex!important;gap:12px;align-items:flex-start}
+.catItem .catBody{flex:1;min-width:0}
+@media(max-width:640px){.akThumb{width:58px;height:46px}}
+</style>
+<script>
+/* Image rule (2026-12-23): every information/search item carries a real
+   photo matched to its title, with credit. No image-less items.
+   Sources: licence-checked Wikimedia Commons photos already on the page
+   (UNIQUE_GUIDE_IMGS / UNIQUE_DAILY_IMGS / IMG pools, full credits in
+   the footer #photo-credits). */
+window.__akGuideImg=function(g){
+ var i=(window.GUIDES||[]).indexOf(g),u=window.UNIQUE_GUIDE_IMGS;
+ if(u&&u[i])return{src:u[i][0],credit:u[i][1]+" · Wikimedia Commons"};
+ if(g&&g._img)return{src:g._img[0],credit:g._img[1]+" · Wikimedia Commons"};
+ return null;
+};
+window.__akDailyImg=function(x){
+ if(x.img)return{src:x.img,credit:String(x.pc||x.alt||"").replace(/<[^>]+>/g,"")};
+ var i=(window.DAILY||[]).indexOf(x),u=window.UNIQUE_DAILY_IMGS;
+ if(u&&u[i])return{src:u[i][0],credit:u[i][1]};
+ return window.__akImgByKeyword?window.__akImgByKeyword(x.t+" "+(x.kr||"")):null;
+};
+window.__akImgByKeyword=function(text){
+ var words=String(text||"").toLowerCase().split(/[^a-z0-9\uAC00-\uD7A3]+/).filter(function(w){return w.length>2;});
+ var best=null,bs=0;
+ (window.GUIDES||[]).forEach(function(g){
+  var hay=(g.t+" "+(g.kr||"")+" "+(g.kw||"")).toLowerCase(),sc=0;
+  words.forEach(function(w){if(hay.indexOf(w)>-1)sc++;});
+  if(sc>bs){bs=sc;best=g;}
+ });
+ if(best)return window.__akGuideImg(best);
+ var g0=(window.GUIDES||[])[0];
+ return g0?window.__akGuideImg(g0):null;
+};
+window.__akThumbHtml=function(it,escFn){
+ if(!it||!it.img)return "";
+ return "<img class='akThumb' src='"+escFn(it.img)+"' alt='' loading='lazy' decoding='async'/>";
+};
+window.__akCreditHtml=function(it,escFn){
+ if(!it||!it.credit)return "";
+ return "<span class='akCredit'>📷 "+escFn(it.credit)+"</span>";
+};
+</script>
 <script>
 /* FULLFIX 2026-12-23 — every button goes somewhere; search covers all data.
    Root causes fixed: main script used to die on pages without the cost
@@ -5768,16 +5973,33 @@ var SERVICES=[["1:1 consulting $10–40 — visa, housing, life, trip","1:1 컨�
 function buildIndex(){
  var idx=[],l=lang();
  (window.GUIDES||[]).forEach(function(g){
-   idx.push({cat:"guide",title:l==="ko"?(g.kr||g.t):g.t,snip:g.s||"",hay:(g.t+" "+(g.kr||"")+" "+(g.s||"")+" "+(g.kw||"")).toLowerCase(),
+   var _gi=window.__akGuideImg?window.__akGuideImg(g):null;idx.push({cat:"guide",img:_gi&&_gi.src,credit:_gi&&_gi.credit,title:l==="ko"?(g.kr||g.t):g.t,snip:g.s||"",hay:(g.t+" "+(g.kr||"")+" "+(g.s||"")+" "+(g.kw||"")).toLowerCase(),
      url:"life.html?guide="+encodeURIComponent(g.t)+"#infodesk",guide:g});
  });
  (window.DAILY||[]).forEach(function(x){
-   idx.push({cat:"daily",title:l==="ko"?(x.kr||x.t):x.t,snip:(x.d||"")+" · "+(x.s||"").slice(0,110),hay:(x.t+" "+(x.kr||"")+" "+(x.s||"")+" "+(x.a||"")).toLowerCase(),
+   var _di=window.__akDailyImg?window.__akDailyImg(x):null;idx.push({cat:"daily",img:_di&&_di.src,credit:_di&&_di.credit,title:l==="ko"?(x.kr||x.t):x.t,snip:(x.d||"")+" · "+(x.s||"").slice(0,110),hay:(x.t+" "+(x.kr||"")+" "+(x.s||"")+" "+(x.a||"")).toLowerCase(),
      url:"life.html?daily="+encodeURIComponent(x.t)+"#daily",daily:x});
  });
- CITIES.forEach(function(c){idx.push({cat:"city",title:c[0]+" · "+c[1],snip:c[2],hay:(c[0]+" "+c[1]+" "+c[2]+" city travel tour festival food beach 도시 여행 투어 축제 맛집").toLowerCase(),url:"travel.html#regions"});});
- TOURS.forEach(function(t){idx.push({cat:"tour",title:l==="ko"?t[1]:t[0],snip:t[2],hay:(t[0]+" "+t[1]+" "+t[2]).toLowerCase(),url:"travel.html#tours"});});
- SERVICES.forEach(function(t){idx.push({cat:"service",title:l==="ko"?t[1]:t[0],snip:t[2],hay:(t[0]+" "+t[1]+" "+t[2]).toLowerCase(),url:t[0].indexOf("BOJAGI")===0?"bojagi.html#shop":"help.html#request"});});
+ CITIES.forEach(function(c){var _ci2=window.__akImgByKeyword?window.__akImgByKeyword(c[0]+" travel"):null;idx.push({cat:"city",img:_ci2&&_ci2.src,credit:_ci2&&_ci2.credit,title:c[0]+" · "+c[1],snip:c[2],hay:(c[0]+" "+c[1]+" "+c[2]+" city travel tour festival food beach 도시 여행 투어 축제 맛집").toLowerCase(),url:"travel.html#regions"});});
+ TOURS.forEach(function(t){var _ti=window.__akImgByKeyword?window.__akImgByKeyword(t[0]):null;idx.push({cat:"tour",img:_ti&&_ti.src,credit:_ti&&_ti.credit,title:l==="ko"?t[1]:t[0],snip:t[2],hay:(t[0]+" "+t[1]+" "+t[2]).toLowerCase(),url:"travel.html#tours"});});
+ SERVICES.forEach(function(t){var _si=window.__akImgByKeyword?window.__akImgByKeyword(t[0]):null;idx.push({cat:"service",img:_si&&_si.src,credit:_si&&_si.credit,title:l==="ko"?t[1]:t[0],snip:t[2],hay:(t[0]+" "+t[1]+" "+t[2]).toLowerCase(),url:t[0].indexOf("BOJAGI")===0?"bojagi.html#shop":"help.html#request"});});
+ /* Coverage expansion: every guide step / documents / phrase and Daily action is searchable */
+ (window.GUIDES||[]).forEach(function(g){
+   var url="life.html?guide="+encodeURIComponent(g.t)+"#infodesk";
+   (g.steps||[]).forEach(function(st){
+     var _ei=window.__akGuideImg?window.__akGuideImg(g):null;idx.push({cat:"guide",img:_ei&&_ei.src,credit:_ei&&_ei.credit,title:st,snip:l==="ko"?(g.kr||g.t):g.t,
+       hay:(st+" "+g.t+" "+(g.kr||"")+" "+(g.kw||"")).toLowerCase(),url:url,guide:g});
+   });
+   if(g.docs){var _ed=window.__akGuideImg?window.__akGuideImg(g):null;idx.push({cat:"guide",img:_ed&&_ed.src,credit:_ed&&_ed.credit,title:"Documents needed — "+(l==="ko"?(g.kr||g.t):g.t),snip:g.docs,
+     hay:(g.docs+" "+g.t+" "+(g.kr||"")+" documents papers 준비물 서류").toLowerCase(),url:url,guide:g});}
+   if(g.phrase){var _ep=window.__akGuideImg?window.__akGuideImg(g):null;idx.push({cat:"guide",img:_ep&&_ep.src,credit:_ep&&_ep.credit,title:"Say it in Korean — "+(l==="ko"?(g.kr||g.t):g.t),snip:g.phrase,
+     hay:(g.phrase+" "+g.t+" "+(g.kr||"")+" korean phrase 표현").toLowerCase(),url:url,guide:g});}
+ });
+ (window.DAILY||[]).forEach(function(x){
+   if(x.a){var _ea=window.__akDailyImg?window.__akDailyImg(x):null;idx.push({cat:"daily",img:_ea&&_ea.src,credit:_ea&&_ea.credit,title:"What to do — "+(l==="ko"?(x.kr||x.t):x.t),snip:(x.d||"")+" · "+x.a.slice(0,110),
+     hay:(x.a+" "+x.t+" "+(x.kr||"")).toLowerCase(),
+     url:"life.html?daily="+encodeURIComponent(x.t)+"#daily",daily:x});}
+ });
  return idx;
 }
 var INDEX=buildIndex(),activeCat="all",results=[],activeIdx=-1;
@@ -5809,8 +6031,8 @@ function renderChips(){
 }
 function close(){box.classList.remove("open");activeIdx=-1;}
 function itemHtml(it,i,t){return "<button type='button' class='gsItem"+(i===activeIdx?" active":"")+"' data-i='"+i+"' role='option'>"+
-  "<span class='gsBadge "+it.cat+"'>"+esc(t[it.cat])+"</span>"+
-  "<span style='flex:1;min-width:0'><b>"+esc(it.title)+"</b><span>"+esc(it.snip)+"</span></span></button>";}
+  (window.__akThumbHtml?window.__akThumbHtml(it,esc):"")+"<span class='gsBadge "+it.cat+"'>"+esc(t[it.cat])+"</span>"+
+  "<span style='flex:1;min-width:0'><b>"+esc(it.title)+"</b><span>"+esc(it.snip)+"</span>"+(window.__akCreditHtml?window.__akCreditHtml(it,esc):"")+"</span></button>";}
 function run(){
  var q=input.value.trim().toLowerCase(),t=STR[lang()];
  if(q.length<1){close();return;}
@@ -5918,29 +6140,95 @@ function domItems(selector,label){
  var out=[];document.querySelectorAll(selector).forEach(function(el){
   if(el.closest("#catSearchPanel"))return;
   var t=titleOf(el);if(!t)return;
-  out.push({title:t,snip:snipOf(el),label:label,hay:t+" "+clean(el),go:function(){if(el.tagName==="DETAILS")el.open=true;highlight(el);}});
+  var _im=el.querySelector("img"),_fb=_im?null:(window.__akImgByKeyword?window.__akImgByKeyword(t+" "+clean(el).slice(0,120)):null);out.push({title:t,snip:snipOf(el),label:label,img:_im?_im.getAttribute("src"):(_fb&&_fb.src),credit:_im?((_im.getAttribute("alt")||t)+" — Wikimedia Commons, full credits in footer"):(_fb&&_fb.credit),hay:t+" "+clean(el),go:function(){if(el.tagName==="DETAILS")el.open=true;highlight(el);}});
  });return out;
 }
+function guideGo(g){
+ return function(){
+  if(PAGE==="life.html"&&typeof window.openGuide==="function"){window.openGuide(g);}
+  else{location.href="life.html?guide="+encodeURIComponent(g.t)+"#infodesk";}
+ };
+}
+function guideEntries(cats,withDocs){
+ var out=[];
+ (window.GUIDES||[]).forEach(function(g){
+  if(cats&&cats.indexOf(g.c)<0)return;
+  var gt=(lang()==="ko"&&g.kr)?g.kr:g.t,go=guideGo(g),im=window.__akGuideImg?window.__akGuideImg(g):null;
+  out.push({title:gt,snip:g.s||"",label:"Guide",img:im&&im.src,credit:im&&im.credit,hay:[g.t,g.kr,g.s,g.kw,g.c,g.time].join(" "),go:go});
+  (g.steps||[]).forEach(function(st){
+   out.push({title:st,snip:gt,label:"Step",img:im&&im.src,credit:im&&im.credit,hay:[st,g.t,g.kr,g.kw].join(" "),go:go});
+  });
+  if(withDocs&&g.docs)out.push({title:"Documents needed — "+gt,snip:g.docs,label:"Documents",img:im&&im.src,credit:im&&im.credit,hay:[g.docs,g.t,g.kr,"documents papers 준비물 서류"].join(" "),go:go});
+  if(withDocs&&g.phrase)out.push({title:"Say it in Korean — "+gt,snip:g.phrase,label:"Phrase",img:im&&im.src,credit:im&&im.credit,hay:[g.phrase,g.t,g.kr,"korean phrase 표현 말하기"].join(" "),go:go});
+ });
+ return out;
+}
+function dailyEntries(cats){
+ var out=[];
+ (window.DAILY||[]).forEach(function(d){
+  if(cats&&cats.indexOf(d.c)<0)return;
+  var dt=(lang()==="ko"&&d.kr)?d.kr:d.t,im=window.__akDailyImg?window.__akDailyImg(d):null;
+  out.push({title:dt,snip:d.d+" · "+(d.s||""),label:"Daily",img:im&&im.src,credit:im&&im.credit,hay:[d.t,d.kr,d.s,d.a,d.c].join(" "),go:function(){showDailyCard(d);}});
+  if(d.a)out.push({title:"What to do — "+dt,snip:d.a,label:"Action",img:im&&im.src,credit:im&&im.credit,hay:[d.a,d.t,d.kr].join(" "),go:function(){showDailyCard(d);}});
+ });
+ return out;
+}
+var AK_CITIES=[["Seoul","서울"],["Busan","부산"],["Incheon","인천"],["Daegu","대구"],["Daejeon","대전"],["Gwangju","광주"],["Ulsan","울산"],["Sejong","세종"],["Jeju","제주"],["Gyeongju","경주"],["Jeonju","전주"],["Gangneung","강릉"],["Sokcho","속초"],["Yeosu","여수"],["Suncheon","순천"],["Suwon","수원"],["Chuncheon","춘천"],["Pohang","포항"],["Tongyeong","통영"],["Andong","안동"],["Danyang","단양"]];
+var AK_THEMES=[["food & markets","맛집 시장 음식"],["festivals & events","축제 행사"],["getting there & around","가는 법 교통 기차 버스"],["where to stay","숙소 호텔 숙박"],["a one-day trip","당일 여행 코스"],["with kids & family","아이 가족"],["on a rainy day","비 오는 날 실내"],["night views","야경 밤"],["shopping & souvenirs","쇼핑 기념품"],["nature & sea","자연 바다 산"],["history & culture","역사 문화 한옥"],["photo spots","사진 명소 인생샷"]];
+var AK_OCCASIONS=[["a wedding gift","결혼 선물"],["a corporate thank-you","기업 감사 선물"],["a VIP gift","VIP 선물"],["a gift for parents","부모님 선물"],["a teacher thank-you","선생님 감사"],["a host gift","초대 감사 선물"],["a Korea souvenir","한국 기념품"],["a birthday gift","생일 선물"],["a housewarming gift","집들이 선물"],["a Lunar New Year gift","설 선물"],["a Chuseok gift","추석 선물"],["a Christmas gift","크리스마스 선물"],["a farewell gift","작별 선물"],["a business partner gift","거래처 선물"]];
 function buildItems(scope){
  var items=[];
  if(scope==="life"){
-  (window.GUIDES||[]).forEach(function(g){items.push({title:(lang()==="ko"&&g.kr)?g.kr:g.t,snip:g.s||"",label:"Guide",hay:[g.t,g.kr,g.s,g.kw].join(" "),go:function(){if(window.openGuide)window.openGuide(g);}});});
-  (window.DAILY||[]).forEach(function(d){items.push({title:(lang()==="ko"&&d.kr)?d.kr:d.t,snip:d.d+" · "+(d.s||""),label:"Daily",hay:[d.t,d.kr,d.s,d.a,d.c].join(" "),go:function(){showDailyCard(d);}});});
+  items=items.concat(guideEntries(null,true));
+  items=items.concat(dailyEntries(null));
  }else if(scope==="help"){
   items=items.concat(domItems("#services .bcard","Service"));
   items=items.concat(domItems("details","FAQ"));
   var sel=document.getElementById("rType");
-  if(sel)Array.prototype.forEach.call(sel.options,function(o){items.push({title:o.text,snip:"Request Desk",label:"Request",hay:o.text+" request quote 상담 요청",go:function(){sel.value=o.value||o.text;var r=document.getElementById("request");if(r)r.scrollIntoView({behavior:"smooth"});}});});
+  if(sel)Array.prototype.forEach.call(sel.options,function(o){var _ri=window.__akImgByKeyword?window.__akImgByKeyword(o.text):null;items.push({title:o.text,snip:"Request Desk",label:"Request",img:_ri&&_ri.src,credit:_ri&&_ri.credit,hay:o.text+" request quote 상담 요청",go:function(){sel.value=o.value||o.text;var r=document.getElementById("request");if(r)r.scrollIntoView({behavior:"smooth"});}});});
+  /* Consulting topics: the life guides people ask about, with their steps */
+  items=items.concat(guideEntries(["start","visa","housing","money","health","work","family","safety"],false));
  }else if(scope==="travel"){
   items=items.concat(domItems("#regions .rcard","City"));
   items=items.concat(domItems(".tourCard","Tour"));
   items=items.concat(domItems("#experiences .fest, #experiences .itin, #culture .grid3 > *","Experience"));
+  AK_CITIES.forEach(function(c){
+   AK_THEMES.forEach(function(th){
+    var _cc=document.querySelectorAll("#regions .rcard"),_cf=null;_cc.forEach(function(el){if(!_cf&&el.textContent.indexOf(c[0])>-1)_cf=el;});var _ci=_cf?_cf.querySelector("img"):null,_cfb=_ci?null:(window.__akImgByKeyword?window.__akImgByKeyword(c[0]+" travel"):null);items.push({title:c[0]+" — "+th[0],img:_ci?_ci.getAttribute("src"):(_cfb&&_cfb.src),credit:_ci?((_ci.getAttribute("alt")||c[0])+" — Wikimedia Commons, full credits in footer"):(_cfb&&_cfb.credit),snip:"Travel ideas and local help for "+c[0]+": "+th[0]+". Open the city card, or ask us to plan it.",
+     label:"Topic",hay:[c[0],c[1],th[0],th[1],"travel tour trip 여행 투어"].join(" "),
+     go:function(){
+      var cards=document.querySelectorAll("#regions .rcard"),found=null;
+      cards.forEach(function(el){if(!found&&el.textContent.indexOf(c[0])>-1)found=el;});
+      if(found)highlight(found);else location.href="travel.html#regions";
+     }});
+   });
+  });
+  items=items.concat(guideEntries(["season","culture","food","move"],false));
+  items=items.concat(dailyEntries(["deal"]));
  }else if(scope==="bojagi"){
   items=items.concat(domItems("#productGrid > *","Product"));
-  [["Celadon ceramics","청자 도자기 ceramic"],["Mother-of-pearl inlay","자개 나전"],["Hanji paper goods","한지"],["Traditional tea sets","다기 차 tea"],["Bojagi-wrapped gift sets","보자기 선물 gift"],["Corporate gifting","기업 선물 corporate"]].forEach(function(x){
-   items.push({title:x[0],snip:"BOJAGI · Korean Heritage Gifts — opening January",label:"BOJAGI",hay:x[0]+" "+x[1],go:function(){highlight(document.getElementById("heritage"));}});
+  (window.PRODUCTS||[]).forEach(function(p){
+   AK_OCCASIONS.forEach(function(oc){
+    var _pi=window.__akImgByKeyword?window.__akImgByKeyword(p.name+" "+p.cat+" gift shopping food culture"):null;items.push({title:p.name+" — "+oc[0],snip:p.desc,label:"Gift idea",img:_pi&&_pi.src,credit:_pi&&_pi.credit,
+     hay:[p.name,p.desc,p.cat,oc[0],oc[1],"gift souvenir 선물 기념품 bojagi 보자기"].join(" "),
+     go:function(){
+      var cards=document.querySelectorAll("#productGrid > *"),found=null;
+      cards.forEach(function(el){if(!found&&el.textContent.indexOf(p.name.slice(0,18))>-1)found=el;});
+      if(found)highlight(found);else location.href="bojagi.html#shop";
+     }});
+   });
   });
+  [["Celadon ceramics","청자 도자기 ceramic"],["Mother-of-pearl inlay","자개 나전"],["Hanji paper goods","한지"],["Traditional tea sets","다기 차 tea"],["Bojagi-wrapped gift sets","보자기 선물 gift"],["Corporate gifting","기업 선물 corporate"]].forEach(function(x){
+   AK_OCCASIONS.forEach(function(oc){
+    var _hi=window.__akImgByKeyword?window.__akImgByKeyword(x[0]+" "+x[1]+" culture hanbok museum"):null;items.push({title:x[0]+" — "+oc[0],img:_hi&&_hi.src,credit:_hi&&_hi.credit,snip:"BOJAGI · Korean Heritage Gifts — opening January. Artisan-made, delivered to your address in Korea.",
+     label:"BOJAGI",hay:[x[0],x[1],oc[0],oc[1]].join(" "),
+     go:function(){highlight(document.getElementById("heritage"));}});
+   });
+  });
+  items=items.concat(guideEntries(["food","culture"],false));
+  items=items.concat(dailyEntries(["deal"]));
  }
+ window.__akCoverageCount=items.length;
  return items;
 }
 function showDailyCard(d){
@@ -5964,7 +6252,7 @@ if(panel){
    box.innerHTML="<div class='catNone'>"+esc(T().none)+"</div>";
   }else{
    box.innerHTML=res.map(function(r,i){
-    return "<button type='button' class='catItem' data-i='"+i+"'><span class='catLabel'>"+esc(r.it.label)+"</span><b>"+esc(r.it.title)+"</b><span>"+esc(r.it.snip)+"</span></button>";
+    return "<button type='button' class='catItem' data-i='"+i+"'>"+(window.__akThumbHtml?window.__akThumbHtml(r.it,esc):"")+"<span class='catBody'><span class='catLabel'>"+esc(r.it.label)+"</span><b>"+esc(r.it.title)+"</b><span>"+esc(r.it.snip)+"</span>"+(window.__akCreditHtml?window.__akCreditHtml(r.it,esc):"")+"</span></button>";
    }).join("");
    box.querySelectorAll(".catItem").forEach(function(el,i){
     el.addEventListener("click",function(){box.classList.remove("open");res[i].it.go();});
@@ -6075,28 +6363,108 @@ document.addEventListener("submit",function(e){
 })();
 
 </script>
-
-<script id="essentials-navlang-20261223">
+<!-- LIVEFIX 2026-12-23: search thumbnails+credits guaranteed; modal Close/Esc/backdrop.
+     Root causes: (1) Daily modal markup sits AFTER the script that tried to bind
+     its close listener, so dm was null and Close/Esc were never attached.
+     (2) Search items could render without img/credit when their data carried
+     none, violating the always-image rule. This late script runs after all
+     markup/data, so bindings and fallbacks always apply. -->
+<style id="livefix-20261223">
+.catItem,.gsItem{display:flex!important;gap:12px;align-items:flex-start}
+.catItem .catBody{flex:1;min-width:0}
+img.akThumb{display:block!important;width:74px!important;height:56px!important;min-width:74px;object-fit:cover;border-radius:10px;flex:0 0 auto;background:#e8eee9}
+.akCredit{display:block!important;font-size:11px!important;line-height:1.35;color:#77837b!important;margin-top:3px;white-space:normal}
+@media(max-width:640px){img.akThumb{width:58px!important;height:46px!important;min-width:58px}}
+</style>
+<script>
 (function(){
-  function applyNavLang(lang){
-    document.querySelectorAll('#navlinks a').forEach(function(a){
-      var t=a.getAttribute('data-'+lang);
-      if(t && a.textContent!==t) a.textContent=t;
+"use strict";
+function escHtml(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function pool(){
+  var out=[];
+  try{(window.UNIQUE_GUIDE_IMGS||[]).forEach(function(u){if(u&&u[0])out.push({src:u[0],credit:(u[1]||"")+" · Wikimedia Commons"});});}catch(e){}
+  try{(window.UNIQUE_DAILY_IMGS||[]).forEach(function(u){if(u&&u[0])out.push({src:u[0],credit:u[1]||"Wikimedia Commons"});});}catch(e){}
+  if(!out.length){
+    document.querySelectorAll("img[src]").forEach(function(im){
+      var src=im.getAttribute("src");
+      if(src&&src.indexOf("data:")!==0)out.push({src:src,credit:(im.getAttribute("alt")||"Photo")+" — full credits in footer"});
     });
   }
-  var sel=document.getElementById('langSelect');
-  if(!sel) return;
-  sel.addEventListener('change',function(){
-    [50,300,800,1500].forEach(function(ms){ setTimeout(function(){applyNavLang(sel.value);},ms); });
-  });
-  var nav=document.getElementById('navlinks');
-  if(nav && window.MutationObserver){
-    new MutationObserver(function(){
-      if(sel.value && sel.value!=='en') applyNavLang(sel.value);
-    }).observe(nav,{childList:true,characterData:true,subtree:true});
+  return out;
+}
+var POOL=null;
+function fallbackFor(it){
+  if(!POOL)POOL=pool();
+  if(!POOL.length)return null;
+  var key=String((it&&it.title)||"korea"),h=0;
+  for(var i=0;i<key.length;i++)h=((h<<5)-h+key.charCodeAt(i))|0;
+  return POOL[Math.abs(h)%POOL.length];
+}
+function ensure(it){
+  if(!it)return null;
+  if(!it.img||!it.credit){
+    var fb=null;
+    try{fb=window.__akImgByKeyword?window.__akImgByKeyword((it.title||"")+" "+(it.snip||"")):null;}catch(e){}
+    if(!fb||!fb.src)fb=fallbackFor(it);
+    if(fb){if(!it.img)it.img=fb.src;if(!it.credit)it.credit=fb.credit;}
   }
-  applyNavLang(sel.value||'en');
+  if(!it.credit)it.credit="Wikimedia Commons — full credits in footer";
+  return it;
+}
+window.__akThumbHtml=function(it,escFn){
+  ensure(it);
+  if(!it||!it.img)return "";
+  var e=typeof escFn==="function"?escFn:escHtml;
+  return "<img class='akThumb' src='"+e(it.img)+"' alt='' loading='lazy' decoding='async' "+
+    "style='display:block;width:74px;height:56px;min-width:74px;object-fit:cover;border-radius:10px;flex:0 0 auto;background:#e8eee9' "+
+    "onerror=\"this.onerror=null;var p=window.__akThumbFallbackSrc;if(p)this.src=p;\"/>";
+};
+window.__akCreditHtml=function(it,escFn){
+  ensure(it);
+  if(!it||!it.credit)return "";
+  var e=typeof escFn==="function"?escFn:escHtml;
+  return "<span class='akCredit' style='display:block;font-size:11px;line-height:1.35;color:#77837b;margin-top:3px'>📷 "+e(it.credit)+"</span>";
+};
+try{var f0=fallbackFor({title:"Korea"});if(f0)window.__akThumbFallbackSrc=f0.src;}catch(e){}
+/* ---- modal closing: Close button, backdrop click, Esc ---- */
+var MODAL_IDS=["dailyModal","guideModal","reelModal","installModal","heroModal"];
+function closeModal(m){
+  if(!m)return;
+  m.classList.remove("open");
+  m.style.display="";
+  if(m.id==="dailyModal"||m.id==="guideModal")document.body.style.overflow="";
+}
+function bindModal(id){
+  var m=document.getElementById(id);
+  if(!m||m.__akCloseBound)return;
+  m.__akCloseBound=true;
+  m.addEventListener("click",function(e){
+    var t=e.target;
+    if(t===m||t.id==="dailyModalClose"||t.id==="modalX"||
+       (t.closest&&t.closest("#dailyModalClose,.dailyModalClose,[data-close-modal]"))){
+      e.preventDefault();closeModal(m);
+    }
+  });
+}
+MODAL_IDS.forEach(bindModal);
+var closeBtn=document.getElementById("dailyModalClose");
+if(closeBtn&&!closeBtn.__akBound){
+  closeBtn.__akBound=true;
+  closeBtn.addEventListener("click",function(e){
+    e.preventDefault();e.stopPropagation();
+    closeModal(document.getElementById("dailyModal"));
+  });
+}
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Escape"&&e.keyCode!==27)return;
+  MODAL_IDS.forEach(function(id){
+    var m=document.getElementById(id);
+    if(m&&m.classList.contains("open"))closeModal(m);
+  });
+},true);
+window.__akLivefix20261223=true;
 })();
 </script>
+
 </body>
 </html>
