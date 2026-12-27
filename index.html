@@ -1196,7 +1196,7 @@ html[data-season="christmas"] .snowLayer{display:none}
 :root{--v5-ink:#17211C;--v5-sub:#55645B;--v5-line:#E4E0D4;--v5-accent:#1B4D3E;--v5-paper:#FCFBF7}
 body{background:var(--v5-paper);color:var(--v5-ink)}
 /* remove first-screen noise: event banner, tree, badges, strips */
-#top>div:first-child{display:none!important}
+#top>div:first-child{display:none!important} #top>#newYearBanner{display:block!important}
 .xmasTree,.seasonBadge,.giveStrip,.badgeFloat,.heroTopLabel,.heroPromo{display:none!important}
 .hero{background:var(--v5-paper)!important;padding:72px 0 64px}
 .heroGrid{gap:64px}
@@ -1498,7 +1498,7 @@ body{background:var(--v5-paper);color:var(--v5-ink)}
 
 
 <main id="top">
-<div style="background:linear-gradient(90deg,#8E1B21,#C1272D 52%,#0F5132);color:#fff;padding:14px 0"><div class="wrap" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="font-weight:800">🎆 New Year in Korea · Seoul Light DDP runs free through Dec 31, with a countdown and fireworks on New Year's Eve. Free national health screening also closes Dec 31 — check if this is your year.</div><a href="life.html#daily" style="background:#FFFFFF;color:#A31F24;font-weight:900;padding:9px 16px;border-radius:999px;text-decoration:none;white-space:nowrap">See details →</a></div></div>
+<div id="newYearBanner" style="display:block!important;background:linear-gradient(90deg,#8E1B21,#C1272D 52%,#0F5132);color:#fff;padding:14px 0"><div class="wrap" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="font-weight:800">🎆 New Year in Korea · Seoul Light DDP runs free through Dec 31, with a countdown and fireworks on New Year's Eve. Free national health screening also closes Dec 31 — check if this is your year.</div><a href="life.html#daily" style="background:#FFFFFF;color:#A31F24;font-weight:900;padding:9px 16px;border-radius:999px;text-decoration:none;white-space:nowrap">See details →</a></div></div>
 
 <!-- HERO -->
 <div class="hero"><div class="xmasTree" aria-hidden="true"><svg viewBox="0 0 160 220" role="img" aria-label="Christmas tree"><polygon points="80,6 92,34 68,34" fill="#F2C063"/><path d="M80 22 L118 86 H42 Z" fill="#0F5132"/><path d="M80 58 L130 132 H30 Z" fill="#14663F"/><path d="M80 98 L142 178 H18 Z" fill="#0A3D26"/><rect x="70" y="178" width="20" height="24" rx="3" fill="#7A4A21"/><rect x="42" y="200" width="26" height="18" rx="3" fill="#C1272D"/><rect x="92" y="200" width="26" height="18" rx="3" fill="#F2C063"/><path d="M52 82 Q80 100 108 82 M42 124 Q80 146 118 124 M32 166 Q80 190 128 166" stroke="#F2C063" stroke-width="3" fill="none" stroke-linecap="round"/><circle class="bulb" cx="66" cy="72" r="5" fill="#C1272D"/><circle class="bulb b2" cx="94" cy="88" r="5" fill="#F2C063"/><circle class="bulb b3" cx="58" cy="118" r="5" fill="#FFFFFF"/><circle class="bulb b2" cx="102" cy="128" r="5" fill="#C1272D"/><circle class="bulb" cx="72" cy="152" r="5" fill="#F2C063"/><circle class="bulb b3" cx="108" cy="164" r="5" fill="#FFFFFF"/><circle class="bulb b2" cx="48" cy="162" r="5" fill="#C1272D"/><circle cx="80" cy="20" r="6" fill="#FFE9A8"/></svg></div>
