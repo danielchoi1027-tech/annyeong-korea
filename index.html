@@ -1499,6 +1499,54 @@ body{background:var(--v5-paper);color:var(--v5-ink)}
 
 <main id="top">
 <div id="newYearBanner" style="display:block!important;background:linear-gradient(90deg,#0B3C5D,#146B8A 52%,#1D8A99);color:#fff;padding:14px 0"><div class="wrap" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="font-weight:800">🎣 Hwacheon Sancheoneo Ice Festival, Jan 9–31 — foreign passport holders fish for ₩20,000 and get ₩15,000 back in local vouchers. Reserved-area booking is open — check the official notice before you go.</div><a href="life.html#daily" style="background:#FFFFFF;color:#A31F24;font-weight:900;padding:9px 16px;border-radius:999px;text-decoration:none;white-space:nowrap">See details →</a></div></div>
+<!-- SANCHEONEO BOOKING HELP 2027-01-02 · expires after 2027-01-31 KST -->
+<style>
+#sancheoneoHelp{display:block!important;background:linear-gradient(135deg,#EAF6FB 0%,#FFFFFF 58%,#FFF4E5 100%);border-bottom:1px solid #CBE3EE;padding:18px 0}
+#sancheoneoHelp .shCard{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(255,255,255,.82);border:1px solid #BFDCEA;border-radius:20px;padding:18px 20px;box-shadow:0 10px 28px rgba(11,60,93,.10)}
+#sancheoneoHelp .shText{flex:1 1 520px;min-width:0}
+#sancheoneoHelp .shKicker{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#A31F24;margin-bottom:6px}
+#sancheoneoHelp h2{font-size:clamp(20px,2.6vw,28px);line-height:1.25;margin:0 0 8px;color:#0B3C5D}
+#sancheoneoHelp p{margin:0;color:#334155;font-size:15.5px;line-height:1.65}
+#sancheoneoHelp .shPrice{margin-top:10px;font-size:13.5px;color:#55645B}
+#sancheoneoHelp .shPrice b{color:#0B3C5D}
+#sancheoneoHelp .shCta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:#A31F24;color:#fff;font-weight:900;padding:13px 22px;border-radius:999px;text-decoration:none;white-space:nowrap}
+#sancheoneoHelp .shCta:hover{background:#86181D}
+@media(max-width:640px){#sancheoneoHelp{padding:12px 0}#sancheoneoHelp .shCard{padding:16px;border-radius:16px}#sancheoneoHelp .shText{flex-basis:100%}#sancheoneoHelp p{font-size:15px}#sancheoneoHelp .shCta{width:100%;white-space:normal;text-align:center}}
+</style>
+<section id="sancheoneoHelp" aria-label="Sancheoneo Ice Festival booking help">
+<div class="wrap"><div class="shCard">
+<div class="shText">
+<div class="shKicker" data-ak-sh="kicker">Jan 9–31 · Booking help in English</div>
+<h2 data-ak-sh="title">Going to the Hwacheon Sancheoneo Ice Festival?</h2>
+<p data-ak-sh="body">With a foreign passport, ice fishing is ₩20,000 and you get ₩15,000 back in local vouchers. Not sure whether to take a day tour from Seoul or go by bus? Send us your date and group size — we will compare the real total cost and help you book in Korean.</p>
+<div class="shPrice" data-ak-sh="price">Asking is free. Test price if we complete a booking for your team: ₩19,000 — confirmed with you before anything is charged. Reply within one business day.</div>
+</div>
+<a class="shCta" href="help.html#request" data-ak-sh="cta">Ask us →</a>
+</div></div>
+</section>
+<script>
+(function(){
+var END=new Date("2027-01-31T23:59:59+09:00");
+if(new Date()>END){
+  var b=document.getElementById("newYearBanner"); if(b)b.remove();
+  var h=document.getElementById("sancheoneoHelp"); if(h)h.remove();
+  return;
+}
+var T={
+en:{kicker:"Jan 9–31 · Booking help in English",title:"Going to the Hwacheon Sancheoneo Ice Festival?",body:"With a foreign passport, ice fishing is ₩20,000 and you get ₩15,000 back in local vouchers. Not sure whether to take a day tour from Seoul or go by bus? Send us your date and group size — we will compare the real total cost and help you book in Korean.",price:"Asking is free. Test price if we complete a booking for your team: ₩19,000 — confirmed with you before anything is charged. Reply within one business day.",cta:"Ask us →"},
+ko:{kicker:"1월 9–31일 · 영어 예약 도움",title:"화천 산천어축제에 가시나요?",body:"외국인 여권 소지자는 얼음낚시 20,000원에 지역상품권 15,000원을 환급받습니다. 서울 출발 당일투어와 버스 개별 이동 중 무엇이 나은지 모르겠다면 날짜와 인원을 보내주세요. 실제 총비용을 비교하고 한국어 예약을 도와드립니다.",price:"문의는 무료입니다. 팀 예약 완료 시 테스트 가격 19,000원 — 결제 전 반드시 먼저 확인받습니다. 영업일 1일 안에 답변드립니다.",cta:"문의하기 →"},
+ja:{kicker:"1月9–31日 · 英語で予約サポート",title:"華川サンチョノ氷祭りに行きますか？",body:"外国パスポート保持者は氷釣り20,000ウォンで、15,000ウォンの地域商品券が還元されます。ソウル発日帰りツアーとバスのどちらがよいか迷ったら、日付と人数を送ってください。実際の総費用を比べて、韓国語での予約をお手伝いします。",price:"相談は無料です。チームの予約完了時のテスト価格は19,000ウォン — 請求前に必ず確認します。1営業日以内に返信します。",cta:"相談する →"},
+zh:{kicker:"1月9–31日 · 英文预约帮助",title:"要去华川山鳟鱼冰雪节吗？",body:"持外国护照冰钓20,000韩元，并返还15,000韩元本地商品券。不确定该从首尔参加一日游还是自己坐巴士？把日期和人数发给我们，我们会比较真实总费用，并帮您用韩语预约。",price:"咨询免费。为您的团队完成预约时的测试价为19,000韩元 — 收费前一定先与您确认。一个工作日内回复。",cta:"咨询我们 →"}
+};
+var box=document.getElementById("sancheoneoHelp"); if(!box)return;
+function lang(){var s=document.getElementById("langSelect"); if(s&&T[s.value])return s.value; try{var l=localStorage.getItem("annyeong-lang")||"en"; return T[l]?l:"en";}catch(e){return "en";}}
+function render(){var t=T[lang()]; box.querySelectorAll("[data-ak-sh]").forEach(function(el){el.textContent=t[el.getAttribute("data-ak-sh")]||"";});}
+var sel=document.getElementById("langSelect");
+if(sel)sel.addEventListener("change",function(){setTimeout(render,90);});
+render(); setTimeout(render,300);
+})();
+</script>
+
 
 <!-- HERO -->
 <div class="hero"><div class="xmasTree" aria-hidden="true"><svg viewBox="0 0 160 220" role="img" aria-label="Christmas tree"><polygon points="80,6 92,34 68,34" fill="#F2C063"/><path d="M80 22 L118 86 H42 Z" fill="#0F5132"/><path d="M80 58 L130 132 H30 Z" fill="#14663F"/><path d="M80 98 L142 178 H18 Z" fill="#0A3D26"/><rect x="70" y="178" width="20" height="24" rx="3" fill="#7A4A21"/><rect x="42" y="200" width="26" height="18" rx="3" fill="#C1272D"/><rect x="92" y="200" width="26" height="18" rx="3" fill="#F2C063"/><path d="M52 82 Q80 100 108 82 M42 124 Q80 146 118 124 M32 166 Q80 190 128 166" stroke="#F2C063" stroke-width="3" fill="none" stroke-linecap="round"/><circle class="bulb" cx="66" cy="72" r="5" fill="#C1272D"/><circle class="bulb b2" cx="94" cy="88" r="5" fill="#F2C063"/><circle class="bulb b3" cx="58" cy="118" r="5" fill="#FFFFFF"/><circle class="bulb b2" cx="102" cy="128" r="5" fill="#C1272D"/><circle class="bulb" cx="72" cy="152" r="5" fill="#F2C063"/><circle class="bulb b3" cx="108" cy="164" r="5" fill="#FFFFFF"/><circle class="bulb b2" cx="48" cy="162" r="5" fill="#C1272D"/><circle cx="80" cy="20" r="6" fill="#FFE9A8"/></svg></div>
