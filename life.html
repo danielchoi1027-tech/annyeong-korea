@@ -1029,7 +1029,7 @@ html[data-season="christmas"] .gsearch{background:linear-gradient(90deg,#FFF1F1,
 #globalSearch{flex:1;min-width:0;border:0;outline:none;background:none;font-size:17px;color:#17211c;min-height:44px}
 #globalSearchBtn{flex:0 0 auto;border:0;border-radius:999px;background:#C1272D;color:#fff;font-weight:900;padding:12px 24px;cursor:pointer}
 .gsearchChips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
-.gsearchChips button{border:1px solid var(--line);background:rgba(255,255,255,.85);color:#33413a;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;min-height:36px}
+.gsearchChips button{border:1px solid var(--line);background:rgba(255,255,255,.85);color:#33413a;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;min-height:44px}
 .gsearchChips button.on{background:#0F5132;color:#fff;border-color:#0F5132}
 .gsearchPop{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:9px;font-size:13px;color:var(--muted);font-weight:700;align-items:center}
 .gsearchPop button{border:0;background:none;color:#A31F24;font-weight:900;cursor:pointer;padding:4px 6px;min-height:32px}
@@ -4938,12 +4938,12 @@ function score(item,words,q){
   if(title.indexOf(q)>-1)sc+=15;
   return sc;
 }
-function renderChips(){
+window.AK_CHIP_NAV=window.AK_CHIP_NAV||{all:"#top",guide:"#infodesk",daily:"#daily",city:"travel.html#regions",tour:"travel.html#tours",service:"help.html#services"};window.AK_CHIP_GO=window.AK_CHIP_GO||function(c){var d=window.AK_CHIP_NAV[c];if(!d)return;if(d.charAt(0)==="#"){var el=document.querySelector(d);if(el){if(window.history&&history.pushState)history.pushState(null,"",d);el.scrollIntoView({behavior:"smooth",block:"start"});return;}}window.location.href=d;};function renderChips(){
   var t=STR[lang()];chipsEl.innerHTML="";
   CATS.forEach(function(c){
     var b=document.createElement("button");b.type="button";b.textContent=t[c];
     if(c===activeCat)b.className="on";
-    b.addEventListener("click",function(){activeCat=c;renderChips();run();input.focus();});
+    b.addEventListener("click",function(){activeCat=c;renderChips();if(input.value.trim()){run();input.focus();}else{window.AK_CHIP_GO(c);}});
     chipsEl.appendChild(b);
   });
   popEl.innerHTML="<span>"+esc(t.pop)+"</span>";
@@ -5608,12 +5608,12 @@ function score(it,terms,q){
  });
  return sc;
 }
-function renderChips(){
+window.AK_CHIP_NAV=window.AK_CHIP_NAV||{all:"#top",guide:"#infodesk",daily:"#daily",city:"travel.html#regions",tour:"travel.html#tours",service:"help.html#services"};window.AK_CHIP_GO=window.AK_CHIP_GO||function(c){var d=window.AK_CHIP_NAV[c];if(!d)return;if(d.charAt(0)==="#"){var el=document.querySelector(d);if(el){if(window.history&&history.pushState)history.pushState(null,"",d);el.scrollIntoView({behavior:"smooth",block:"start"});return;}}window.location.href=d;};function renderChips(){
  var t=STR[lang()];if(!chipsEl)return;chipsEl.innerHTML="";
  ["all","guide","daily","city","tour","service"].forEach(function(c){
    var b=document.createElement("button");b.type="button";b.textContent=t[c];
    if(c===activeCat)b.className="on";
-   b.addEventListener("click",function(){activeCat=c;renderChips();run();});
+   b.addEventListener("click",function(){activeCat=c;renderChips();if(input.value.trim()){run();}else{window.AK_CHIP_GO(c);}});
    chipsEl.appendChild(b);
  });
  if(popEl){popEl.innerHTML="<span>"+esc(t.pop)+"</span>";
