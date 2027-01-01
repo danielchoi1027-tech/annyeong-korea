@@ -6315,5 +6315,118 @@ try{
 })();
 </script>
 
+
+<!-- How-to popup banner (first visit, dismissible) -->
+<style>
+#akHowto{position:fixed;left:16px;right:16px;bottom:16px;z-index:9990;max-width:520px;margin:0 auto;background:#fffdf7;color:#1d2b24;border:1px solid #d8e2d5;border-radius:18px;box-shadow:0 18px 50px rgba(20,40,30,.28);padding:18px 18px 14px;font-family:inherit;transform:translateY(24px);opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease}
+#akHowto.akShow{transform:none;opacity:1;pointer-events:auto}
+#akHowto h3{margin:0 36px 10px 0;font-size:18px;line-height:1.3}
+#akHowto ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#akHowto li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+#akHowto .akNum{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#14532d;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+#akHowto .akHowtoClose{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:#44554c}
+#akHowto .akHowtoFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+#akHowto .akHowtoOk{border:0;border-radius:999px;background:#14532d;color:#fff;padding:11px 20px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+#akHowto .akHowtoNever{border:0;background:transparent;color:#5a6b61;font-size:13px;text-decoration:underline;cursor:pointer;padding:10px 4px;min-height:44px}
+@media(max-width:640px){#akHowto{left:10px;right:10px;bottom:calc(82px + env(safe-area-inset-bottom));padding:16px 14px 10px}#akHowto h3{font-size:17px}#akHowto li{font-size:14.5px}}
+</style>
+<div id="akHowto" role="dialog" aria-live="polite" aria-label="How to use Annyeong Korea" hidden>
+<button type="button" class="akHowtoClose" aria-label="Close">&times;</button>
+<h3 data-ak-howto="title"></h3>
+<ol>
+<li><span class="akNum">1</span><span data-ak-howto="s1"></span></li>
+<li><span class="akNum">2</span><span data-ak-howto="s2"></span></li>
+<li><span class="akNum">3</span><span data-ak-howto="s3"></span></li>
+</ol>
+<div class="akHowtoFoot">
+<button type="button" class="akHowtoNever" data-ak-howto="never"></button>
+<button type="button" class="akHowtoOk" data-ak-howto="ok"></button>
+</div>
+</div>
+<script>
+(function(){
+var KEY="ak-howto-dismissed-v1",SKEY="ak-howto-closed-session";
+try{if(localStorage.getItem(KEY)==="1"||sessionStorage.getItem(SKEY)==="1")return;}catch(e){}
+var T={
+en:{title:"New here? Start in 3 steps",s1:"Search — visa, city, food, festival",s2:"Tap a card — story, steps & Korean phrase",s3:"Still stuck? Ask us — reply within one business day",ok:"Got it, thanks",never:"Don't show again",close:"Close"},
+ko:{title:"처음이신가요? 3단계로 시작하세요",s1:"검색하세요 — 비자, 도시, 음식, 축제",s2:"카드를 눌러보세요 — 이야기, 순서, 한국어 한마디",s3:"막히면 문의하세요 — 영업일 1일 안에 답변드립니다",ok:"알겠어요",never:"다시 보지 않기",close:"닫기"},
+ja:{title:"初めてですか？3ステップで始めましょう",s1:"検索 — ビザ、都市、食べ物、お祭り",s2:"カードをタップ — ストーリー、手順、韓国語フレーズ",s3:"困ったら相談を — 1営業日以内に返信します",ok:"わかりました",never:"今後表示しない",close:"閉じる"},
+zh:{title:"第一次来？三步开始",s1:"搜索 — 签证、城市、美食、节日",s2:"点开卡片 — 故事、步骤、韩语短句",s3:"还有问题？问我们 — 一个工作日内回复",ok:"知道了",never:"不再显示",close:"关闭"}
+};
+var box=document.getElementById("akHowto");if(!box)return;
+function lang(){try{var l=localStorage.getItem("annyeong-lang")||"en";return T[l]?l:"en";}catch(e){return "en";}}
+function render(){var t=T[lang()];box.querySelectorAll("[data-ak-howto]").forEach(function(el){el.textContent=t[el.getAttribute("data-ak-howto")]||"";});
+box.querySelector(".akHowtoClose").setAttribute("aria-label",t.close);box.setAttribute("aria-label",t.title);}
+function hide(permanent){box.classList.remove("akShow");setTimeout(function(){box.hidden=true;},360);
+try{if(permanent)localStorage.setItem(KEY,"1");else sessionStorage.setItem(SKEY,"1");}catch(e){}}
+box.querySelector(".akHowtoClose").addEventListener("click",function(){hide(false);});
+box.querySelector(".akHowtoOk").addEventListener("click",function(){hide(true);});
+box.querySelector(".akHowtoNever").addEventListener("click",function(){hide(true);});
+document.addEventListener("change",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("akTopLang"))setTimeout(render,50);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)hide(false);});
+render();
+setTimeout(function(){try{sessionStorage.setItem("ak-popup-shown-session","howto");}catch(e){}box.hidden=false;requestAnimationFrame(function(){box.classList.add("akShow");});},1200);
+})();
+</script>
+
+
+<!-- Event popup: one popup per session, how-to has priority -->
+<style>
+#akEventPop{position:fixed;left:16px;right:16px;bottom:16px;z-index:9990;max-width:520px;margin:0 auto;border-radius:20px;overflow:hidden;color:#fff;background:linear-gradient(135deg,#062f4d,#0b5e7a 55%,#1593a3);box-shadow:0 22px 60px rgba(3,35,55,.45);padding:22px 20px 16px;transform:translateY(24px);opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease}
+#akEventPop.akShow{transform:none;opacity:1;pointer-events:auto}
+#akEventPop .akEvKicker{display:inline-block;background:#e63946;color:#fff;font-weight:900;font-size:12px;letter-spacing:.12em;padding:5px 10px;border-radius:999px}
+#akEventPop h3{margin:12px 36px 8px 0;font-size:24px;line-height:1.25}
+#akEventPop p{margin:0;font-size:15.5px;line-height:1.55;color:#e8f6f9}
+#akEventPop .akEvClose{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer}
+#akEventPop .akEvFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+#akEventPop .akEvCta{background:#fff;color:#a31f24;font-weight:900;text-decoration:none;padding:12px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+#akEventPop .akEvNever{border:0;background:transparent;color:#cfe9ef;font-size:13px;text-decoration:underline;cursor:pointer;padding:10px 4px;min-height:44px}
+@media(max-width:640px){#akEventPop{left:10px;right:10px;bottom:calc(82px + env(safe-area-inset-bottom))}#akEventPop h3{font-size:21px}}
+</style>
+<div id="akEventPop" role="dialog" aria-live="polite" hidden>
+<button type="button" class="akEvClose" aria-label="Close">&times;</button>
+<span class="akEvKicker" data-ak-ev="kicker"></span>
+<h3 data-ak-ev="title"></h3>
+<p data-ak-ev="body"></p>
+<div class="akEvFoot">
+<button type="button" class="akEvNever" data-ak-ev="never"></button>
+<a class="akEvCta" href="life.html#daily" data-ak-ev="cta"></a>
+</div>
+</div>
+<script>
+(function(){
+var ID="sancheoneo-2027",KEY="ak-event-"+ID+"-dismissed",SKEY="ak-event-"+ID+"-closed-session";
+if(new Date()>new Date("2027-01-31T23:59:59+09:00"))return;
+try{
+ if(localStorage.getItem(KEY)==="1"||sessionStorage.getItem(SKEY)==="1")return;
+ if(sessionStorage.getItem("ak-popup-shown-session"))return;
+ /* how-to first: if it is still eligible, let it show this session instead */
+ if(localStorage.getItem("ak-howto-dismissed-v1")!=="1"&&sessionStorage.getItem("ak-howto-closed-session")!=="1")return;
+}catch(e){}
+var T={
+en:{kicker:"JANUARY EVENT",title:"🎣 Hwacheon Sancheoneo Ice Festival",body:"Jan 9–31 · Foreign passport holders fish for ₩20,000 and get ₩15,000 back in local vouchers. Reserved-area booking is open.",cta:"See details →",never:"Don't show again",close:"Close"},
+ko:{kicker:"1월 행사",title:"🎣 화천 산천어축제",body:"1월 9–31일 · 외국인 여권 소지자 얼음낚시 20,000원, 지역상품권 15,000원 환급. 예약 구역 예매가 열렸습니다.",cta:"자세히 보기 →",never:"다시 보지 않기",close:"닫기"},
+ja:{kicker:"1月のイベント",title:"🎣 華川サンチョノ氷祭り",body:"1月9–31日 · 外国パスポート保持者は20,000ウォンで氷釣り、15,000ウォンの地域商品券還元。予約エリア受付中。",cta:"詳細を見る →",never:"今後表示しない",close:"閉じる"},
+zh:{kicker:"一月活动",title:"🎣 华川山鳟鱼冰雪节",body:"1月9–31日 · 持外国护照冰钓20,000韩元，返15,000韩元本地商品券。预约区已开放。",cta:"查看详情 →",never:"不再显示",close:"关闭"}
+};
+var box=document.getElementById("akEventPop");if(!box)return;
+function lang(){try{var l=localStorage.getItem("annyeong-lang")||"en";return T[l]?l:"en";}catch(e){return "en";}}
+function render(){var t=T[lang()];box.querySelectorAll("[data-ak-ev]").forEach(function(el){el.textContent=t[el.getAttribute("data-ak-ev")]||"";});
+box.querySelector(".akEvClose").setAttribute("aria-label",t.close);box.setAttribute("aria-label",t.title);}
+function hide(permanent){box.classList.remove("akShow");setTimeout(function(){box.hidden=true;},360);
+try{if(permanent)localStorage.setItem(KEY,"1");else sessionStorage.setItem(SKEY,"1");}catch(e){}}
+box.querySelector(".akEvClose").addEventListener("click",function(){hide(false);});
+box.querySelector(".akEvNever").addEventListener("click",function(){hide(true);});
+box.querySelector(".akEvCta").addEventListener("click",function(){try{localStorage.setItem(KEY,"1");}catch(e){}});
+document.addEventListener("change",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("akTopLang"))setTimeout(render,50);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)hide(false);});
+render();
+setTimeout(function(){
+ try{if(sessionStorage.getItem("ak-popup-shown-session"))return;sessionStorage.setItem("ak-popup-shown-session","event");}catch(e){}
+ box.hidden=false;requestAnimationFrame(function(){box.classList.add("akShow");});
+},1600);
+})();
+</script>
+
 </body>
 </html>
