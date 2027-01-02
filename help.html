@@ -4287,7 +4287,7 @@ function pattern(text,lang){
 ["ESTIMATED MONTHLY BUDGET","예상 월 예산","月額予算の目安","预计月预算"],
 ["Lifestyle — eating out & going out:","라이프스타일 — 외식·외출:","ライフスタイル — 外食・お出かけ：","生活方式 — 外食·外出："],
 ["Waiting for answer","답변 대기 중","回答待ち","等待回复"],["Answered","답변 완료","回答済み","已回复"],
-["🎁 BOJAGI opens in January — artisan-made Korean heritage gifts at honest, affordable prices, delivered to your address in Korea while you stay here. Corporate gifting inquiries via Request Desk.","🎁 BOJAGI 1월 오픈 — 장인이 한땀한땀 만든 한국 헤리티지 선물을 합리적인 가격으로, 한국 체류 중 주소로 배송해 드립니다. 기업 선물 문의는 문의 데스크로 주세요.","🎁 BOJAGIは1月オープン — 職人が一つひとつ手作りした韓国のヘリテージギフトを手頃な価格で、韓国滞在中の住所へお届けします。法人ギフトのご相談は相談デスクへ。","🎁 BOJAGI将于1月开业 — 韩国匠人一针一线手工制作的传统礼品，价格实惠，可配送到您在韩国的住址。企业礼品咨询请通过咨询台联系。"],
+["🎁 BOJAGI officially opens in the second week of January 2027 — artisan-made Korean heritage gifts at honest, affordable prices, delivered to your address in Korea while you stay here. Corporate gifting inquiries via Request Desk.","🎁 BOJAGI 2027년 1월 둘째 주 공식 오픈 — 장인이 한땀한땀 만든 한국 헤리티지 선물을 합리적인 가격으로, 한국 체류 중 주소로 배송해 드립니다. 기업 선물 문의는 문의 데스크로 주세요.","🎁 BOJAGIは2027年1月第2週に公式オープン — 職人が一つひとつ手作りした韓国のヘリテージギフトを手頃な価格で、韓国滞在中の住所へお届けします。法人ギフトのご相談は相談デスクへ。","🎁 BOJAGI将于2027年1月第二周正式开放 — 韩国匠人一针一线手工制作的传统礼品，价格实惠，可配送到您在韩国的住址。企业礼品咨询请通过咨询台联系。"],
 ].forEach(function(r){T.ko[r[0]]=r[1];T.ja[r[0]]=r[2];T.zh[r[0]]=r[3];});
 /* Daily card titles 37 — EN key includes Korean parallel title as in DOM */
 [["Illegal delivery-rider crackdown starts Dec 21 — joint enforcement until Feb 26 외국인 불법 배달라이더 집중 단속 12월 21일 시작 — 내년 2월 26일까지","외국인 불법 배달라이더 집중 단속 12월 21일 시작 — 내년 2월 26일까지","外国人不法配達ライダー集中取締が12月21日開始 — 来年2月26日まで","外国人非法外卖骑手集中整治12月21日开始 — 持续至明年2月26日"],
@@ -6187,5 +6187,60 @@ try{
 })();
 </script>
 
+
+<!-- Official opening popup: one popup per session (how-to -> opening -> event) -->
+<style>
+#akOpeningPop{position:fixed;left:16px;right:16px;bottom:16px;z-index:9991;max-width:520px;margin:0 auto;border-radius:20px;color:#fff;background:linear-gradient(135deg,#123524,#1d5c3f 55%,#b8860b);box-shadow:0 22px 60px rgba(10,40,25,.45);padding:22px 20px 16px;transform:translateY(24px);opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease}
+#akOpeningPop.akShow{transform:none;opacity:1;pointer-events:auto}
+#akOpeningPop .akOpKicker{display:inline-block;background:#fff;color:#1d5c3f;font-weight:900;font-size:12px;letter-spacing:.12em;padding:5px 10px;border-radius:999px}
+#akOpeningPop h3{margin:12px 36px 8px 0;font-size:24px;line-height:1.25}
+#akOpeningPop p{margin:0;font-size:15.5px;line-height:1.55;color:#eef6f0}
+#akOpeningPop .akOpClose{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer}
+#akOpeningPop .akOpFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+#akOpeningPop .akOpCta{background:#fff;color:#1d5c3f;font-weight:900;text-decoration:none;padding:12px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+#akOpeningPop .akOpNever{border:0;background:transparent;color:#eef6f0;font-size:13px;text-decoration:underline;cursor:pointer;padding:10px 4px;min-height:44px}
+@media(max-width:640px){#akOpeningPop{left:10px;right:10px;bottom:calc(82px + env(safe-area-inset-bottom));padding:18px 16px 12px}#akOpeningPop h3{font-size:20px}}
+</style>
+<div id="akOpeningPop" role="dialog" aria-live="polite" aria-label="Official opening" hidden>
+<button type="button" class="akOpClose" aria-label="Close">&times;</button>
+<span class="akOpKicker" data-ak-op="kicker"></span>
+<h3 data-ak-op="title"></h3>
+<p data-ak-op="body"></p>
+<div class="akOpFoot">
+<button type="button" class="akOpNever" data-ak-op="never"></button>
+<a class="akOpCta" href="#services" data-ak-op="cta"></a>
+</div>
+</div>
+<script>
+(function(){
+var KEY="ak-official-opening-2027-01-dismissed",SKEY="ak-official-opening-closed-session";
+try{
+ if(localStorage.getItem(KEY)==="1"||sessionStorage.getItem(SKEY)==="1")return;
+ if(sessionStorage.getItem("ak-popup-shown-session"))return;
+ /* how-to popup first: if it is still eligible on this page, defer to a later session */
+ if(document.getElementById("akHowto")&&localStorage.getItem("ak-howto-dismissed-v1")!=="1"&&sessionStorage.getItem("ak-howto-closed-session")!=="1")return;
+}catch(e){}
+var T={
+en:{kicker:"OFFICIAL OPENING",title:"Official opening: second week of January 2027",body:"Everything else is open to browse now. Our services and BOJAGI officially open in the second week of January 2027.",cta:"Take a look →",never:"Don't show again",close:"Close"},
+ko:{kicker:"공식 오픈",title:"공식 오픈: 2027년 1월 둘째 주",body:"다른 내용은 지금 모두 확인하실 수 있습니다. 서비스와 BOJAGI는 2027년 1월 둘째 주에 공식 오픈합니다.",cta:"둘러보기 →",never:"다시 보지 않기",close:"닫기"},
+ja:{kicker:"公式オープン",title:"公式オープン：2027年1月第2週",body:"その他の内容は今すぐご覧いただけます。サービスとBOJAGIは2027年1月第2週に公式オープンします。",cta:"見てみる →",never:"今後表示しない",close:"閉じる"},
+zh:{kicker:"正式开放",title:"正式开放：2027年1月第二周",body:"其他内容现在都可以查看。服务与BOJAGI将于2027年1月第二周正式开放。",cta:"去看看 →",never:"不再显示",close:"关闭"}
+};
+var box=document.getElementById("akOpeningPop");if(!box)return;
+function lang(){try{var l=localStorage.getItem("annyeong-lang")||"en";return T[l]?l:"en";}catch(e){return "en";}}
+function render(){var t=T[lang()];box.querySelectorAll("[data-ak-op]").forEach(function(el){el.textContent=t[el.getAttribute("data-ak-op")]||"";});box.querySelector(".akOpClose").setAttribute("aria-label",t.close);box.setAttribute("aria-label",t.title);}
+function hide(permanent){box.classList.remove("akShow");setTimeout(function(){box.hidden=true;},360);try{if(permanent)localStorage.setItem(KEY,"1");else sessionStorage.setItem(SKEY,"1");}catch(e){}}
+box.querySelector(".akOpClose").addEventListener("click",function(){hide(false);});
+box.querySelector(".akOpNever").addEventListener("click",function(){hide(true);});
+box.querySelector(".akOpCta").addEventListener("click",function(){hide(true);});
+document.addEventListener("change",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("akTopLang"))setTimeout(render,50);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)hide(false);});
+render();
+setTimeout(function(){
+ try{if(sessionStorage.getItem("ak-popup-shown-session"))return;sessionStorage.setItem("ak-popup-shown-session","official-opening");}catch(e){}
+ box.hidden=false;requestAnimationFrame(function(){box.classList.add("akShow");});
+},1400);
+})();
+</script>
 </body>
 </html>
